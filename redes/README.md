@@ -5,6 +5,7 @@ Esta página contém as aulas e demais o conteúdos auxiliares da disciplina.
 **Sumário**
 - [Redes de Computadores](#redes-de-computadores)
   - [Guias de Estudo](#guias-de-estudo)
+  - [Exercícios](#exercícios)
   - [Projetos](#projetos)
   - [Ferramentas](#ferramentas)
   - [Video-aulas](#video-aulas)
@@ -22,6 +23,10 @@ Material de apoio para estudo da disciplina:
 6. [Domínios de Colisão x Broadcast e Encaminhamento de Quadros](./6_dominios_bcast_encaminhamento.md)
 7. [Serviços de rede e Protocolos Importantes](./7_servicos.md)
 8. [Cabeamento e Meios de Comunicação](./8_cabeamento_meios_comm.md)
+
+## Exercícios
+
+Na pasta [exercicios](./exercicios/) você encontrará mais exercícios para praticar os conteúdos da disciplina, alem dos exercícios já presentes no material de apoio acima.
 
 ## Projetos
 
