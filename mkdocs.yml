@@ -22,6 +22,7 @@ extra_javascript:
 
 theme:
   name: material
+  language: pt-BR # Localizes search, "Next/Previous", and TOC labels
   features:
     - navigation.tracking # Updates URL hash/path as you scroll
     - navigation.path # Shows breadcrumb path above the rendered markdown

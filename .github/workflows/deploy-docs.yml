@@ -39,11 +39,6 @@ jobs:
           cp -r mkdocs.yml mkdocs_hooks.py _js _css ${{ env.TMP_DIR }}/
           rsync -a \
             --exclude='.git' \
-            --exclude='.github' \
-            --exclude='.vscode' \
-            --exclude='.gitattributes' \
-            --exclude='.gitignore' \
-            --exclude='.markdownlint.json' \
             ./ ${{ env.TMP_DIR }}/docs/
           if [ ! -f ${{ env.TMP_DIR }}/docs/index.md ] && [ -f ${{ env.TMP_DIR }}/docs/README.md ]; then
             mv ${{ env.TMP_DIR }}/docs/README.md ${{ env.TMP_DIR }}/docs/index.md
