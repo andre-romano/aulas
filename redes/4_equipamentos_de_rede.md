@@ -2,50 +2,50 @@
 
 **Sumário**:
 - [4. Equipamentos de Rede](#4-equipamentos-de-rede)
-- [1. Placas de rede (NIC)](#1-placas-de-rede-nic)
-  - [1.1. Principais funções de uma NIC](#11-principais-funções-de-uma-nic)
-  - [1.2. Endereço MAC da NIC](#12-endereço-mac-da-nic)
-  - [1.3. Velocidades das placas de rede](#13-velocidades-das-placas-de-rede)
-  - [1.4. Placas de rede cabeadas e wireless](#14-placas-de-rede-cabeadas-e-wireless)
-    - [1.4.1. NIC Cabeada](#141-nic-cabeada)
-    - [1.4.2. NIC Wireless](#142-nic-wireless)
-- [2. Hubs](#2-hubs)
-  - [2.1. Como funciona um hub?](#21-como-funciona-um-hub)
-  - [2.2. Características dos hubs](#22-características-dos-hubs)
-  - [2.3. Colisões em redes com hubs (mecanismos de prevenção CSMA/CD x CSMA/CA)](#23-colisões-em-redes-com-hubs-mecanismos-de-prevenção-csmacd-x-csmaca)
-  - [2.4. Por que os hubs praticamente desapareceram?](#24-por-que-os-hubs-praticamente-desapareceram)
-- [3. Switches](#3-switches)
-  - [3.1. Como funciona um switch?](#31-como-funciona-um-switch)
-  - [3.2. Principais funções dos switches](#32-principais-funções-dos-switches)
-  - [3.3. Switches Não Gerenciáveis x Gerenciáveis](#33-switches-não-gerenciáveis-x-gerenciáveis)
-    - [3.3.1. Switch não gerenciável (Unmanaged)](#331-switch-não-gerenciável-unmanaged)
-    - [3.3.2. Switch gerenciável (Managed)](#332-switch-gerenciável-managed)
-  - [3.4. Switches PoE](#34-switches-poe)
-- [4. Roteadores](#4-roteadores)
-  - [4.1. Como funciona o roteamento?](#41-como-funciona-o-roteamento)
-  - [4.2. Gateway padrão](#42-gateway-padrão)
-  - [4.3. Exemplo no Cisco Packet Tracer](#43-exemplo-no-cisco-packet-tracer)
-  - [4.4. Tabela de roteamento](#44-tabela-de-roteamento)
-  - [4.5 Roteador residencial (SOHO - Small Office/Home Office)](#45-roteador-residencial-soho---small-officehome-office)
-  - [4.6. Diferença entre switch e roteador](#46-diferença-entre-switch-e-roteador)
-- [5. Access points (pontos de acesso)](#5-access-points-pontos-de-acesso)
-  - [5.1. Como funciona um access point?](#51-como-funciona-um-access-point)
-  - [5.2. SSID e BSSID](#52-ssid-e-bssid)
-  - [5.3. Access Point X Roteador Wireless](#53-access-point-x-roteador-wireless)
-    - [5.3.1. Comparação AP x Roteador Wireless](#531-comparação-ap-x-roteador-wireless)
-- [6. Modems e ONUs](#6-modems-e-onus)
-  - [6.1. Optical Network Unit (ONU)](#61-optical-network-unit-onu)
-- [7. Firewalls](#7-firewalls)
-  - [7.1. Como funciona um firewall?](#71-como-funciona-um-firewall)
-  - [7.2. Firewall de rede X Firewall de host](#72-firewall-de-rede-x-firewall-de-host)
-  - [7.3. Firewall não é antivírus!](#73-firewall-não-é-antivírus)
-- [8. Exercícios de fixação e avaliação](#8-exercícios-de-fixação-e-avaliação)
-  - [Parte A — Equipamentos de rede](#parte-a--equipamentos-de-rede)
-- [9. Atividades práticas](#9-atividades-práticas)
-  - [9.1. Atividade 1 - Configurando Roteadores no Cisco Packet Tracer](#91-atividade-1---configurando-roteadores-no-cisco-packet-tracer)
+  - [1. Placas de rede (NIC)](#1-placas-de-rede-nic)
+    - [1.1. Principais funções de uma NIC](#11-principais-funções-de-uma-nic)
+    - [1.2. Endereço MAC da NIC](#12-endereço-mac-da-nic)
+    - [1.3. Velocidades das placas de rede](#13-velocidades-das-placas-de-rede)
+    - [1.4. Placas de rede cabeadas e wireless](#14-placas-de-rede-cabeadas-e-wireless)
+      - [1.4.1. NIC Cabeada](#141-nic-cabeada)
+      - [1.4.2. NIC Wireless](#142-nic-wireless)
+  - [2. Hubs](#2-hubs)
+    - [2.1. Como funciona um hub?](#21-como-funciona-um-hub)
+    - [2.2. Características dos hubs](#22-características-dos-hubs)
+    - [2.3. Colisões em redes com hubs (mecanismos de prevenção CSMA/CD x CSMA/CA)](#23-colisões-em-redes-com-hubs-mecanismos-de-prevenção-csmacd-x-csmaca)
+    - [2.4. Por que os hubs praticamente desapareceram?](#24-por-que-os-hubs-praticamente-desapareceram)
+  - [3. Switches](#3-switches)
+    - [3.1. Como funciona um switch?](#31-como-funciona-um-switch)
+    - [3.2. Principais funções dos switches](#32-principais-funções-dos-switches)
+    - [3.3. Switches Não Gerenciáveis x Gerenciáveis](#33-switches-não-gerenciáveis-x-gerenciáveis)
+      - [3.3.1. Switch não gerenciável (Unmanaged)](#331-switch-não-gerenciável-unmanaged)
+      - [3.3.2. Switch gerenciável (Managed)](#332-switch-gerenciável-managed)
+    - [3.4. Switches PoE](#34-switches-poe)
+  - [4. Roteadores](#4-roteadores)
+    - [4.1. Como funciona o roteamento?](#41-como-funciona-o-roteamento)
+    - [4.2. Gateway padrão](#42-gateway-padrão)
+    - [4.3. Exemplo no Cisco Packet Tracer](#43-exemplo-no-cisco-packet-tracer)
+    - [4.4. Tabela de roteamento](#44-tabela-de-roteamento)
+    - [4.5 Roteador residencial (SOHO - Small Office/Home Office)](#45-roteador-residencial-soho---small-officehome-office)
+    - [4.6. Diferença entre switch e roteador](#46-diferença-entre-switch-e-roteador)
+  - [5. Access points (pontos de acesso)](#5-access-points-pontos-de-acesso)
+    - [5.1. Como funciona um access point?](#51-como-funciona-um-access-point)
+    - [5.2. SSID e BSSID](#52-ssid-e-bssid)
+    - [5.3. Access Point X Roteador Wireless](#53-access-point-x-roteador-wireless)
+      - [5.3.1. Comparação AP x Roteador Wireless](#531-comparação-ap-x-roteador-wireless)
+  - [6. Modems e ONUs](#6-modems-e-onus)
+    - [6.1. Optical Network Unit (ONU)](#61-optical-network-unit-onu)
+  - [7. Firewalls](#7-firewalls)
+    - [7.1. Como funciona um firewall?](#71-como-funciona-um-firewall)
+    - [7.2. Firewall de rede X Firewall de host](#72-firewall-de-rede-x-firewall-de-host)
+    - [7.3. Firewall não é antivírus!](#73-firewall-não-é-antivírus)
+  - [8. Exercícios de fixação e avaliação](#8-exercícios-de-fixação-e-avaliação)
+    - [Parte A — Equipamentos de rede](#parte-a--equipamentos-de-rede)
+  - [9. Atividades práticas](#9-atividades-práticas)
+    - [9.1. Atividade 1 - Configurando Roteadores no Cisco Packet Tracer](#91-atividade-1---configurando-roteadores-no-cisco-packet-tracer)
 
 
-# 1. Placas de rede (NIC)
+## 1. Placas de rede (NIC)
 
 Uma placa de rede, também chamada de **NIC (Network Interface Card)**, é o componente responsável por permitir que um dispositivo se conecte a uma rede de computadores.
 
@@ -68,7 +68,7 @@ A placa de rede possui componentes eletrônicos responsáveis por:
 - processar os sinais (elétricos, ópticos, ondas eletromagnéticas, etc) 
 - executar funcionalidades relacionadas à comunicação (veja exemplos a seguir).
 
-## 1.1. Principais funções de uma NIC
+### 1.1. Principais funções de uma NIC
 
 Entre suas funções estão:
 
@@ -81,7 +81,7 @@ Entre suas funções estão:
 - Evitar colisões em redes half-duplex, utilizando o protocolo CSMA.
 - Implementar funcionalidades de aceleração de processamento, dependendo do hardware.
 
-## 1.2. Endereço MAC da NIC
+### 1.2. Endereço MAC da NIC
 
 Uma **placa de rede (NIC)** normalmente **possui um endereço associado** à sua interface.
 - Esse **endereço é utilizado na comunicação de camada 2** (veremos o que significa cada camada de rede mais adiante).
@@ -105,7 +105,7 @@ Assim placas de mesmo fabricante possuem o mesmo OUI, mas cada placa possui um i
 - Outro uso possível é para interceptar pacotes de uma rede, fingindo ser outro dispositivo (ataque de spoofing, chamado de ``MAC spoofing``).
   - **Spoof** = fingir, imitar, falsificar.
 
-## 1.3. Velocidades das placas de rede
+### 1.3. Velocidades das placas de rede
 
 As placas de rede podem operar em diferentes velocidades.
 
@@ -129,9 +129,9 @@ Isso acontece porque **a conexão precisa negociar uma velocidade compatível co
 
 ![](./img/cisco_link_negotiation.png)
 
-## 1.4. Placas de rede cabeadas e wireless
+### 1.4. Placas de rede cabeadas e wireless
 
-### 1.4.1. NIC Cabeada
+#### 1.4.1. NIC Cabeada
 
 ![](./img/nic_ethernet.jpg)
 
@@ -140,7 +140,7 @@ Utiliza uma interface física para conectar o dispositivo a um cabo de rede.
 É comum encontrar portas Ethernet de 1 Gbps em computadores convencionais.
 - Em computadores empresariais ou servidores, é possível encontrar placas de rede com velocidades superiores, como 10 Gbps até 40 Gbps.
 
-### 1.4.2. NIC Wireless
+#### 1.4.2. NIC Wireless
 
 ![nic wireless](./img/nic_wireless.jpg)
 
@@ -151,7 +151,7 @@ Pode incluir antenas internas ou externas e suporta diferentes padrões, como o 
 Alguns dispositivos possuem placas combinadas que oferecem várias tecnologias simultaneamente, como Wi-Fi e Bluetooth.
 - Maioria dos notebooks modernos possuem placas de rede integradas que suportam Wi-Fi e Bluetooth.
 
-# 2. Hubs
+## 2. Hubs
 
 Um hub é um equipamento utilizado para conectar vários dispositivos em uma rede local.
 
@@ -163,7 +163,7 @@ Diferentemente de um switch, o **hub não analisa os endereços MAC** dos quadro
 
 ![](./img/hubs_explained.jpg)
 
-## 2.1. Como funciona um hub?
+### 2.1. Como funciona um hub?
 
 Imagine 4 computadores conectados a 1 hub, como no exemplo abaixo.
 
@@ -191,7 +191,7 @@ Encare um hub como sendo um "fio de rede compartilhado" entre todos os dispositi
 - Logo, se dois dispositivos transmitirem simultaneamente, ocorrerá uma colisão de sinais.
 - Isto é, **todos tem o mesmo domínio de colisão**, e a comunicação precisa ser coordenada para evitar que os sinais se sobreponham (causem interferência, ou colisão).
 
-## 2.2. Características dos hubs
+### 2.2. Características dos hubs
 
 - Operam na **camada física** do modelo OSI.
 - Não possuem tabela de endereços MAC.
@@ -201,7 +201,7 @@ Encare um hub como sendo um "fio de rede compartilhado" entre todos os dispositi
 - Todos os dispositivos conectados pertencem ao **mesmo domínio de colisão**.
   - Isto significa que se dois dispositivos transmitirem simultaneamente, ocorrerá uma colisão de sinais, pois compartilham o mesmo meio de comunicação (o mesmo fio, neste exemplo).
 
-## 2.3. Colisões em redes com hubs (mecanismos de prevenção CSMA/CD x CSMA/CA)
+### 2.3. Colisões em redes com hubs (mecanismos de prevenção CSMA/CD x CSMA/CA)
 
 Imagine que dois computadores transmitam simultaneamente utilizando o mesmo hub.
 - Como todos compartilham o mesmo meio de transmissão, os sinais podem colidir.
@@ -236,7 +236,7 @@ O **CSMA/CA** funciona da seguinte forma:
 - Mas podemos observar o funcionamento do CSMA/CD e CSMA/CA em redes reais.
 - Inclusive, redes Wi-Fi utilizam o CSMA/CA, para terem melhor desempenho.
 
-## 2.4. Por que os hubs praticamente desapareceram?
+### 2.4. Por que os hubs praticamente desapareceram?
 
 Os hubs foram substituídos pelos switches porque os switches oferecem vantagens importantes:
 
@@ -260,7 +260,7 @@ Os hubs foram substituídos pelos switches porque os switches oferecem vantagens
 Atualmente, hubs são importantes principalmente para compreender a evolução das redes Ethernet. 
 - **Quase todas as redes modernas utilizam switches**, que são mais eficientes e oferecem melhor desempenho.
 
-# 3. Switches
+## 3. Switches
 
 Um switch é um equipamento utilizado para interconectar dispositivos em uma rede local (de forma parecida ao hub, porem com melhor desempenho).
 
@@ -277,7 +277,7 @@ Os switches são amplamente utilizados em:
 - Data centers.
 - Redes industriais.
 
-## 3.1. Como funciona um switch?
+### 3.1. Como funciona um switch?
 
 Imagine uma rede com quatro computadores conectados a um switch.
 
@@ -303,7 +303,7 @@ Se o computador ``A`` enviar um quadro destinado ao computador ``C``, o switch v
 - Essa é uma das principais vantagens dos switches em relação aos hubs.
 - Caso o switch ainda nao conheça o endereço MAC de destino, ele encaminhará o quadro para todas as portas (exceto a de entrada), até que aprenda o endereço MAC do dispositivo de destino.
   
-## 3.2. Principais funções dos switches
+### 3.2. Principais funções dos switches
 
 Os switches podem oferecer diferentes funcionalidades:
 
@@ -322,9 +322,9 @@ Nem todos os switches oferecem todas essas funcionalidades.
 - Alguns switches são **simples e não gerenciáveis**, enquanto outros são **gerenciáveis e oferecem recursos avançados**.
 - Switches domésticos geralmente são não gerenciáveis, enquanto switches corporativos costumam ser gerenciáveis.
 
-## 3.3. Switches Não Gerenciáveis x Gerenciáveis
+### 3.3. Switches Não Gerenciáveis x Gerenciáveis
 
-### 3.3.1. Switch não gerenciável (Unmanaged)
+#### 3.3.1. Switch não gerenciável (Unmanaged)
 
 ![](./img/switch_home.jpg)
 
@@ -339,7 +339,7 @@ Características:
 - Facilidade de utilização.
 - Recursos administrativos limitados (nao possui interface de gerenciamento, VLANs, e recursos avançados).
 
-### 3.3.2. Switch gerenciável (Managed)
+#### 3.3.2. Switch gerenciável (Managed)
 
 ![switch enterprise](./img/switch_enterprise.jpg)
 
@@ -370,7 +370,7 @@ Entre os recursos possíveis estão:
 
 É amplamente utilizado em redes corporativas e institucionais.
 
-## 3.4. Switches PoE
+### 3.4. Switches PoE
 
 PoE significa **Power over Ethernet** (potência sobre Ethernet, em português).
 - Ethernet é uma das tecnologias de comunicação utilizadas em redes locais cabeadas.
@@ -391,7 +391,7 @@ A principal vantagem dessa tecnologia PoE é **reduzir a necessidade de fontes d
   - Se cada access point consome 15W, então o switch poderia alimentar até 24 APs (15W x 24 = 360W < 370W). 
   - No entanto, se cada câmera IP consome 30W, então o mesmo switch poderia alimentar apenas 12 câmeras (30W x 12 = 360W < 370W).
 
-# 4. Roteadores
+## 4. Roteadores
 
 ![roteador empresarial](./img/router_enterprise.jpg)
 
@@ -410,7 +410,7 @@ Os dispositivos pertencentes à rede ``A`` não conseguem alcançar diretamente 
 - É necessário um equipamento que  **interconecte eles, através de seus endereços IP, na camada 3**.
 - O roteador realiza essa função.
 
-## 4.1. Como funciona o roteamento?
+### 4.1. Como funciona o roteamento?
 
 Considere a seguinte infraestrutura:
 
@@ -448,7 +448,7 @@ O roteador não precisa conhecer o endereço MAC do servidor `10.0.0.3`, como ac
 - Ele utiliza o IP para descobrir por qual enlace de saída (também chamado de **porta de saída** ou **interface**) encaminhar o pacote.
 - Esse processo de encaminhamento é chamado de **roteamento**.
 
-## 4.2. Gateway padrão
+### 4.2. Gateway padrão
 
 O gateway padrão é o endereço IP do equipamento para o qual um dispositivo **envia pacotes destinados a redes que não estão diretamente conectadas a ele**.
 - **Exemplo**:
@@ -476,7 +476,7 @@ Gateway padrão:    192.168.1.1
 Quando o computador deseja acessar um servidor na rede `10.0.0.0/8`, ele encaminha os pacotes ao gateway padrão.
 - O gateway padrão **normalmente é a interface de um roteador** na rede, mas pode ser outro equipamento que desempenhe a função de encaminhamento de camada 3.
 
-## 4.3. Exemplo no Cisco Packet Tracer
+### 4.3. Exemplo no Cisco Packet Tracer
 
 No Cisco Packet Tracer, considere que temos a seguinte topologia de redes:
 - **Rede A**: `192.168.1.0/24`
@@ -518,7 +518,7 @@ Para configurar o roteador:
 
 ![](./img/cisco_router_config_3.jpg)
 
-## 4.4. Tabela de roteamento
+### 4.4. Tabela de roteamento
 
 Um roteador utiliza uma tabela de roteamento para determinar por onde os pacotes devem ser encaminhados.
 
@@ -529,7 +529,7 @@ Exemplo simplificado:
 | 192.168.1.0/24  | Porta 1                 |
 | 192.168.2.0/24  | Porta 2                 |
 
-## 4.5 Roteador residencial (SOHO - Small Office/Home Office)
+### 4.5 Roteador residencial (SOHO - Small Office/Home Office)
 
 ![roteador residencial](./img/router_residential.jpg)
 
@@ -578,7 +578,7 @@ Note que DHCP e DNS sao protocolos que rodam em cima do IP, portanto eles nao de
 
 ![encapsulamento em roteador e switch](./img/encapsulation_router_switch.jpg)
 
-## 4.6. Diferença entre switch e roteador
+### 4.6. Diferença entre switch e roteador
 
 | Característica           | Switch                                             | Roteador                                        |
 | ------------------------ | -------------------------------------------------- | ----------------------------------------------- |
@@ -589,7 +589,7 @@ Note que DHCP e DNS sao protocolos que rodam em cima do IP, portanto eles nao de
 | Tabela de encaminhamento | CAM (tabela de endereços MAC)                      | Tabela de roteamento                            |
 | Envio de Broadcast       | Encaminha para todos os dispositivos na mesma rede | Não encaminha broadcasts entre redes diferentes |
 
-# 5. Access points (pontos de acesso)
+## 5. Access points (pontos de acesso)
 
 Um access point (AP), ou ponto de acesso, é um **equipamento que permite que dispositivos sem fio se conectem a uma rede** local.
 
@@ -601,7 +601,7 @@ Por exemplo, um notebook pode se conectar ao access point por Wi-Fi e acessar um
 
 O access point funciona como uma **ponte entre os meios sem fio e cabeado**.
 
-## 5.1. Como funciona um access point?
+### 5.1. Como funciona um access point?
 
 Considere a seguinte infraestrutura:
 
@@ -616,7 +616,7 @@ O funcionamento simplificado é:
 5. O dispositivo estabelece a associação com o access point.
 6. Os quadros são transmitidos entre o dispositivo wireless e a rede cabeada.
 
-## 5.2. SSID e BSSID
+### 5.2. SSID e BSSID
 
 **SSID (Service Set Identifier)**: é o nome utilizado para identificar uma rede Wi-Fi.
 - **Exemplo**: `IFBA-Alunos`
@@ -639,7 +639,7 @@ Além disso, uma mesma rede pode ter **vários access points**, cada um com seu 
     - Exemplo: -30dBm é um sinal muito forte, enquanto -90dBm é um sinal muito fraco.
   - Sinais abaixo de ``-70dB`` podem apresentar problemas de conexão, como lentidão ou desconexão.
 
-## 5.3. Access Point X Roteador Wireless
+### 5.3. Access Point X Roteador Wireless
 
 Um access point **não precisa necessariamente executar roteamento**.
 - Sua função principal é permitir o acesso wireless à rede.
@@ -656,7 +656,7 @@ Isto é, ele é um dispositivo multifuncional que desempenha diversas funções 
 
 ![roteador com access point](./img/router_residential.jpg)
 
-### 5.3.1. Comparação AP x Roteador Wireless
+#### 5.3.1. Comparação AP x Roteador Wireless
 
 | Característica                  | Access point | Roteador wireless |
 | ------------------------------- | ------------ | ----------------- |
@@ -667,7 +667,7 @@ Isto é, ele é um dispositivo multifuncional que desempenha diversas funções 
 | Servidor DHCP                   | Não          | Geralmente sim    |
 | Firewall                        | Não          | Geralmente sim    |
 
-# 6. Modems e ONUs
+## 6. Modems e ONUs
 
 Modem é um equipamento utilizado para **realizar modulação e demodulação de sinais**.
 - **Modulação**: é o processo de converter sinais digitais em sinais analógicos.
@@ -694,7 +694,7 @@ Exemplos:
 - Modem via satélite.
 - Modem óptico (em redes de fibra óptica - chamado de ONU).
 
-## 6.1. Optical Network Unit (ONU)
+### 6.1. Optical Network Unit (ONU)
 
 ![exemplo de onu](./img/onu.jpg)
 
@@ -714,7 +714,7 @@ A ONU pode disponibilizar interfaces (portas de rede) como:
 - **ONT (Optical Network Terminal)**: é um tipo de unidade óptica instalada no lado do assinante, muito similar a ONU.
 - Na prática comercial, ONU e ONT são **termos frequentemente utilizados de maneira intercambiável**, embora existam distinções técnicas dependendo da arquitetura e do contexto de implantação.
 
-# 7. Firewalls
+## 7. Firewalls
 
 Firewall é um **mecanismo de segurança utilizado para controlar o tráfego de rede** de acordo com regras estabelecidas.
 - Serve para *"proteger"* uma rede ou dispositivo, permitindo apenas comunicações autorizadas e bloqueando acessos não permitidos.
@@ -732,7 +732,7 @@ Ele pode permitir, bloquear ou restringir comunicações com base em informaçõ
 Imagine uma empresa que deseja permitir que seus funcionários acessem a Internet, mas impedir conexões externas não autorizadas aos servidores internos.
 - O firewall pode aplicar regras para controlar essas comunicações.
 
-## 7.1. Como funciona um firewall?
+### 7.1. Como funciona um firewall?
 
 Um firewall analisa o tráfego que passa por ele e compara as informações com suas regras de segurança.
 
@@ -747,7 +747,7 @@ Exemplo de política:
 
 Essa tabela é apenas um exemplo didático. A implementação real exige regras mais precisas, incluindo controle de estado, interfaces e políticas de exceção.
 
-## 7.2. Firewall de rede X Firewall de host
+### 7.2. Firewall de rede X Firewall de host
 
 Um firewall pode proteger **toda uma rede ou apenas um dispositivo**.
 - **Firewall de rede**: instalado em um ponto de interconexão de vários computadores (hosts), controlando o tráfego entre diferentes máquinas, e possivelmente entre diferentes redes.
@@ -759,7 +759,7 @@ Um firewall pode proteger **toda uma rede ou apenas um dispositivo**.
 - **Firewall de rede**: equipamento de rede dedicado, ou firewall dentro de um computador do Linux (que atua como um firewall de rede).
 - **Firewall de host**: ``Windows Defender Firewall`` ou ``nftables`` no Linux.
 
-## 7.3. Firewall não é antivírus!
+### 7.3. Firewall não é antivírus!
 
 Um firewall controla comunicações de rede.
 
@@ -769,11 +769,11 @@ Um antivírus procura identificar e tratar códigos maliciosos (programas) e out
 - Evitar que um malware se propague pela rede é uma função do firewall.
 - Detectar e remover o malware do dispositivo é uma função do antivírus.
 
-# 8. Exercícios de fixação e avaliação
+## 8. Exercícios de fixação e avaliação
 
 Procure resolver as questões sem consultar o material. Elas foram organizadas para avaliar tanto a memorização dos conceitos quanto a capacidade de aplicá-los em situações reais.
 
-## Parte A — Equipamentos de rede
+### Parte A — Equipamentos de rede
 
 1. O que é uma NIC e quais são suas principais funções?
 2. Qual é a finalidade do endereço MAC?
@@ -792,9 +792,9 @@ Procure resolver as questões sem consultar o material. Elas foram organizadas p
 14. Qual é a finalidade de um firewall?
 17. Explique a diferença entre firewall e antivírus. 
 
-# 9. Atividades práticas
+## 9. Atividades práticas
 
-## 9.1. Atividade 1 - Configurando Roteadores no Cisco Packet Tracer
+### 9.1. Atividade 1 - Configurando Roteadores no Cisco Packet Tracer
 
 ![](./img/cisco_router_config.jpg)
 
