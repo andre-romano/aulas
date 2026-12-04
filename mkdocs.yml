@@ -36,6 +36,7 @@ theme:
 markdown_extensions:
   - toc
   - tables
+  - sane_lists
   - fenced_code
   - pymdownx.highlight
   - pymdownx.arithmatex:
