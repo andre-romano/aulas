@@ -1,43 +1,43 @@
 
-# Classificação de Redes e Topologias
+# 1. Classificação de Redes e Topologias
 
 **Sumário**:
-- [Classificação de Redes e Topologias](#classificação-de-redes-e-topologias)
-- [1. Conceitos fundamentais de redes de computadores](#1-conceitos-fundamentais-de-redes-de-computadores)
-  - [1.1. O que é uma rede de computadores?](#11-o-que-é-uma-rede-de-computadores)
-    - [1.1.1. Exemplo prático: compartilhamento de uma impressora](#111-exemplo-prático-compartilhamento-de-uma-impressora)
-  - [1.2. Elementos necessários para a comunicação em rede](#12-elementos-necessários-para-a-comunicação-em-rede)
-  - [1.3. Protocolos de comunicação](#13-protocolos-de-comunicação)
-- [2. Classificação das redes de computadores](#2-classificação-das-redes-de-computadores)
-  - [2.1. PAN - Personal Area Network](#21-pan---personal-area-network)
-  - [2.2. LAN - Local Area Network](#22-lan---local-area-network)
-  - [2.3. WLAN — Wireless Local Area Network](#23-wlan--wireless-local-area-network)
-  - [2.4. MAN — Metropolitan Area Network](#24-man--metropolitan-area-network)
-  - [2.5. WAN — Wide Area Network](#25-wan--wide-area-network)
-  - [2.6. Comparação entre os tipos de redes](#26-comparação-entre-os-tipos-de-redes)
-  - [2.7. Redes cabeadas e redes sem fio](#27-redes-cabeadas-e-redes-sem-fio)
+- [1. Classificação de Redes e Topologias](#1-classificação-de-redes-e-topologias)
+  - [1. Conceitos fundamentais de redes de computadores](#1-conceitos-fundamentais-de-redes-de-computadores)
+    - [1.1. O que é uma rede de computadores?](#11-o-que-é-uma-rede-de-computadores)
+      - [1.1.1. Exemplo prático: compartilhamento de uma impressora](#111-exemplo-prático-compartilhamento-de-uma-impressora)
+    - [1.2. Elementos necessários para a comunicação em rede](#12-elementos-necessários-para-a-comunicação-em-rede)
+    - [1.3. Protocolos de comunicação](#13-protocolos-de-comunicação)
+  - [2. Classificação das redes de computadores](#2-classificação-das-redes-de-computadores)
+    - [2.1. PAN - Personal Area Network](#21-pan---personal-area-network)
+    - [2.2. LAN - Local Area Network](#22-lan---local-area-network)
+    - [2.3. WLAN — Wireless Local Area Network](#23-wlan--wireless-local-area-network)
+    - [2.4. MAN — Metropolitan Area Network](#24-man--metropolitan-area-network)
+    - [2.5. WAN — Wide Area Network](#25-wan--wide-area-network)
+    - [2.6. Comparação entre os tipos de redes](#26-comparação-entre-os-tipos-de-redes)
+    - [2.7. Redes cabeadas e redes sem fio](#27-redes-cabeadas-e-redes-sem-fio)
     - [2.7.1. Redes cabeadas (wired networks)](#271-redes-cabeadas-wired-networks)
-    - [2.7.2. Redes sem fio (wireless networks)](#272-redes-sem-fio-wireless-networks)
-    - [2.7.3. Comparação entre Redes Cabeadas e Wireless](#273-comparação-entre-redes-cabeadas-e-wireless)
-  - [2.8. Redes ponto a ponto (P2P) e cliente-servidor](#28-redes-ponto-a-ponto-p2p-e-cliente-servidor)
-    - [2.8.1. Arquitetura cliente-servidor](#281-arquitetura-cliente-servidor)
-    - [2.8.2. Arquitetura ponto a ponto (Peer-to-Peer — P2P)](#282-arquitetura-ponto-a-ponto-peer-to-peer--p2p)
-    - [2.8.3. Comparação P2P x Cliente-servidor](#283-comparação-p2p-x-cliente-servidor)
-- [3. Topologias de redes](#3-topologias-de-redes)
-  - [3.1. Topologia em barramento (Bus)](#31-topologia-em-barramento-bus)
-  - [3.2. Topologia em estrela (Star)](#32-topologia-em-estrela-star)
-  - [3.3. Topologia em anel (Ring)](#33-topologia-em-anel-ring)
-  - [3.4. Topologia em malha (Mesh)](#34-topologia-em-malha-mesh)
-  - [3.5. Topologia em árvore (Tree)](#35-topologia-em-árvore-tree)
-  - [3.6. Comparação das topologias de rede](#36-comparação-das-topologias-de-rede)
-- [4. Exercícios de fixação](#4-exercícios-de-fixação)
-  - [Parte A — Questões conceituais](#parte-a--questões-conceituais)
-- [5. Atividades práticas](#5-atividades-práticas)
-  - [Atividade 1 — Identificação de topologias no Packet Tracer](#atividade-1--identificação-de-topologias-no-packet-tracer)
+      - [2.7.2. Redes sem fio (wireless networks)](#272-redes-sem-fio-wireless-networks)
+      - [2.7.3. Comparação entre Redes Cabeadas e Wireless](#273-comparação-entre-redes-cabeadas-e-wireless)
+    - [2.8. Redes ponto a ponto (P2P) e cliente-servidor](#28-redes-ponto-a-ponto-p2p-e-cliente-servidor)
+      - [2.8.1. Arquitetura cliente-servidor](#281-arquitetura-cliente-servidor)
+      - [2.8.2. Arquitetura ponto a ponto (Peer-to-Peer — P2P)](#282-arquitetura-ponto-a-ponto-peer-to-peer--p2p)
+      - [2.8.3. Comparação P2P x Cliente-servidor](#283-comparação-p2p-x-cliente-servidor)
+  - [3. Topologias de redes](#3-topologias-de-redes)
+    - [3.1. Topologia em barramento (Bus)](#31-topologia-em-barramento-bus)
+    - [3.2. Topologia em estrela (Star)](#32-topologia-em-estrela-star)
+    - [3.3. Topologia em anel (Ring)](#33-topologia-em-anel-ring)
+    - [3.4. Topologia em malha (Mesh)](#34-topologia-em-malha-mesh)
+    - [3.5. Topologia em árvore (Tree)](#35-topologia-em-árvore-tree)
+    - [3.6. Comparação das topologias de rede](#36-comparação-das-topologias-de-rede)
+  - [4. Exercícios de fixação](#4-exercícios-de-fixação)
+    - [Parte A — Questões conceituais](#parte-a--questões-conceituais)
+  - [5. Atividades práticas](#5-atividades-práticas)
+    - [Atividade 1 — Identificação de topologias no Packet Tracer](#atividade-1--identificação-de-topologias-no-packet-tracer)
 
-# 1. Conceitos fundamentais de redes de computadores
+## 1. Conceitos fundamentais de redes de computadores
 
-## 1.1. O que é uma rede de computadores?
+### 1.1. O que é uma rede de computadores?
 
 Uma rede de computadores é um **conjunto de dispositivos interconectados** que conseguem trocar informações e compartilhar recursos por meio de algum meio de comunicação e utilizando regras previamente estabelecidas (que chamamos de **protocolos**).
 
@@ -75,7 +75,7 @@ Portanto, uma rede de computadores permite principalmente:
 5. **Gerenciamento**: administração centralizada dos dispositivos e máximo.
 6. **Escalabilidade**: possibilidade de adicionar novos dispositivos e serviços.
 
-### 1.1.1. Exemplo prático: compartilhamento de uma impressora
+#### 1.1.1. Exemplo prático: compartilhamento de uma impressora
 
 Considere 3 computadores conectados à mesma rede e uma impressora de rede:
 
@@ -94,7 +94,7 @@ Os demais computadores também podem utilizar a mesma impressora, sem que seja n
 - É possível estabelecer permissões, autenticação e políticas de segurança 
   - *"quem acessa quais recursos"*
 
-## 1.2. Elementos necessários para a comunicação em rede
+### 1.2. Elementos necessários para a comunicação em rede
 
 Para que dois ou mais dispositivos consigam trocar informações, alguns elementos são necessários:
 
@@ -120,7 +120,7 @@ Por exemplo, quando você acessa um site pelo notebook, vários desses elementos
 
 Uma rede depende da combinação desses elementos. 
 
-## 1.3. Protocolos de comunicação
+### 1.3. Protocolos de comunicação
 
 Um protocolo de rede é um conjunto de regras que determina como os dispositivos devem se comunicar.
 
@@ -159,12 +159,12 @@ Por exemplo, ao acessar um site HTTPS, normalmente temos:
 
 A combinação desses protocolos permite que aplicações complexas funcionem sem que cada desenvolvedor precise implementar todos os mecanismos de comunicação do zero.
 
-# 2. Classificação das redes de computadores
+## 2. Classificação das redes de computadores
 
 As redes podem ser classificadas de diferentes maneiras. 
 - Uma das classificações mais utilizadas considera a **abrangência geográfica** (a distância física aproximada entre os dispositivos conectados).
 
-## 2.1. PAN - Personal Area Network 
+### 2.1. PAN - Personal Area Network 
 
 Uma PAN (rede de área pessoal) é uma rede de pequena abrangência , geralmente utilizada para **conectar dispositivos próximos a uma pessoa**.
 
@@ -186,7 +186,7 @@ A tecnologia **Bluetooth** é bastante utilizada nesse tipo de rede, mas não é
 - Baixo consumo energético (o que é ótimo para dispositivos móveis, fones de ouvido, IoT, etc).
 - Pode utilizar tecnologias cabeadas ou sem fio.
 
-## 2.2. LAN - Local Area Network
+### 2.2. LAN - Local Area Network
 
 Uma LAN (rede de área local) é uma rede que conecta dispositivos em uma área geográfica limitada, como:
 
@@ -226,7 +226,7 @@ Um laboratório de informática possui:
 
 Todos esses dispositivos podem integrar uma mesma LAN.
 
-## 2.3. WLAN — Wireless Local Area Network
+### 2.3. WLAN — Wireless Local Area Network
 
 Uma WLAN (rede local sem fio) é uma rede local que utiliza comunicação sem fio, geralmente por meio da tecnologia Wi-Fi (mas não exclusivamente - podemos utilizar outras tecnologias também).
 
@@ -255,7 +255,7 @@ Em uma WLAN, os dispositivos se comunicam por meio de sinais de radio, normalmen
 
 Uma WLAN é, portanto, uma modalidade de LAN. A diferença principal está no meio de transmissão utilizado (meio sem fio).
 
-## 2.4. MAN — Metropolitan Area Network
+### 2.4. MAN — Metropolitan Area Network
 
 Uma MAN (rede metropolitana) interconecta redes em uma região metropolitana, podendo abranger diferentes bairros ou municípios próximos.
 
@@ -271,7 +271,7 @@ Imagine uma universidade que possui três campi (tres locais diferentes) em dife
 - Utilização frequente de fibra óptica.
 - Pode ser operada por uma organização ou por provedores de telecomunicações (operadoras - como a TIM, Claro, Vivo, etc).
 
-## 2.5. WAN — Wide Area Network
+### 2.5. WAN — Wide Area Network
 
 Uma WAN (rede de longa distância) conecta **redes geograficamente distantes**, podendo abranger países e continentes.
 
@@ -293,7 +293,7 @@ As tecnologias utilizadas podem incluir:
 **A Internet é o exemplo mais conhecido de uma rede  de alcance mundial**, embora tecnicamente seja uma interconexão global de inúmeras redes independentes.
 - Isto é, a **Internet é um conjunto de redes WAN**, que conecta redes de diferentes organizações, governos e indivíduos em todo o mundo.
 
-## 2.6. Comparação entre os tipos de redes
+### 2.6. Comparação entre os tipos de redes
 
 | Tipo | Abrangência típica | Distância típica | Exemplo                            |
 | ---- | ------------------ | ---------------- | ---------------------------------- |
@@ -309,7 +309,7 @@ As tecnologias utilizadas podem incluir:
 - Uma rede não deixa de ser LAN simplesmente porque ocupa um edifício relativamente grande. 
 - **O critério principal é a abrangência e a arquitetura** da infraestrutura.
 
-## 2.7. Redes cabeadas e redes sem fio
+### 2.7. Redes cabeadas e redes sem fio
 
 Outra forma de classificar as redes considera o meio físico utilizado para transmitir informações.
 
@@ -341,7 +341,7 @@ Os meios mais comuns são:
 - Custos de instalação em determinados ambientes.
 - Limitações de distância impostas pelo meio físico e pelos padrões utilizados.
 
-### 2.7.2. Redes sem fio (wireless networks)
+#### 2.7.2. Redes sem fio (wireless networks)
 
 São redes que **utilizam ondas eletromagnéticas para transmitir informações**, dispensando a necessidade de um cabo físico entre os dispositivos que se comunicam.
 
@@ -373,7 +373,7 @@ As tecnologias mais conhecidas incluem:
   - Ondas de radio podem ter alcance limitado, dependendo da potência do transmissor, da frequência utilizada e das condições ambientais.
   - Equipamentos devem ficar perto do AP ou do roteador para garantir boa qualidade de sinal.
 
-### 2.7.3. Comparação entre Redes Cabeadas e Wireless
+#### 2.7.3. Comparação entre Redes Cabeadas e Wireless
 
 | Característica                   | Cabeada                            | Sem fio                  |
 | -------------------------------- | ---------------------------------- | ------------------------ |
@@ -387,14 +387,14 @@ As tecnologias mais conhecidas incluem:
 - Por exemplo, uma rede Wi-Fi moderna pode apresentar taxas superiores às de uma conexão Ethernet antiga. 
 - A comparação depende dos padrões, equipamentos, condições de operação e tecnologias empregados.
 
-## 2.8. Redes ponto a ponto (P2P) e cliente-servidor
+### 2.8. Redes ponto a ponto (P2P) e cliente-servidor
 
 Além da abrangência geográfica e do meio de transmissão, as redes podem ser **classificadas de acordo com a arquitetura de comunicação** utilizada e o compartilhamento de recursos.
 
 Duas arquiteturas importantes são ponto a ponto (**peer-to-peer** ou **P2P**) e cliente-servidor.
 
 
-### 2.8.1. Arquitetura cliente-servidor
+#### 2.8.1. Arquitetura cliente-servidor
 
 Na arquitetura cliente-servidor, determinados dispositivos disponibilizam serviços para outros dispositivos.
 - **Cliente**: computador que solicita um serviço. 
@@ -434,7 +434,7 @@ Nesse exemplo, os computadores dos funcionários atuam como **clientes** e o **s
   - **Solução**: utilizar balanceamento de carga (distribuição de carga entre múltiplos servidores), 
     - **Problema**: Mais servidores  = Maior custo de implementação e manutenção (mais maquinas para instalar, configurar e dar manutenção).
 
-### 2.8.2. Arquitetura ponto a ponto (Peer-to-Peer — P2P)
+#### 2.8.2. Arquitetura ponto a ponto (Peer-to-Peer — P2P)
 
 Em uma rede ponto a ponto, vieram para sanar os problemas de sobrecarga dos servidores.
 
@@ -468,7 +468,7 @@ Os computadores podem acessar os recursos compartilhados pelos demais, desde que
 - Dificuldade de realizar backups e aplicar políticas uniformes.
   - Cada computador precisa ser gerenciado individualmente, o que pode ser trabalhoso e propenso a erros.
 
-### 2.8.3. Comparação P2P x Cliente-servidor
+#### 2.8.3. Comparação P2P x Cliente-servidor
 
 | Característica    | P2P                                                                                | Cliente-servidor                                                                |
 | ----------------- | ---------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
@@ -487,7 +487,7 @@ Os computadores podem acessar os recursos compartilhados pelos demais, desde que
 Também é possível que o mesmo computador atue como cliente em uma comunicação e servidor em outra.
 - **Exemplo**: um computador pode acessar um servidor de arquivos (atuando como cliente) e, ao mesmo tempo, compartilhar uma impressora (atuando como servidor).
 
-# 3. Topologias de redes
+## 3. Topologias de redes
 
 Topologia é a **maneira como os dispositivos e os enlaces de comunicação estão organizados** em uma rede.
 - Ela descreve como os equipamentos estão interconectados e como a comunicação pode ocorrer entre eles.
@@ -506,7 +506,7 @@ Por exemplo, uma rede Ethernet pode possuir **topologia física em estrela**, co
 
 ![](./img/logical_physical_topology.png)
 
-## 3.1. Topologia em barramento (Bus)
+### 3.1. Topologia em barramento (Bus)
 
 Na topologia em barramento, todos os **dispositivos são conectados a um mesmo meio** físico compartilhado, por exemplo:
 - Mesmo cabo coaxial,
@@ -538,7 +538,7 @@ Quando um dispositivo transmite informações, o **sinal percorre o meio compart
 
 Atualmente, essa topologia é pouco utilizada, pois tem desempenho (velocidade, atraso, confiabilidade) inferior em comparação com outras topologias mais modernas.
 
-## 3.2. Topologia em estrela (Star)
+### 3.2. Topologia em estrela (Star)
 
 Na topologia em estrela, todos os dispositivos são conectados a um equipamento central (**switch**).
 
@@ -575,7 +575,7 @@ Quando um computador deseja transmitir informações para outro, os dados são e
 
 **A topologia em estrela é uma das mais utilizadas** em redes modernas.
 
-## 3.3. Topologia em anel (Ring)
+### 3.3. Topologia em anel (Ring)
 
 Na topologia em anel, **cada dispositivo é conectado a outros dois dispositivos**, formando um circulo (circuito fechado).
 
@@ -600,7 +600,7 @@ Dependendo da tecnologia utilizada, a transmissão pode ocorrer em uma ou nas du
 
 Atualmente, essa topologia é pouco utilizada, pois tem maior propensão a falhas e maior complexidade de gerenciamento.
 
-## 3.4. Topologia em malha (Mesh)
+### 3.4. Topologia em malha (Mesh)
 
 Na topologia em malha, os dispositivos possuem múltiplas conexões entre si (cada dispositivo pode estar conectado a mais de um outro dispositivo).
 
@@ -643,7 +643,7 @@ Por exemplo, para interligar 5 dispositivos entre si (de formar que todos possam
 
 $$ E(5) = \frac{5(5-1)}{2} = 10 $$
 
-## 3.5. Topologia em árvore (Tree)
+### 3.5. Topologia em árvore (Tree)
 
 A topologia em árvore organiza os dispositivos de forma hierárquica (veja exemplo abaixo), com um nó raiz e nós filhos (organizados em níveis hierárquicos).
 
@@ -670,7 +670,7 @@ A topologia em árvore organiza os dispositivos de forma hierárquica (veja exem
 - Maior complexidade de administração.
   - Cada nível da hierarquia precisa ser configurado e gerenciado.
 
-## 3.6. Comparação das topologias de rede
+### 3.6. Comparação das topologias de rede
 
 | Topologia  | Característica principal         | Principal limitação                             |
 | ---------- | -------------------------------- | ----------------------------------------------- |
@@ -682,13 +682,13 @@ A topologia em árvore organiza os dispositivos de forma hierárquica (veja exem
 
 ![comparativo de topologies](./img/topologies_comparison.jpg)
 
-# 4. Exercícios de fixação 
+## 4. Exercícios de fixação 
 
 Os exercícios a seguir foram elaborados para verificar se você compreendeu os conceitos apresentados. 
 
 Procure responder sem consultar o texto e, posteriormente, retorne às seções em que encontrar dificuldades.
 
-## Parte A — Questões conceituais
+### Parte A — Questões conceituais
 
 1\. O que é uma rede de computadores? Apresente pelo menos quatro benefícios proporcionados pela utilização de redes.
 
@@ -710,11 +710,11 @@ Procure responder sem consultar o texto e, posteriormente, retorne às seções 
 
 10\. Por que a topologia em estrela é amplamente utilizada nas redes Ethernet modernas?
 
-# 5. Atividades práticas 
+## 5. Atividades práticas 
 
 As atividades a seguir foram elaboradas para que você possa aplicar os conceitos apresentados, no laboratório de informática durante as aulas.
 
-## Atividade 1 — Identificação de topologias no Packet Tracer
+### Atividade 1 — Identificação de topologias no Packet Tracer
 
 ![atividade 1](./img/atividade_1_topologias_pkt_tracer.jpg)
 
