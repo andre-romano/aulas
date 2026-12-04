@@ -2,9 +2,9 @@
 # 2. Modelos de referência para redes e Encapsulamento
 
 **Sumário**:
+
 - [2. Modelos de referência para redes e Encapsulamento](#2-modelos-de-referência-para-redes-e-encapsulamento)
   - [1. Modelos de referência para redes](#1-modelos-de-referência-para-redes)
-    - [1.1. Por que precisamos de modelos de referência?](#11-por-que-precisamos-de-modelos-de-referência)
     - [1.2. Modelo OSI](#12-modelo-osi)
       - [Camada 1 — Física (Physical)](#camada-1--física-physical)
       - [Camada 2 — Enlace (Data Link)](#camada-2--enlace-data-link)
@@ -14,27 +14,25 @@
       - [Camada 6 — Apresentação (Presentation)](#camada-6--apresentação-presentation)
       - [Camada 7 — Aplicação (Application)](#camada-7--aplicação-application)
       - [Resumo das 7 camadas do modelo OSI (e dos seus PDUs)](#resumo-das-7-camadas-do-modelo-osi-e-dos-seus-pdus)
-    - [4.3. Modelo TCP/IP](#43-modelo-tcpip)
+    - [1.3. Modelo TCP/IP](#13-modelo-tcpip)
       - [Camada 1 -- Acesso à rede (Network Access)](#camada-1----acesso-à-rede-network-access)
       - [Camada 2 -- Camada de Internet (Internet)](#camada-2----camada-de-internet-internet)
       - [Camada 3 -- Camada de transporte (Transport)](#camada-3----camada-de-transporte-transport)
       - [Camada 4 -- Camada de aplicação (Application)](#camada-4----camada-de-aplicação-application)
-  - [5. Encapsulamento e desencapsulamento](#5-encapsulamento-e-desencapsulamento)
-    - [5.1. O que é encapsulamento?](#51-o-que-é-encapsulamento)
-    - [5.2. Como funciona o encapsulamento?](#52-como-funciona-o-encapsulamento)
-    - [5.3. O que acontece no destino? Desencapsulamento!](#53-o-que-acontece-no-destino-desencapsulamento)
-    - [5.4. Por que o encapsulamento é importante?](#54-por-que-o-encapsulamento-é-importante)
-    - [5.5 PDU — Protocol Data Unit](#55-pdu--protocol-data-unit)
-  - [6. Exercícios de fixação](#6-exercícios-de-fixação)
+  - [2. Encapsulamento e desencapsulamento](#2-encapsulamento-e-desencapsulamento)
+    - [2.1. O que é encapsulamento?](#21-o-que-é-encapsulamento)
+    - [2.2. Como funciona o encapsulamento?](#22-como-funciona-o-encapsulamento)
+    - [2.3. O que acontece no destino? Desencapsulamento](#23-o-que-acontece-no-destino-desencapsulamento)
+    - [2.4. Por que o encapsulamento é importante?](#24-por-que-o-encapsulamento-é-importante)
+    - [2.5 PDU — Protocol Data Unit](#25-pdu--protocol-data-unit)
+  - [3. Exercícios de fixação](#3-exercícios-de-fixação)
     - [Parte A — Modelos OSI e TCP/IP](#parte-a--modelos-osi-e-tcpip)
     - [Parte B — Encapsulamento](#parte-b--encapsulamento)
-  - [7. Atividades Praticas](#7-atividades-praticas)
+  - [4. Atividades Praticas](#4-atividades-praticas)
     - [Atividade 1 — Análise de protocolos com Cisco Packet Tracer](#atividade-1--análise-de-protocolos-com-cisco-packet-tracer)
     - [Atividade 2 — Camadas e encapsulamento com Cisco Packet Tracer](#atividade-2--camadas-e-encapsulamento-com-cisco-packet-tracer)
 
 ## 1. Modelos de referência para redes
-
-### 1.1. Por que precisamos de modelos de referência?
 
 Imagine que você esteja utilizando um aplicativo de mensagens no smartphone para enviar uma mensagem a alguém em outro país.
 
@@ -48,9 +46,9 @@ Essa operação aparentemente simples envolve diversas tecnologias:
 6. O dispositivo destinatário recebe os dados.
 7. O aplicativo interpreta a mensagem.
 
-Como existem muitos componentes e protocolos envolvidos, seria difícil desenvolver e administrar redes se todos os mecanismos fossem tratados como um único processo.
+Como existem muitos componentes e protocolos envolvidos, **seria difícil desenvolver e administrar redes se todos os mecanismos fossem tratados como um único processo**.
 
-Para resolver esse problema, foram desenvolvidos modelos de referência que organizam as funções da comunicação em diferentes camadas.
+Para resolver esse problema, foram desenvolvidos **modelos de referência** que organizam as funções da comunicação em diferentes camadas.
 
 Os modelos mais importantes são:
 
@@ -66,6 +64,7 @@ O modelo OSI (Open Systems Interconnection) foi desenvolvido pela ISO (Internati
 Seu objetivo é fornecer uma referência conceitual para compreender a comunicação entre sistemas computacionais.
 
 O modelo OSI possui sete camadas:
+
 - Camada 7 — Aplicação (Application)
 - Camada 6 — Apresentação (Presentation)
 - Camada 5 — Sessão (Session)
@@ -81,6 +80,7 @@ Cada camada possui responsabilidades específicas e interage com as camadas adja
 #### Camada 1 — Física (Physical)
 
 A camada física é responsável pela **transmissão dos bits através do meio** físico.
+
 - *"Como enviar dados (bits) em um cabo metálico, fibra óptica, etc?"*
 
 Ela trata das características elétricas, ópticas, mecânicas e de sinalização necessárias para transmitir informações.
@@ -98,29 +98,32 @@ Entre suas responsabilidades estão:
 - Transmissão e recepção de bits.
 
 Muitos desses assuntos são abordados em disciplinas de física, eletrônica e telecomunicações.
+
 - Logo, nao iremos entrar em detalhes sobre esses assuntos aqui.
 
 **Exemplo de uso**:
 
 - Quando um computador envia dados por um **cabo Ethernet**, a camada física é responsável por transformar os bits em sinais elétricos apropriados para transmissão pelo cabo metálico de pares trançados (veja imagem abaixo).
 
-![](./img/ethernet_cable_twisted_pair.jpg)
+![Cabo Ethernet](./img/ethernet_cable_twisted_pair.jpg)
 
 **Unidade de dados**: bits.
+
 - A camada física **transmite uma sequencia de bits**, ate terminar a mensagem enviada (que chamamos de **frame** ou **quadro**).
 - Para isso sao usados bits de sincronização, que permitem ao receptor identificar o inicio (**start bit**) e o fim da mensagem (**stop bit**).
 - Veja imagem ilustrativa abaixo.
 
-![](./img/asynchronous-transmission.webp)
+![envio assíncrono](./img/asynchronous-transmission.webp)
 
 #### Camada 2 — Enlace (Data Link)
 
 A camada de enlace é responsável pela comunicação entre dispositivos diretamente conectados por um enlace (link - formado por cabos, fibra óptica, etc que estão ligado entre placas de rede).
+
 - Para isso, a camada de enlace organiza os dados em **quadros** (**frames**).
 - **Quadro**: Menor unidade de dados tratada pela camada de enlace. É uma sequencia de bits que contem informações de controle (protocolos) e dados da aplicação (**carga útil** ou **payload**).
   - Os protocolos sao armazenados no **cabeçalho** do quadro, que contem informações de controle, como endereços MAC de origem e destino, tipo do protocolo transportado, etc (veja imagem abaixo).
 
-![](./img/ethernet-frame.jpg)
+![Quadro Ethernet](./img/ethernet-frame.jpg)
 
 Entre suas funções estão:
 
@@ -145,7 +148,8 @@ O **switch** (ou **access point**) utiliza essas informações para decidir por 
 
 ![tabela de endereços MAC](./img/mac_addr_table.jpg)
 
-Protocolos associados:
+**Protocolos associados**:
+
 - Ethernet (IEEE 802.3).
 - Wi-Fi (IEEE 802.11).
 
@@ -211,7 +215,7 @@ Os dois principais protocolos são **TCP** e **UDP**.
 - Não garante ordenação.
 - Possui menor sobrecarga de protocolo.
   - Isso significa que o cabeçalho do UDP é menor do que o cabeçalho do TCP, resultando em menos bytes de controle sendo transmitidos.
-  - Logo, a **velocidade de transmissão pode ser maior** (pois temos menos dados pra enviar), 
+  - Logo, a **velocidade de transmissão pode ser maior** (pois temos menos dados pra enviar),
   - Além disso, como ele nao oferece nenhum serviço de confiabilidade, ele exige menos processamento (CPU, memoria, etc) para enviar e receber dados.
 - É utilizado por **aplicações que podem se beneficiar de menor latência** ou de mecanismos próprios de recuperação.
 
@@ -247,6 +251,7 @@ Imagine uma aplicação que estabelece uma sessão de comunicação com outro si
 A camada de sessão fornece o modelo conceitual para organizar esse tipo de funcionalidade.
 
 É importante observar que, na arquitetura TCP/IP moderna, essas funções frequentemente são implementadas pelas próprias aplicações ou por bibliotecas e protocolos de outras camadas.
+
 - **Não existe necessariamente um protocolo independente para cada camada OSI**.
 - Isto porque a Internet usa um modelo OSI reduzido (**modelo IP**), com menos camadas (possui 5 camadas apenas).
 - **Nesse modelo IP, nao ha camada de sessão, nem camada de apresentação**. As funcionalidades dessas camadas sao implementadas por protocolos de outras camadas ou diretamente pelas aplicações.
@@ -270,6 +275,7 @@ Um sistema precisa transmitir uma informação textual utilizando uma codificaç
 Outro exemplo é a utilização de mecanismos criptográficos para proteger os dados transmitidos.
 
 Assim como ocorre com a camada de sessão, **essas funcionalidades podem ser implementadas em diferentes pontos da arquitetura** TCP/IP.
+
 - No **modelo IP nao há a camada de apresentação**, mas as funcionalidades podem ser implementadas em protocolos de outras camadas ou diretamente pelas aplicações.
 
 #### Camada 7 — Aplicação (Application)
@@ -290,6 +296,7 @@ Ela permite que aplicações utilizem os recursos da rede sem precisar implement
 **Exemplo**:
 
 Quando um usuário digita o endereço de um site no navegador, a aplicação utiliza serviços e protocolos de rede para localizar o servidor e solicitar o conteúdo.
+
 - O servidor então envia a pagina da Web usando o protocolo HTTP (Hypertext Transfer Protocol).
 
 **Unidade de dados**: carga útil (payload).
@@ -306,11 +313,11 @@ Quando um usuário digita o endereço de um site no navegador, a aplicação uti
 | 2      | Enlace       | Comunicação por enlaces e quadros       | quadro (frame)                                        |
 | 1      | Física       | Transmissão de bits                     | bits                                                  |
 
-![](./img/pdu_osi.png)
+![PDU do modelo OSI](./img/pdu_osi.png)
 
 Uma maneira de memorizar a sequência é começar pela camada física, responsável por transportar os bits, e avançar até a camada de aplicação, que oferece os serviços utilizados pelos programas.
 
-### 4.3. Modelo TCP/IP
+### 1.3. Modelo TCP/IP
 
 O modelo TCP/IP representa a arquitetura de comunicação utilizada na Internet.
 
@@ -321,6 +328,7 @@ Diferentemente do modelo OSI, que possui 7 camadas, a representação tradiciona
 #### Camada 1 -- Acesso à rede (Network Access)
 
 É responsável pela:
+
 - **comunicação no enlace** (link) entre dispositivos,
 - **transmissão dos dados** (meio físico).
 
@@ -349,7 +357,8 @@ Seu principal protocolo é o IP.
 
 Responsável pela comunicação entre aplicações, usando **portas TCP** ou **UDP**.
 
-Exemplos:
+**Exemplos**:
+
 - TCP/80 (HTTP).
 - TCP/443 (HTTPS).
 - UDP/53 (DNS).
@@ -365,19 +374,21 @@ Disponibiliza serviços fornecidos pelas aplicações (contem a mensagens da apl
 - DHCP (payload: solicitação de endereço IP).
 - FTP (payload: arquivo transferido).
 
-## 5. Encapsulamento e desencapsulamento
+## 2. Encapsulamento e desencapsulamento
 
-### 5.1. O que é encapsulamento?
+### 2.1. O que é encapsulamento?
 
 Encapsulamento é o **processo pelo qual cada camada da arquitetura de rede adiciona informações de controle** aos dados recebidos da camada superior.
+
 - Essas informações adicionais são chamadas de **cabeçalhos (headers)**.
 
 O objetivo é permitir que os dados sejam transmitidos e interpretados corretamente pelo dispositivo de destino.
 
 **Exemplo**: Imagine que você deseja enviar uma mensagem de um computador A para outro computador B conectado à Internet.
-- A mensagem não é simplesmente enviada como um bloco de texto. 
+
+- A mensagem não é simplesmente enviada como um bloco de texto.
 - Ela passa por diferentes protocolos, que adicionam informações necessárias para a comunicação.
-  - **Protocolo de Enlace (Ethernet)**: adiciona endereços MAC de origem e destino 
+  - **Protocolo de Enlace (Ethernet)**: adiciona endereços MAC de origem e destino.
     - **MAC de origem**: endereço físico da NIC da máquina que enviou a mensagem.
     - **MAC de destino**: endereço físico da NIC da máquina que deve receber a mensagem.
   - **Protocolo de Rede (IP)**: adiciona endereços IP de origem e destino.
@@ -389,7 +400,7 @@ O objetivo é permitir que os dados sejam transmitidos e interpretados corretame
   - **Protocolo de Aplicação (HTTP)**: adiciona informações específicas da aplicação.
     - **Ex**: método HTTP (GET, POST), cabeçalhos HTTP, corpo da mensagem.
 
-### 5.2. Como funciona o encapsulamento?
+### 2.2. Como funciona o encapsulamento?
 
 Considere uma aplicação que deseja enviar uma mensagem utilizando TCP/IP sobre Ethernet.
 
@@ -404,6 +415,7 @@ Exemplo: uma requisição HTTP, como abaixo:
 `GET /index.html HTTP/1.1`
 
 Nosso pacote esta com a seguinte estrutura (ate agora):
+
 ```text
 ------------------
 |      Dados     |
@@ -424,6 +436,7 @@ Esse cabeçalho contém informações como:
 - Outros detalhes do protocolo.
 
 **Segmento TCP** (ate o momento ele ainda nao é um pacote, pois pra virar pacote ele precisa ser encapsulado na camada de rede):
+
 ```text
 ------------------
 |      Dados     |
@@ -445,6 +458,7 @@ Entre as informações incluídas estão:
 - Outras informações do protocolo IP.
 
 **Pacote IP** (agora temos um pacote de fato):
+
 ```text
 ------------------
 |      Dados     |
@@ -468,6 +482,7 @@ Entre essas informações estão:
 - Outras informações do protocolo.
 
 **Quadro Ethernet** (agora temos um quadro, pronto para ser transmitido pelo meio físico):
+
 ```text
 ----------------------
 |        Dados       |
@@ -485,16 +500,17 @@ Entre essas informações estão:
 **5\. Camada física**
 
 O quadro Ethernet é convertido em sinais e transmitido pelo meio físico, na forma de:
-- Eletricidade (cabos metálicos), 
-- Luz (fibra óptica), 
-- Ondas de rádio (Wi-Fi), 
+
+- Eletricidade (cabos metálicos),
+- Luz (fibra óptica),
+- Ondas de rádio (Wi-Fi),
 - etc
 
 **Visão geral do processo de encapsulamento**:
 
-![](./img/encapsulation.jpg)
+![encapsulamento](./img/encapsulation.jpg)
 
-### 5.3. O que acontece no destino? Desencapsulamento!
+### 2.3. O que acontece no destino? Desencapsulamento
 
 No dispositivo de destino ocorre o processo inverso, chamado **desencapsulamento**.
 
@@ -512,7 +528,7 @@ Assim, a mensagem chega ao programa que deve interpretá-la.
 
 ![encapsulamento e desencapsulamento](./img/encapsulation.jpg)
 
-### 5.4. Por que o encapsulamento é importante?
+### 2.4. Por que o encapsulamento é importante?
 
 O encapsulamento permite que diferentes tecnologias e protocolos trabalhem conjuntamente.
 
@@ -522,9 +538,10 @@ Da mesma maneira, a camada Ethernet não precisa compreender o conteúdo da mens
 
 Cada camada executa suas próprias responsabilidades.
 
-### 5.5 PDU — Protocol Data Unit
+### 2.5 PDU — Protocol Data Unit
 
 Para esse processo de encapsulamento e desencapsulamento funcionar, cada camada precisa definir uma unidade de dados que deseja manipular.
+
 - Essa unidade de dados é chamada **PDU (Protocol Data Unit)**.
 - Assim, cada camada trabalha com sua própria PDU.
 
@@ -539,6 +556,7 @@ A nomenclatura tradicional é:
 | Física     | Bits                                             |
 
 **Importante**: os roteadores e switches também realizam desencapsulamento e encapsulamento.
+
 - Para saber por onde o pacote deve ser encaminhado, o roteador precisa analisar o cabeçalho IP (ou seja, **desencapsular o frame**).
 - Depois, ele precisa encapsular o pacote em um novo quadro Ethernet para enviá-lo à próxima etapa do caminho.
 - De forma parecida um switch precisa analisar o cabeçalho Ethernet para decidir por qual porta encaminhar o quadro, e depois encapsular o quadro em outro quadro Ethernet para enviá-lo à próxima etapa do caminho.
@@ -547,6 +565,7 @@ A nomenclatura tradicional é:
 ![encapsulamento em roteador e switch](./img/encapsulation_router_switch.jpg)
 
 **Importante**: o endereço MAC de origem e destino do quadro normalmente muda a cada salto (ex: pc0 → switch → pc2), enquanto os endereços IP de origem e destino geralmente permanecem os mesmos durante o encaminhamento (exceto quando ha um operação de NAT envolvida - veremos isso mais a frente).
+
 - Isto é, quando um pacote IP atravessa vários switches e roteadores, **o switch remove o cabeçalho Ethernet e adiciona um novo cabeçalho Ethernet**.
 - Nesse novo cabeçalho **endereço MAC de origem muda para representar o MAC do equipamento que esta enviando o quadro**.
 - De forma parecida, o endereço **MAC de destino do quadro Ethernet muda também**, para que este quadro possa ser encaminhado corretamente para o proximo salto (ex: **pc0** -> **switch** , terá MAC de origem de **pc0**, e MAC de destino do **switch**).
@@ -555,15 +574,17 @@ A nomenclatura tradicional é:
 ![encaminhamento l2](./img/hop-forwarding.jpg)
 
 Isso explica por que os endereços MAC e IP possuem finalidades diferentes.
+
 - O MAC é usado para marcar quem enviou e quem recebera o quadro em um enlace local (cabo metálico, fibra, onda de radio, etc.).
 - O IP é usado para marcar a origem (real, quem de fato iniciou a comunicação - ou seja, quem criou o pacote) o destino final do pacote, e **nao muda durante o encaminhamento dentro de uma mesma rede**.
 - O IP so muda se o pacote precisar atravessar para uma rede diferente, e nesse caso o roteador que faz uma operação chamada de **NAT (Network Address Translation)** vai alterar o IP de origem do pacote, para que ele possa ser encaminhado corretamente para a rede de destino (veremos esse conceito de NAT mais a frente na disciplina).
 
 De forma similar ao MAC e IP, as portas dos protocolos de transporte (TCP ou UDP) também possuem finalidades especificas.
+
 - O número da **porta de origem indica qual aplicação enviou o pacote** (ex: Google Chrome, Firefox, cliente de email, vscode, etc.).
 - O número da **porta de destino indica qual aplicação deve receber o pacote** (ex: servidor web, servidor de email, servidor de banco de dados, etc.).
-- **Analogia**: 
-  - o endereço IP de destino seria como uma identificação do prédio (onde um pacote deve ser entregue pelos correios), 
+- **Analogia**:
+  - o endereço IP de destino seria como uma identificação do prédio (onde um pacote deve ser entregue pelos correios),
     - **Quem entrega**: roteador (ou switch, dependendo do caso)
       - na nossa analogia seria o carteiro.
   - a porta de destino seria como o número do apartamento (qual aplicação deve receber o pacote dentro do prédio).
@@ -573,6 +594,7 @@ De forma similar ao MAC e IP, as portas dos protocolos de transporte (TCP ou UDP
 ![exemplo de troca de portas e ip](./img/port-origin-destination.jpg)
 
 Veja o exemplo da imagem acima:
+
 - Observe o pacote enviado pelo PC da esquerda.
   - O IP de origem 128.119.91.53 representa o endereço do computador que enviou o pacote (no caso, o PC da esquerda).
   - A porta de origem 35466 representa a aplicação que enviou o pacote (exemplo, o navegador Google Chrome desse PC de origem).
@@ -584,7 +606,7 @@ Veja o exemplo da imagem acima:
   - O IP de destino 128.119.91.53 representa o endereço do computador que deve receber o pacote (no caso, o PC da esquerda).
   - A porta de destino 35466 representa a aplicação que deve receber o pacote (exemplo, o navegador Google Chrome desse PC de destino).
 
-## 6. Exercícios de fixação
+## 3. Exercícios de fixação
 
 ### Parte A — Modelos OSI e TCP/IP
 
@@ -600,16 +622,16 @@ Veja o exemplo da imagem acima:
 ### Parte B — Encapsulamento
 
 9. Explique o processo de encapsulamento e desencapsulamento.
-10.  Qual é a finalidade dos cabeçalhos adicionados durante o encapsulamento?
-11.  O que acontece com os endereços MAC e IP durante o encaminhamento de pacotes em uma rede? 
-     1.   Eles mudam ou permanecem os mesmos? 
-     2.   Quando eles mudam e quando permanecem os mesmos? Explique.
-12.  Diferencie segmento, pacote, quadro e bits.
-13.  Por que um roteador precisa reconstruir o quadro recebido antes de encaminhar o pacote por outra interface?
-14.  Qual é a diferença entre os endereços MAC e IP? Por que ambos são necessários?
-15.  Porque as portas de origem e destino são importantes no transporte de dados entre aplicações?
+10. Qual é a finalidade dos cabeçalhos adicionados durante o encapsulamento?
+11. O que acontece com os endereços MAC e IP durante o encaminhamento de pacotes em uma rede?
+     1. Eles mudam ou permanecem os mesmos?
+     2. Quando eles mudam e quando permanecem os mesmos? Explique.
+12. Diferencie segmento, pacote, quadro e bits.
+13. Por que um roteador precisa reconstruir o quadro recebido antes de encaminhar o pacote por outra interface?
+14. Qual é a diferença entre os endereços MAC e IP? Por que ambos são necessários?
+15. Porque as portas de origem e destino são importantes no transporte de dados entre aplicações?
 
-## 7. Atividades Praticas
+## 4. Atividades Praticas
 
 ### Atividade 1 — Análise de protocolos com Cisco Packet Tracer
 
@@ -651,11 +673,12 @@ Responda:
 7. Porque existem vários pacotes TCP sendo enviados para carregar a página web? Pesquise sobre o conceito de **handshake TCP** e explique.
 8. Porque o handshake TCP é necessário para estabelecer a comunicação entre o cliente e o servidor? Qual a sua finalidade?
 9. Que informações estão contidas nos cabeçalhos dos protocolos observados? Pesquise sobre os campos de cada protocolo e explique.
-10. Ao final da atividade, salve suas respostas em um documento (Word, Google Docs, etc) e envie para o AVA 
-    1.  Lembre-se de colocar o seu nome e matricula no inicio do documento.
-    2.  Inclua informações de outros colegas que participaram da atividade, se a atividade for em grupo/dupla.
+10. Ao final da atividade, salve suas respostas em um documento (Word, Google Docs, etc) e envie para o AVA
+    1. Lembre-se de colocar o seu nome e matricula no inicio do documento.
+    2. Inclua informações de outros colegas que participaram da atividade, se a atividade for em grupo/dupla.
 
-**IMPORTANTE**: Pacotes **STP (Spanning Tree Protocol)** podem aparecer na captura, mas eles não são relevantes para a análise da comunicação entre o PC e o Servidor. 
+**IMPORTANTE**: Pacotes **STP (Spanning Tree Protocol)** podem aparecer na captura, mas eles não são relevantes para a análise da comunicação entre o PC e o Servidor.
+
 - O STP é utilizado para evitar **loops** em redes com switches, mas não está diretamente relacionado à transmissão de dados entre os dispositivos que você está analisando.
 - Observe que pacotes STP sao gerados pelos switches, e sao processados apenas pelos switches, nao pelos PCs ou Servidor (na ferramenta "**Simulation**" do Cisco Packet Tracer voce pode visualizar o tráfego de pacotes STP melhor).
 - Se desejar, pesquise sobre o STP para entender seu funcionamento, mas não se preocupe em analisá-lo nesta atividade (iremos ver seu funcionamento em uma atividade futura).

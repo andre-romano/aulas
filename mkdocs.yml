@@ -4,12 +4,8 @@ site_dir: "site"
 
 # Exclude repository config/meta files from being published
 exclude_docs: |
-  .github/
   .git/
-  .js/
-  .gitignore
-  .gitattributes
-  LICENSE
+  .markdownlint.json
   mkdocs.yml
   mkdocs_hooks.py
 

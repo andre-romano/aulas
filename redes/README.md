@@ -2,7 +2,7 @@
 
 Esta página contém as aulas e demais o conteúdos auxiliares da disciplina.
 
-**Sumário**
+**Sumário**:
 
 - [Redes de Computadores](#redes-de-computadores)
   - [Guias de Estudo](#guias-de-estudo)
@@ -37,6 +37,7 @@ Os seguintes projetos podem ser passados para você no decorrer da disciplina:
 - [Projeto 02 - Aplicação de Chat Cliente-Servidor](./PROJETO_02/)
 
 ## Ferramentas
+
 - [Cisco Packet Tracer](https://www.netacad.com/resources/lab-downloads?courseLang=en-US)
   - Voce precisará criar uma conta na Cisco Networking Academy para baixar o Packet Tracer.
 - [VirtualBox](https://www.virtualbox.org/wiki/Downloads)
@@ -49,4 +50,5 @@ Os seguintes projetos podem ser passados para você no decorrer da disciplina:
 - [Video-aulas do Modelo OSI](https://www.youtube.com/watch?v=7sW8CXVx7IU)
 
 ## Tutoriais e Conteúdo Complementar
+
 - [Modelo OSI](https://www.alura.com.br/artigos/conhecendo-o-modelo-osi)

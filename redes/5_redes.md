@@ -1,6 +1,7 @@
 # 5. Endereçamento IPv4 e Sub-redes (subnetting)
 
 **Sumário**:
+
 - [5. Endereçamento IPv4 e Sub-redes (subnetting)](#5-endereçamento-ipv4-e-sub-redes-subnetting)
   - [1. O que é um endereço IP?](#1-o-que-é-um-endereço-ip)
   - [2. Estrutura de um endereço IPv4](#2-estrutura-de-um-endereço-ipv4)
@@ -29,7 +30,8 @@
     - [9.2. Atividade prática 2 - Sub-redes](#92-atividade-prática-2---sub-redes)
 
 O endereçamento IP é um dos fundamentos das redes de computadores. Enquanto os equipamentos de camada 2, como switches, permitem a comunicação entre dispositivos de uma mesma rede local, o protocolo IP possibilita a comunicação entre redes diferentes.
-- **Lembrete**: 
+
+- **Lembrete**:
   - O protocolo IP é um **protocolo de camada L3 (camada de rede do modelo OSI)**, responsável pelo endereçamento e roteamento de pacotes entre redes.
   - Switches enviam **quadros** usando **endereços MAC (camada L2)**, enquanto **roteadores** enviam **pacotes** usando **endereços IP (camada L3)**.
 
@@ -49,30 +51,36 @@ Para compreender o funcionamento de uma rede, **não basta** saber que um comput
 
 Um endereço IP (Internet Protocol Address) é um **identificador lógico (endereço)** atribuído a uma **interface de rede (porta de rede)** para permitir sua identificação e comunicação em uma rede que utiliza o protocolo IP.
 
-Imagine uma instituição de ensino com vários computadores, impressoras e servidores. 
+Imagine uma instituição de ensino com vários computadores, impressoras e servidores.
+
 - Para que esses dispositivos possam trocar informações utilizando o protocolo IP, cada interface de rede precisa possuir um endereço IP **diferente**.
 
 **Exemplo**:
 
 No exemplo abaixo, todos os dispositivos da rede A pertencem a faixa de endereços definida por 192.168.1.0/24.
+
 - Essa faixa vai do IP ``192.168.1.0`` ao IP ``192.168.1.255`` (veremos depois porque).
 
 Observe que os dispositivos que estão na mesma rede (por exemplo, a rede A) possuem **endereços IP diferentes**, mas compartilham a mesma rede lógica.
+
 - Isto é, todos os endereços IP da rede A pertencem à mesma faixa de endereços.
 - Todos podem se comunicar entre si usando somente o switch (endereços MAC), sem a necessidade de um roteador.
 
-![](./img/cisco_router_config.jpg)
+![Configuração do roteador Cisco](./img/cisco_router_config.jpg)
 
 Ja a rede B pertence a faixa de endereços definida por 10.0.0.0/8.
+
 - Essa faixa vai do IP ``10.0.0.0`` ao IP ``10.255.255.255``.
 
-Se um PC da rede ``A`` tentar se comunicar com outro PC da rede ``B``, ele não conseguirá fazer isso diretamente, pois estão em redes diferentes. 
+Se um PC da rede ``A`` tentar se comunicar com outro PC da rede ``B``, ele não conseguirá fazer isso diretamente, pois estão em redes diferentes.
+
 - Nesse caso, será necessário enviar o pacote para um roteador, que encaminhará ele para a rede correta (interface de saída correta).
 - Nesse caso, o roteador receberá o pacote da rede ``A`` pela porta ``gig0/0``, e encaminhará para a rede ``B`` pela porta ``gig0/1``.
 
 **ATENÇÃO**:
-- Note que `gig` é o tipo de placa de rede (NIC) do roteador (Gigabit Ethernet), que é uma placa de rede capaz de enviar e receber dados a **1 Gbps**. 
-- Se fosse uma placa do tipo ``fa`` (Fast Ethernet) seria uma placa de rede capaz de enviar e receber dados a **100 Mbps**. 
+
+- Note que `gig` é o tipo de placa de rede (NIC) do roteador (Gigabit Ethernet), que é uma placa de rede capaz de enviar e receber dados a **1 Gbps**.
+- Se fosse uma placa do tipo ``fa`` (Fast Ethernet) seria uma placa de rede capaz de enviar e receber dados a **100 Mbps**.
 - O número após a barra indica o número da porta.
   - **Exemplo**: `gig0/1` significa que é a **porta 1** da placa de rede **GigabitEthernet0** do roteador.
   - Assim, uma **interface de rede é identificada pelo tipo de placa e pelo número da porta** (ex: `gig0/1`, `fa1/3`, etc).
@@ -80,10 +88,9 @@ Se um PC da rede ``A`` tentar se comunicar com outro PC da rede ``B``, ele não 
   - **Cada interface possui um endereço IP diferente** (exceto switches e hubs, que nao trabalham na camada 3, ou seja, que nao utilizam endereços IP).
 
 **IMPORTANTE**: Para descobrir a qual porta cada cabo esta conectado no roteador, dentro do Packet Tracer, basta colocar o **mouse em cima do cabo**.
+
 - O Packet Tracer irá exibir a porta para você (veja imagem abaixo).
-
-![](./img/cisco_router_config_ports.jpg)
-
+![Configuração das portas do roteador Cisco](./img/cisco_router_config_ports.jpg)
 
 O endereço IP é diferente do endereço MAC:
 
@@ -95,25 +102,29 @@ O endereço IP é diferente do endereço MAC:
 | Exemplo: `00:1A:2B:3C:4D:5E`                                                                  | Exemplo: `192.168.1.10`                                      |
 
 Um computador pode **manter o mesmo endereço MAC** (que é definido pelo fabricante da placa de rede) **ao se conectar a redes distintas**.
+
 - Contudo, ele pode **receber endereços IP diferentes**, para cada uma das redes às quais se conecta.
 
-**Importante**: um equipamento pode ter mais de uma interface de rede e, consequentemente, mais de um endereço IP. 
+**Importante**: um equipamento pode ter mais de uma interface de rede e, consequentemente, mais de um endereço IP.
 
 ## 2. Estrutura de um endereço IPv4
 
 O **IPv4** utiliza endereços de **32 bits**.
+
 - Isso significa que **cada endereço é composto por 32 dígitos binários**, sendo cada dígito um bit, que pode assumir os valores 0 ou 1.
 
 **Exemplo**:
 
-```
+```text
 11000000  10101000  00000001  00001010
 ```
 
 Para facilitar a leitura humana, **esses 32 bits são divididos em 4 grupos de 8 bits**, chamados de **octetos**.
+
 - Cada octeto é convertido para decimal e os quatro valores são separados por pontos.
 
-**Exemplo**: 
+**Exemplo**:
+
 - **Endereço IPv4**: 192.168.1.10
 - **Representação binária**: 11000000 . 10101000 . 00000001 . 00001010 (veremos como fazer essa conversão de decimal para binário adiante).
 
@@ -127,6 +138,7 @@ Cada octeto possui 8 bits. Portanto, seu valor decimal pode variar de **0 a 255*
 Assim, cada octeto pode representar **256 valores diferentes**.
 
 Exemplos de endereços IPv4:
+
 - `10.0.0.1`
 - `74.123.45.67`
 - `172.16.5.20`
@@ -134,15 +146,18 @@ Exemplos de endereços IPv4:
 - `8.8.8.8`
 
 Existem ao todo $2^{32}$ = **4.294.967.296 endereços IPv4 possíveis**.
+
 - Do IP `0.0.0.0` ao IP `255.255.255.255`.
 - Isso é suficiente?
 
 Se considerarmos que existem pelo menos 8 bilhões de pessoas no mundo, e que cada pessoa possui pelo menos 1 dispositivo conectado à internet (computador, celular, tablet, etc), **não temos IPs suficientes para todo mundo**.
+
 - **Solução**: o IPv6, que utiliza endereços de 128 bits, permitindo $2^{128}$ endereços possíveis.
 - Se for feito o calculo, $2^{128}$ é um número tão grande que é praticamente impossível de imaginar.
 - Esse número é tão grande que, **se cada átomo do universo tivesse um endereço IPv6, todos os átomos do universo teriam um endereço IPv6 e ainda sobrariam endereços** disponíveis.
 
 Contudo, a mesma teoria que aprenderemos sobre endereçamento IPv4 também se aplica ao IPv6, com algumas poucas diferenças.
+
 - Por isso, é importante aprender o IPv4 primeiro, antes de estudar o IPv6.
 
 ### 2.1. Conversão de binário para decimal
@@ -150,12 +165,14 @@ Contudo, a mesma teoria que aprenderemos sobre endereçamento IPv4 também se ap
 Para trabalharmos com IPs, precisaremos entender como converter números binários em decimais e vice-versa.
 
 Para facilitar diferenciar um número binário de um decimal, podemos utilizar o **subscrito** para **indicar a base** do número.
+
 - **Exemplo**: $1100\ 0000_2$ = $192_{10}$
   - Isto é, o número binário ``1100 0000`` é equivalente ao número decimal ``192``.
 - **Exemplo**: $1010\ 1000_2$ = $168_{10}$
   - Isto é, o número binário ``1010 1000`` é equivalente ao número decimal ``168``.
 
 Para converter um número binário em decimal, devemos considerar o **valor posicional de cada bit (índice)**.
+
 - Para encontrar o índice de cada bit, **contamos da direita para a esquerda, começando do 0**.
 
 **Exemplo**:
@@ -179,7 +196,7 @@ $$
 
 **Outro exemplo**: Seja o número binário ``10101000``, calcule seu valor em decimal.
 
-```
+```text
 Índice: 7 6 5 4 3 2 1 0
    Bit: 1 0 1 0 1 0 0 0
 ```
@@ -200,18 +217,21 @@ $$
 \text{Decimal} = b_i \cdot 2^i + b_{i-1} \cdot 2^{i-1} + \cdots + b_0 \cdot 2^0
 $$
 
-, onde 
+, onde
+
 - $i$ é o iésimo bit do número binário
 - $b_i$ é o valor do iésimo bit (que pode ser 0 ou 1).
 - $2^i$ é o peso do iésimo bit (2 é a base, $i$ é o índice).
 
 Como $b_i$ pode ser 0 ou 1 (no caso de números binários), apenas os bits que possuem valor 1 contribuem para a soma final.
+
 - Isto é, somamos os pesos das posições que possuem bit 1, e ignoramos as posições que possuem bit 0.
 - Considere como peso de cada posição o valor de $2^i$, em que $i$ é o índice da posição do bit, contando da direita para a esquerda, começando do 0.
 
 ### 2.2. Conversão de decimal para binário
 
 Para converter um número decimal em binário, **dividimos o número decimal sucessivamente o número por 2** até alcançar um quociente que nao possa ser mais dividido (quando o quociente for 0 ou 1).
+
 - Quando alcançamos o quociente 0 ou 1, **fazemos a leitura da direita para a esquerda**, pegando o último quociente (0 ou 1) e todos os restos 0 ou 1.
 
 **Exemplo**: converter o número decimal 26 para binário.
@@ -242,7 +262,7 @@ $$
 
 **Outro exemplo**: Converta o número decimal 34 para binário.
 
-![](./img/decimal_to_binary_conversion.png)
+![Conversão de decimal para binário](./img/decimal_to_binary_conversion.png)
 
 **Resultado**:
 
@@ -260,6 +280,7 @@ $$
 Vimos a representação binária na seção anterior, porque números binários são fundamentais para o cálculo de sub-redes!
 
 A **máscara de sub-rede** determina:
+
 - **qual parte de um endereço IPv4 identifica a rede**,
 - **qual parte identifica o host**.
 
@@ -270,7 +291,7 @@ Na máscara:
 - **Bits 1** indicam a parte de rede.
 - **Bits 0** indicam a parte de host.
 
-**Exemplo**: Seja um ``PC0`` configurado com o seguinte IP e máscara: 
+**Exemplo**: Seja um ``PC0`` configurado com o seguinte IP e máscara:
 
 ```text
 Endereço IP:
@@ -290,10 +311,12 @@ Máscara:
 11111111.11111111.11111111.00000000
 ```
 
-Observe que os **primeiros 24 bits são 1**. 
+Observe que os **primeiros 24 bits são 1**.
+
 - Portanto, os primeiros 24 bits identificam a rede, enquanto os últimos 8 identificam o host.
 
 Isto é, cada dispositivo que pertence a rede deve ter um IP diferente dos demais, e parte do IP que mudará será somente aquela que tem os bits 0 da mascara de sub-rede.
+
 - No exemplo anterior, somente o final do IP (último octeto) poderá variar, pois os primeiros 3 octetos são fixos (bits 1 da máscara).
 - Os IPs abaixo todos pertencem à mesma rede, pois possuem os mesmos 24 bits iniciais (os bits 1 da máscara):
   - ``192.168.1.0``
@@ -305,12 +328,13 @@ Isto é, cada dispositivo que pertence a rede deve ter um IP diferente dos demai
 ### 3.1. CIDR (Classless Inter-Domain Routing)
 
 Escrever uma máscara de sub-rede em decimal é útil, mas não é a forma mais prática de representar uma rede.
+
 - Uma mascara na forma binária é mais fácil de interpretar (conseguimos ver que parte do IP é de rede e qual parte é de host), mas não é prática para escrever (tem muitos números binários pra escrever).
 - **Solução**: a notação **CIDR (Classless Inter-Domain Routing)**, que é uma forma de representar redes IP utilizando barras e **prefixos**.
 
 **Exemplo**: Seja uma rede definida por
 
-```
+```text
 IP: 
 192.168.1.0
 
@@ -327,15 +351,17 @@ Máscara:
 ```
 
 A mesma rede pode ser representada pela notação CIDR da seguinte forma:
-```
+
+```text
 192.168.1.0/24
 ```
 
 O `/24` indica que **os primeiros 24 bits da máscara sao bits 1**.
+
 - Logo, os **primeiros 24 bits** de um endereço IP definem a **parte de rede**.
 - Isto é, é possível ter $2^{24}$ redes diferentes.
 - Como esses 24 bits estão nos 3 primeiros octetos, cada rede será representada pelos números que aparecerem nesses 3 octetos.
-  - **Ex**: 
+  - **Ex**:
     - `192.168.1.0/24` define uma rede,
     - `192.168.2.0/24` é outra rede,
     - `192.168.3.0/24` também é outra rede,
@@ -347,15 +373,16 @@ O `/24` indica que **os primeiros 24 bits da máscara sao bits 1**.
     - $\cdots$
     - `192.169.255.0/24` é outra rede,
     - `192.170.0.0/24` é outra rede,
-    - E assim continua até 
+    - E assim continua até
     - `192.255.0.0/24` (outra rede)
     - `193.0.0.0/24` (outra rede)
     - `193.0.1.0/24` (outra rede)
     - `193.0.2.0/24` (outra rede)
     - $\cdots$
     - `255.255.255.0/24` (última rede possível com máscara /24).
-    
+
 Os **últimos 8 bits da máscara sao bits 0**.
+
 - Logo, esses **8 bits** definem a **parte de host** (servem para fornecer endereços IP diferentes para cada PC, tablet, smartphone e outros dispositivos da rede).
 - **Ex**: Seja uma rede `192.168.1.0/24`, todos os IPs abaixo pertencem à mesma rede, pois possuem os mesmos 24 bits iniciais (os bits 1 da máscara):
   - `192.168.1.1`
@@ -367,6 +394,7 @@ Os **últimos 8 bits da máscara sao bits 0**.
 ### 3.2. Quantidade de bits de host
 
 Para calcular quantos IPs temos disponíveis para cada host (PC, notebook, tablet, etc), precisamos saber **quantos bits da máscara são 0**.
+
 - Calcular isso é simples, pois **todo IPv4 tem 32 bits**.
 - Se eu sei o CIDR da rede, eu sei quantos bits 1 tem na máscara (qual parte do IP pertence a rede).
 - Logo, eu posso calcular a quantidade de bits de host subtraindo o CIDR de 32.
@@ -374,7 +402,7 @@ Para calcular quantos IPs temos disponíveis para cada host (PC, notebook, table
 O número de bits de host é calculado por:
 
 $$
- h = 32 - CIDR 
+ h = 32 - CIDR
 $$
 
 Em que:
@@ -399,6 +427,7 @@ Quanto maior o prefixo CIDR, menor a quantidade de bits disponíveis para hosts.
 ### 3.3. Quantidade de endereços IP disponíveis
 
 Agora que sabemos calcular a quantidade de bits de host, podemos calcular quantos endereços IP diferentes podemos ter em uma rede.
+
 - Isto é, quantos dispositivos diferentes (PCs, laptops, smartphones, etc) podemos conectar em uma rede.
 
 Para isso, basta ver quantas combinações diferentes podemos formar com os bits de host disponíveis, usando a fórmula abaixo:
@@ -413,6 +442,7 @@ Em que:
 - $H$ = quantidade total de endereços IP disponíveis.
 
 O `-2` na fórmula é porque **dois endereços IP são reservados** (tem uma finalidade especial dentro de uma rede IPv4, e nao podem ser utilizados por hosts):
+
 1. O **endereço de rede** (define onde começa a rede - ou seja, o primeiro endereço IP da rede);
    1. O **endereço de rede** é o primeiro endereço da rede, e tem **todos os bits de host iguais a 0**.
 2. O **endereço de broadcast** (define um endereço que podemos usar para enviar pacotes para TODOS OS HOSTS da rede, em broadcast)
@@ -431,7 +461,6 @@ H &= 2^8 - 2 \\
 \end{align}
 $$
 
-
 **Exemplo**: Seja uma rede com prefixo ``/26``, quantos endereços IP estão disponíveis para hosts?
 
 $$
@@ -445,7 +474,8 @@ H &= 2^6 - 2 \\
 \end{align}
 $$
 
-**IMPORTANTE**: Redes com prefixo `/31` ou `/32` são especiais, e não podem ser utilizadas para endereçar hosts, pois **não há endereços disponíveis (utilizáveis)**. 
+**IMPORTANTE**: Redes com prefixo `/31` ou `/32` são especiais, e não podem ser utilizadas para endereçar hosts, pois **não há endereços disponíveis (utilizáveis)**.
+
 - Veja o porque no calculo abaixo.
 
 **Exemplo**: Seja uma rede com prefixo `/31`, quantos endereços IP estão disponíveis para hosts?
@@ -462,6 +492,7 @@ H &= 2^1 - 2 \\
 $$
 
 Logo, nao seria possível conectar nenhum host nessa rede, pois nao há endereços IP disponíveis.
+
 - Logo essa rede nao tem uso real (pois ninguém pode se conectar nela).
 - Mesmo raciocínio se aplica na rede `/32` (vide exemplo abaixo).
 
@@ -493,7 +524,7 @@ $$
 $$
 \begin{align}
    R &= 2^{24} \\
-     &= 16.777.216\text{ redes} 
+     &= 16.777.216\text{ redes}
 \end{align}
 $$
 
@@ -513,27 +544,30 @@ $$
 ### 3.5. Como converter prefixo CIDR em máscara?
 
 Para converter o prefixo CIDR em máscara, devemos:
+
 1. colocar a quantidade de bits 1 equivalente ao CIDR no início da máscara,
-2.  completar os bits restantes com 0.
+2. completar os bits restantes com 0.
 
 **Exemplo**: Seja uma rede com CIDR `/7`, converta para máscara de sub-rede.
 
 Colocamos os 7 bits 1 no início da máscara, e completamos com 0:
-```
+
+```text
 Máscara de sub-rede:
 1111 1110 . 0000 0000 . 0000 0000 . 0000 0000
 ```
 
 Convertendo os octetos para decimal, temos:
 
-```
+```text
 254.0.0.0
 ```
 
 Para facilitar o calculo de binário para decimal, você pode dividir os octetos, um em cada linha, e fazer o calculo deles separadamente.
+
 - Isto é, colocamos os 7 bits 1 no início da máscara, e completamos com 0:
 
-```
+```text
 1111 1110.    
 0000 0000.  = 
 0000 0000.    
@@ -542,7 +576,7 @@ Para facilitar o calculo de binário para decimal, você pode dividir os octetos
 
 Agora fazemos a conversão binária em decimal de cada octeto:
 
-```
+```text
 1111 1110.    2^7 + 2^6 + 2^5 + 2^4 + 2^3 + 2^2 + 2^1 + 0*2^0 
 0000 0000.  = 0
 0000 0000.    0
@@ -551,7 +585,7 @@ Agora fazemos a conversão binária em decimal de cada octeto:
 
 Teremos o seguinte resultado:
 
-```
+```text
 1111 1110.    254
 0000 0000.  = 0
 0000 0000.    0
@@ -564,7 +598,8 @@ Logo a máscara de sub-rede é:
 **Outro exemplo**: Seja uma rede com prefixo `/10`, calcule a máscara de sub-rede.
 
 Colocamos os 10 bits 1 no início da máscara, e completamos com 0:
-```
+
+```text
 1111 1111.
 1100 0000.  = 
 0000 0000.
@@ -573,7 +608,7 @@ Colocamos os 10 bits 1 no início da máscara, e completamos com 0:
 
 Convertendo de binário pra decimal:
 
-```
+```text
 1111 1111.      2^7 + 2^6 + 2^5 + 2^4 + 2^3 + 2^2 + 2^1 + 0*2^0 
 1100 0000.  =   2^7 + 2^6 
 0000 0000.      0
@@ -582,7 +617,7 @@ Convertendo de binário pra decimal:
 
 Resultado:
 
-```
+```text
 1111 1111.      255 
 1100 0000.  =   192
 0000 0000.      0
@@ -593,11 +628,13 @@ Logo a máscara de rede é:
 ```
 
 **IMPORTANTE**: O Packet Tracer (assim como todo software de rede) é, normalmente, configurado usando a máscara de sub-rede em decimal, e não o CIDR.
+
 - Por isso que precisamos saber como converter entre CIDR e máscara de sub-rede, e vice-versa.
 
 ## 4. Como calcular o endereço de rede e o broadcast
 
 Esta é uma das partes mais importantes do subnetting.
+
 - **Endereço de rede**: identifica a sub-rede à qual pertence um endereço IP (e é o primeiro IP da sub-rede).
 - **Endereço de broadcast** permite enviar pacotes para todos os hosts daquela sub-rede (e é o último endereço da sub-rede).
 
@@ -606,10 +643,12 @@ TODO: mostrar calculo aqui
 ## 5. Classes de endereços IPv4
 
 Historicamente, os endereços IPv4 nao possuíam CIDR.
+
 - Eles eram distribuídos por um sistema chamado **endereçamento baseado em classes (classful)**.
 
 Nesse modelo, os endereços eram divididos em **classes A, B, C, D e E**.
-- **Classes A, B e C**: eram utilizadas para endereçamento unicast, 
+
+- **Classes A, B e C**: eram utilizadas para endereçamento unicast,
 - **Classe D**: destinada ao multicast,
 - **Classe E**: reservada para uso experimental.
 
@@ -626,13 +665,14 @@ Mesmo assim, conhecer as classes históricas ajuda a compreender a evolução do
 **Observações**:
 
 - O endereço `127.0.0.0/8` é reservado para **loopback**.
-  - Isto é, é um IP usado quando precisamos manda um pacote **de um programa dentro de um PC para outro, dentro do mesmo PC** 
-  - *loop* = volta 
+  - Isto é, é um IP usado quando precisamos manda um pacote **de um programa dentro de um PC para outro, dentro do mesmo PC**
+  - *loop* = volta
   - *back* = retorno
 - O bloco `0.0.0.0/8` é um IP especial, reservado, que nao pode ser usado.
 - A classes D e E não podem ser usadas para identificar hosts em uma rede IP, por isso sao classes especiais.
 
 **Porque usar CIDR?**
+
 - Permite uma melhor utilização dos recursos de endereçamento IP, evitando desperdício de endereços.
 - Isto é, temos poucos endereços IPv4.
 - O CIDR permite controlar quantos IPs usamos para cada rede (IPs disponíveis para hosts, para cada rede), e quantas redes podemos criar.
@@ -640,16 +680,17 @@ Mesmo assim, conhecer as classes históricas ajuda a compreender a evolução do
 ## 6. Subnetting: divisão de uma rede em sub-redes
 
 Subnetting é o processo de **dividir uma rede IP em redes menores**.
+
 - Isso é feito aumentando o prefixo CIDR de rede (utilizando parte dos bits que anteriormente eram destinados aos hosts).
 - **Ex**: de uma rede `/24`, podemos criar :
-  - 2 redes `/25`, 
-  - 4 redes `/26`, 
-  - 8 redes `/27`, 
+  - 2 redes `/25`,
+  - 4 redes `/26`,
+  - 8 redes `/27`,
   - e assim por diante.
 
 Imagine uma empresa que possui a rede:
 
-```
+```text
 192.168.1.0/24
 ```
 
@@ -675,6 +716,7 @@ N = 2^{n}
 $$
 
 Em que:
+
 - $N$ = quantidade de sub-redes;
 - $n$ = quantidade de bits emprestados da parte de host.
 
@@ -686,7 +728,7 @@ Precisamos encontrar quantos bits permitem gerar pelo menos 4 sub-redes.
 
 $$
 2^n \geq 4 \\
-2^2=4 
+2^2=4
 $$
 
 Portanto, precisamos **pegar emprestado 2 bits**.
@@ -694,7 +736,7 @@ Portanto, precisamos **pegar emprestado 2 bits**.
 Logo, o novo prefixo CIDR será:
 
 $$
-24+2=26 
+24+2=26
 $$
 
 Cada sub-rede conseguirá comportar até:
@@ -705,7 +747,7 @@ h &= 32-26\\
   &= 6\text{ bits de host} \\
 \\
 H &= 2^6-2 \\
-  &= 62\text{ IPs utilizáveis} 
+  &= 62\text{ IPs utilizáveis}
 \end{align}
 $$
 
@@ -723,25 +765,28 @@ Continuando o exemplo anterior, vamos dividir a rede ``192.168.1.0/24`` em 4 red
 | 4        | 192.168.1.192    | .193          | .254        | .255      |
 
 Note que:
-- Cada sub-rede começa no endereço de rede 
+
+- Cada sub-rede começa no endereço de rede
   - **Ex**: ``192.168.1.0``
 - E termina no endereço de broadcast
   - **Ex**: ``192.168.1.63``
 - Logo temos uma faixa de endereços que compõem a sub-rede, que vai do IP de rede ate o de broadcast.
-  - **Ex**: ``192.168.1.0`` a ``192.168.1.63`` 
+  - **Ex**: ``192.168.1.0`` a ``192.168.1.63``
     - Podemos escrever como uma faixa de IPs `192.168.1.0 - 63`
     - Ou então usando o CIDR da sub-rede `192.168.1.0/26`
 - E a proxima rede começa no próximo endereço, logo depois do endereço de broadcast.
   - **Ex**: ``192.168.1.64``
 
 Assim, a divisão de uma rede ``/24`` em quatro redes ``/26`` resulta nas seguintes sub-redes (faixas de endereços):
+
 - **Sub-rede 1**: ``192.168.1.0 – 63``
 - **Sub-rede 2**: ``192.168.1.64 – 127``
 - **Sub-rede 3**: ``192.168.1.128 – 191``
 - **Sub-rede 4**: ``192.168.1.192 – 255``
 
 Cada sub-rede contém **64 endereços**, dos quais **62 são utilizáveis** para hosts.
-- **LEMBRE-SE**: 
+
+- **LEMBRE-SE**:
   - Consideramos o endereço com final ``.0`` nessa conta.
     - **Ex**: Entre ``192.168.1.0`` e ``192.168.1.63`` tem 64 endereços.
   - Contudo, o primeiro endereço da sub-rede (``.0``) é reservado para o **endereço de rede**, e o último endereço da sub-rede (``.63``) é reservado para o **endereço de broadcast**.
@@ -761,6 +806,7 @@ Considerando uma rede `/24`, podemos criar as seguintes sub-redes:
 | /30          | 6                | 64        | 2                  |
 
 **Observe a relação inversa**:
+
 - Quanto mais sub-redes criamos, menos hosts cabem em cada uma.
 - Quanto menos sub-redes criamos, mais hosts cabem em cada uma.
 
@@ -772,9 +818,10 @@ Nosso objetivo é **encontrar a menor quantidade de bits de host capaz de atende
 
 **Exemplo**:
 
-Uma sala de laboratório precisa conectar **25 computadores**. 
-- Além disso, haverá: 
-  - uma interface de gerenciamento do switch (1 IP para o switch), 
+Uma sala de laboratório precisa conectar **25 computadores**.
+
+- Além disso, haverá:
+  - uma interface de gerenciamento do switch (1 IP para o switch),
   - uma interface de roteador (1 IP para o roteador).
 
 Portanto, precisamos de **pelo menos 27 endereços** para dispositivos.
@@ -799,16 +846,19 @@ $$
 $$
 
 Em que $N$ é a quantidade de endereços necessários para dispositivos.
+
 - No nosso exemplo, $N=27$.
 
 **Atenção**: ao calcular a necessidade, inclua todos os equipamentos que precisam de endereçamento IP naquela sub-rede, e não apenas os computadores dos máximo.
+
 - Roteadores precisam de IPs, por exemplo, e switches gerenciáveis também.
 - Servidores, assim como PCs, também precisam de IPs.
 
 ## 7. Endereços IPv4 públicos e privados
 
 Devido a quantidade de endereços IPv4 limitada, foi necessário criar uma forma de **reutilizar endereços IP**.
-- Para isso, foram divididos os endereços em duas categorias: 
+
+- Para isso, foram divididos os endereços em duas categorias:
   - IPs públicos,
   - IPs privados.
 
@@ -824,15 +874,18 @@ Normalmente, são utilizados em interfaces de roteadores conectadas à Internet 
 - `1.1.1.1`
 
 Quando acessamos um site, estamos acessando um IP público, que é o endereço do servidor que hospeda o site.
+
 - Quando a solicitação chega ao servidor, ele responde usando o protocolo de aplicação Web HTTP ou HTTPS.
 
 ### 7.2. Endereços privados
 
 Os endereços privados são destinados à **utilização em redes internas**, como residências, empresas, escolas e laboratórios.
+
 - Eles não são alcançáveis diretamente pela Internet pública.
 - Isto é, mesmo que alguém conheça seu IP privado, ele nao conseguirá se comunicar com sua maquina através da Internet, sem que haja uma configuração especial para isso (chamada de NAT).
 
 Uma entidade internacional controla quais endereços IP podem ser utilizados como privados e quais devem ser públicos.
+
 - O nome dessa entidade é **IANA (Internet Assigned Numbers Authority)**.
 - A IANA usa documentos, criados pela comunidade de pesquisadores de rede, para definir esses endereços privados e públicos.
 - Esses documentos sao chamados de **RFC (Request for Comments)**.
@@ -847,34 +900,38 @@ A RFC 1918 define três blocos privados:
 
 Exemplos de endereços privados:
 
-```
+```text
 10.0.0.10
 172.16.10.20
 192.168.1.100
 ```
 
 Um computador doméstico pode possuir o endereço privado `192.168.1.100`, enquanto o roteador possui um endereço público na interface conectada à Internet.
+
 - Se houver necessidade do computador doméstico se comunicar com a Internet, o roteador fará a tradução do endereço privado para o endereço público, usando um recurso chamado de **NAT (Network Address Translation)**.
 
 ### 7.3. NAT: tradução de endereços
 
 Para permitir que dispositivos com endereços privados acessem a Internet, normalmente utiliza-se **NAT (Network Address Translation)**.
+
 - O NAT permite que um roteador **traduza endereços privados em um endereço público**.
 
 **Funcionamento do NAT**:
+
 1. Um dispositivo na rede interna (com endereço privado) envia um pacote para a Internet.
 2. O roteador recebe o pacote e substitui o endereço de origem privado pelo seu próprio endereço público.
 3. O roteador mantém uma tabela de tradução, associando o endereço privado ao endereço público.
 4. Quando o servidor na Internet responde, o roteador consulta a tabela de tradução e encaminha a resposta de volta para o dispositivo correto na rede interna.
 
 **Porque usar NAT, se temos o IPv6?**
+
 - O IPv6 foi criado para resolver o problema da escassez de endereços IPv4, mas a transição para o IPv6 tem sido lenta.
 - Muitos dispositivos e redes ainda utilizam IPv4, e a implementação do IPv6 exige atualizações de hardware e software.
 - Portanto, o NAT continua sendo utilizado, e continuar sendo necessário até que a transição para o IPv6 seja finalizada.
 
 ## 8. Exercícios de fixação
 
-1. Qual a estrutura de um endereço IPv4? 
+1. Qual a estrutura de um endereço IPv4?
    1. O que seria um octeto?
    2. Quantos bits há em um IPv4?
 2. Como definir uma rede IPv4? Qual o papel do IP de rede e máscara de sub-rede nisso?
@@ -888,16 +945,17 @@ Para permitir que dispositivos com endereços privados acessem a Internet, norma
    2. Quais sao IPs de rede e broadcast?
    3. Se dividirmos essa rede em duas sub-redes, qual será a faixa de endereços de cada uma?
    4. E qual o prefixo CIDR de cada sub-rede?
-6.  O que é NAT e qual a sua função?
-7.  Porque o NAT ainda é utilizado?
+6. O que é NAT e qual a sua função?
+7. Porque o NAT ainda é utilizado?
 
 ## 9. Atividades práticas
 
 ### 9.1. Atividade prática 1 - Conectando e Configurando Sub-redes no Packet Tracer
 
-![](./img/cisco_router_exercise.jpg)
+![atividade 1 - Conectando e Configurando Sub-redes no Packet Tracer](./img/cisco_router_exercise.jpg)
 
 Monte e configure a topologia acima, com 2 sub-redes interligadas por um roteador, seguindo os passos abaixo:
+
 1. Calcule a mascara de sub-rede equivalente ao CIDR `/25`.
 2. Abra o roteador, e configure as interfaces com os IPs e máscaras corretas.
    1. Abra o roteador, e clique na aba `Config` -> `GigabitEthernet0/0`.
@@ -906,16 +964,16 @@ Monte e configure a topologia acima, com 2 sub-redes interligadas por um roteado
    4. **LEMBRETE**: O IP que será usado no roteador tem que ser um IP válido dentro da faixa de endereços de cada sub-rede configurada.
       1. **Nao pode ser IP de rede ou broadcast**.
 
-![](./img/cisco_router_config_example.jpg)
+![Configuração do roteador Cisco](./img/cisco_router_config_example.jpg)
 
 3. Configure os IPs e Mascaras nos PCs (veja imagem abaixo).
-   
-![](./img/cisco_pc_config_ip.png)
+
+![Configuração dos IPs e Mascaras nos PCs](./img/cisco_pc_config_ip.png)
 
 4. Configure também o gateway padrão de cada PC, que deve ser igual ao IP do roteador na sub-rede onde o PC está inserido (veja imagem abaixo).
 
-![](./img/cisco_pc_config_gateway.jpg)
-   
+![Configuração do gateway padrão dos PCs](./img/cisco_pc_config_gateway.jpg)
+
 5. Teste a comunicação entre os PCs de redes diferentes (ex: ``PC0`` e ``PC3``), usando a ferramenta de mensagem (simbolo de carta fechada) do Packet Tracer, no modo ``Simulation``.
 6. O que ocorre?
    1. O switch envia uma mensagem broadcast de ARP para descobrir o MAC address do destino?
@@ -939,12 +997,13 @@ Monte e configure a topologia acima, com 2 sub-redes interligadas por um roteado
 ### 9.2. Atividade prática 2 - Sub-redes
 
 Monte a topologia em árvore abaixo, com:
+
 - 1 roteador,
-- 2 sub-redes, 
+- 2 sub-redes,
 - cada uma com 1 PC e 1 servidor, ambos conectados a um switch.
 - Os servidores devem rodar o protocolo HTTP, para que seja possível acessar o servidor via navegador do PC.
 
-![](./img/cisco_router_exercise_2.jpg)
+![Atividade 2 - Sub-redes](./img/cisco_router_exercise_2.jpg)
 
 Escolha o maior prefixo CIDR que consiga comportar os 2 PCs em cada sub-rede.
 

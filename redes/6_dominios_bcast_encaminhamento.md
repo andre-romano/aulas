@@ -1,6 +1,7 @@
 # 6. Domínios de Colisão e Broadcast, e Encaminhamento de Quadros
 
 **Sumário**:
+
 - [6. Domínios de Colisão e Broadcast, e Encaminhamento de Quadros](#6-domínios-de-colisão-e-broadcast-e-encaminhamento-de-quadros)
   - [1. Domínio de colisão](#1-domínio-de-colisão)
     - [1.1. Domínios de colisão em hubs](#11-domínios-de-colisão-em-hubs)
@@ -30,13 +31,15 @@
 ## 1. Domínio de colisão
 
 Um **domínio de colisão é uma região da rede na qual transmissões simultâneas podem provocar colisões**, em tecnologias que utilizam um meio compartilhado com esse comportamento.
+
 - **Exemplo**: hubs, meios sem fio (wireless) disponibilizados por access points
 
-![](./img/collision-domain-hub.jpg)
+![Domínio de Colisão em Hubs](./img/collision-domain-hub.jpg)
 
 ### 1.1. Domínios de colisão em hubs
 
 Imagine 4 computadores conectados ao mesmo hub (figura acima).
+
 - Todos compartilham o mesmo meio físico.
 - Se dois computadores transmitirem simultaneamente, poderá ocorrer uma colisão.
 - Portanto, **todos pertencem ao mesmo domínio de colisão**.
@@ -45,37 +48,42 @@ Imagine 4 computadores conectados ao mesmo hub (figura acima).
 
 Um switch cria **domínios de colisão separados por porta**.
 
-![](./img/collision-domain-switch.jpg)
+![Domínio de Colisão em Switches](./img/collision-domain-switch.jpg)
 
 Imagine 4 computadores conectados a quatro portas de um switch.
+
 - Cada enlace representa um domínio de colisão separado.
 - Como as conexões da maioria dos switches operam em full-duplex, não existem colisões Ethernet nesse enlace, pois os sentidos de transmissão e recepção são separados.
 
 Isso permite que cada dispositivo utilize o enlace sem disputar o meio com os demais dispositivos conectados às outras portas.
+
 - O que é mais uma vantagem dos switches em relação aos hubs.
 
 ## 2. Domínio de broadcast
 
 Um domínio de broadcast é a **região da rede na qual um quadro Ethernet de broadcast pode ser distribuído**.
+
 - Em uma rede com switches convencionais, os dispositivos pertencentes ao mesmo domínio de broadcast (se eles se encontram na mesma VLAN - por enquanto considere que todos estão na mesma VLAN).
 
-![](./img/broadcast_domain.png)
+![Domínio de Broadcast](./img/broadcast_domain.png)
 
 Note que o domínio de broadcast é diferente do domínio de colisão.
+
 - Um domínio de colisão é uma região da rede na qual transmissões simultâneas podem provocar colisões.
 - Um domínio de broadcast é uma região da rede na qual um quadro de broadcast pode ser distribuído.
 
 Observe também que:
+
 - O domínio de broadcast é **igual ou maior que o domínio de colisão**.
   - Um domínio de colisão é limitado a um enlace físico (um cabo, ou um par de cabos), enquanto o domínio de broadcast pode abranger vários enlaces e dispositivos conectados a um switch.
 - **Roteadores separam domínios de broadcast**, pois não encaminham broadcasts entre interfaces (portas).
 - Veja imagem abaixo.
 
-![](./img/broadcast-domain-x-collision-domain.jpg)
+![Domínio de Broadcast vs Domínio de Colisão](./img/broadcast-domain-x-collision-domain.jpg)
 
 ### 2.1. Roteadores e domínios de broadcast
 
-![](./img/broadcast_domain.png)
+![domínio de broadcast](./img/broadcast_domain.png)
 
 Considere um roteador interligando duas redes:
 
@@ -84,9 +92,10 @@ Considere um roteador interligando duas redes:
 
 **Cada rede constitui um domínio de broadcast separado**.
 
-![](./img/cisco_broadcast_example.png)
+![exemplo de domínio de broadcast](./img/cisco_broadcast_example.png)
 
 Um broadcast enviado na LAN ``A`` não será automaticamente encaminhado para a LAN ``B`` pelo roteador.
+
 - Assim, roteadores controlam a propagação de broadcasts e a comunicação entre diferentes redes.
 - Isso é importante para evitar congestionamento de rede (muitos pacotes transitando na rede) e melhorar a eficiência da comunicação.
 - Também serve como mecanismo de segurança, pois impede que broadcasts de uma rede alcancem outra rede sem autorização.
@@ -94,11 +103,12 @@ Um broadcast enviado na LAN ``A`` não será automaticamente encaminhado para a 
 ### 2.2. VLANs em Switches e domínios de broadcast
 
 As VLANs permitem **dividir um switch físico em diferentes redes lógicas** de camada 2.
+
 - Pense nisso como se cada VLAN fosse uma diferente, independente e isolada das demais.
 - Isto é, cada VLAN constitui um **domínio de broadcast separado**.
 - As **máquinas de uma VLAN não conseguem se comunicar** diretamente **com máquinas de outra VLAN**.
 
-![](./img/vlan.jpg)
+![VLANs](./img/vlan.jpg)
 
 Imagine 1 switch com 9 computadores.
 
@@ -109,20 +119,22 @@ Imagine 1 switch com 9 computadores.
 Mesmo conectados ao mesmo switch físico, eles pertencem a domínios de broadcast distintos.
 
 Considere o seguinte exemplo no Packet Tracer com 6 PCs conectados a um switch, divididos em duas VLANs:
+
 - **VLAN 10**: PC0, PC1, PC2
 - **VLAN 20**: PC3, PC4, PC5
 - Veja figura abaixo:
 
-![](./img/cisco_vlan.png)
+![VLANs](./img/cisco_vlan.png)
 
 Para configurar VLANs em um switch, faça o seguinte:
+
 1. Clique no switch (use o switch ``2960`` ao invés do ``switch-PT``).
 2. Aguarde ele iniciar (isso pode levar alguns segundos - voce pode acompanhar o progresso na aba ``CLI``).
    1. Enquanto ele nao inciar, voce nao conseguirá acessar a aba ``Config`` (seja paciente).
 3. Clique na aba ``Config``.
 4. Clique em ``VLAN Database`` (veja figura abaixo).
-   
-![](./img/cisco_vlan_2.png)
+
+![VLAN Database](./img/cisco_vlan_2.png)
 
 5. Crie as VLANs desejadas:
    1. Defina o número,
@@ -137,7 +149,7 @@ Para configurar VLANs em um switch, faça o seguinte:
    4. Use a ferramenta `Add Simple PDU` (imagem de carta) para enviar pacotes entre os computadores.
    5. Clique em ``Play`` para iniciar a simulação.
 
-![](./img/cisco_vlan_3.png)
+![Configuração de VLANs](./img/cisco_vlan_3.png)
 
 ### 2.3. Comparação hub x switch sem VLAN x switch com VLAN x roteador
 
@@ -153,18 +165,20 @@ Para configurar VLANs em um switch, faça o seguinte:
 ### 3.1. Como um switch aprende os endereços MAC?
 
 Um switch Ethernet precisa **saber em qual porta está conectado cada dispositivo** para encaminhar os quadros corretamente.
+
 - Para isso, utiliza um mecanismo chamado **aprendizado de endereços MAC (*MAC Learning*)**.
 
-![](./img/switch_mac_table.jpg)
+![Tabela de Endereços MAC](./img/switch_mac_table.jpg)
 
 O aprendizado ocorre quando o switch recebe um quadro Ethernet.
+
 1. Ele abre o quadro,
 2. Analise o endereço MAC de origem,
 3. Associa esse endereço à porta pela qual o quadro foi recebido.
 
 #### 3.2. Exemplo passo a passo
 
-![](./img/cisco_mac_learning.png)
+![Aprendizado de Endereços MAC](./img/cisco_mac_learning.png)
 
 Considere o cenário acima, com 4 computadores:
 
@@ -178,6 +192,7 @@ Considere o cenário acima, com 4 computadores:
 Inicialmente, o switch não conhece a localização desses endereços.
 
 Considere que o computador ``PC0`` transmite um quadro para algum outro computador (`PC1` por exemplo).
+
 - O quadro chega pela **porta 0**.
 
 O switch aprende:
@@ -190,11 +205,12 @@ Segundo momento: computador ``PC1`` transmite um quadro (que chega pela **porta 
 
 O switch aprende:
 
-```
+```text
 BB:BB:BB:BB:BB:BB → Porta 1
 ```
 
 E assim por diante, à medida que os computadores vão transmitindo quadros.
+
 - Em algum momento, o switch terá aprendido todos os endereços MAC e suas respectivas portas.
 - Quando isso acontecer, a tabela passa a conter:
 
@@ -210,6 +226,7 @@ Agora o switch tem como encaminhar os quadros corretamente, para a porta certa.
 ### 3.3. E se o switch nao conhecer a porta do PC de destino?
 
 Imagine que ``PC0`` envie um quadro destinado ao MAC de um computador que ainda não aparece na tabela do switch (`PC3`, por exemplo).
+
 - Isto é, temos a tabela de endereços MAC incompleta, e o switch não sabe em qual porta o destinatário está conectado.
 - Veja um exemplo abaixo:
 
@@ -220,33 +237,37 @@ Imagine que ``PC0`` envie um quadro destinado ao MAC de um computador que ainda 
 | PC2        | CC:CC:CC:CC:CC:CC | 2     |
 | PC3        | DD:DD:DD:DD:DD:DD | ???   |
 
-![](./img/cisco_switch_flooding.png)
+![flooding](./img/cisco_switch_flooding.png)
 
-![](./img/cisco_switch_flooding_2.png)
+![flooding 2](./img/cisco_switch_flooding_2.png)
 
 O switch não sabe em qual porta o destinatário está conectado.
-- Nesse caso, ele envia o pacote para todos as portas (exceto a porta de entrada), pra tentar descobrir a porta correta. 
+
+- Nesse caso, ele envia o pacote para todos as portas (exceto a porta de entrada), pra tentar descobrir a porta correta.
   - Este procedimento é chamado de **unknown unicast flooding**.
 
-![](./img/cisco_switch_flooding_3.png)
+![flooding 3](./img/cisco_switch_flooding_3.png)
 
 Quando o dispositivo de destino responder, o switch poderá aprender seu endereço MAC e a respectiva porta.
-  - Ja este procedimento é chamado de **MAC address learning** (também chamado de **aprendizado de endereços MAC**).
 
-![](./img/cisco_switch_flooding_2.png)
+- Ja este procedimento é chamado de **MAC address learning** (também chamado de **aprendizado de endereços MAC**).
+
+![flooding 2](./img/cisco_switch_flooding_2.png)
 
 No Cisco Packet Tracer, podemos ver a tabela de endereços MAC do switch da seguinte forma:
+
 1. Clique na ferramenta ``Inspect`` (imagem de uma lupa).
 2. Clique no switch.
 3. Clique no menu ``MAC Table``.
-   
-![](./img/cisco_mac_table.png)
+
+![Tabela de Endereços MAC](./img/cisco_mac_table.png)
 
 Nessa figura acima, o switch ja aprendeu os endereços MAC dos computadores conectados às portas 0 (``PC0``), 2 (`PC2`) e 3 (``PC3``).
 
-**IMPORTANTE:** Os dois procedimentos andam juntos: 
-  - o **flooding** (enviar pacote para todas as portas, exceto a de entrada) é necessário para descobrir a porta correta, 
-  - o **aprendizado de endereços MAC** é necessário para que o switch saiba a porta correta no futuro.
+**IMPORTANTE:** Os dois procedimentos andam juntos:
+
+- o **flooding** (enviar pacote para todas as portas, exceto a de entrada) é necessário para descobrir a porta correta,
+- o **aprendizado de endereços MAC** é necessário para que o switch saiba a porta correta no futuro.
 
 É importante diferenciar os **procedimentos de encaminhamento de pacotes** que podem ocorrer em um switch:
 
@@ -260,19 +281,22 @@ Nessa figura acima, o switch ja aprendeu os endereços MAC dos computadores cone
 ### 3.4. Tabela CAM de Switches
 
 **CAM (Content Addressable Memory)** é uma tecnologia de memória que permite pesquisar informações pelo conteúdo armazenado (MAC, por exemplo).
+
 - Nos switches, a expressão **tabela CAM** é frequentemente utilizada para designar a estrutura que armazena associações entre endereços MAC e portas (essa estrutura também pode ser chamada de **tabela de endereços MAC**).
 
 Uma entrada típica contém:
+
 - Endereço MAC.
 - VLAN associada.
 - Porta.
 
 Veja exemplo no Packet Tracer abaixo:
-![](./img/cisco_mac_table.png)
+![Tabela de Endereços MAC](./img/cisco_mac_table.png)
 
 #### 3.5. Envelhecimento de entradas MAC
 
 As associações aprendidas pelo switch não precisam permanecer indefinidamente.
+
 - **Se um dispositivo ficar muito tempo sem transmitir, sua entrada pode ser removida automaticamente**.
 - Nesse caso, a linha da tabela MAC correspondente ao endereço MAC do dispositivo pode ser apagada.
 - Esse processo é chamado de **MAC address aging**.
@@ -301,6 +325,7 @@ Os switches podem utilizar diferentes estratégias para encaminhar quadros.
 #### 3.7.1. Store-and-Forward (armazena-e-repassa)
 
 **Como funciona**:
+
 1. O switch recebe o **quadro completo**,
 2. So depois disso, ele verifica sua integridade (se houve erros de transmissão / corrupção de dados),
 3. E, se tudo estiver certo, ele o encaminha.
@@ -315,29 +340,31 @@ Atualmente, **store-and-forward** é a estratégia mais comumente usada em switc
 #### 3.7.2. Cut-Through (encaminhamento imediato)
 
 O switch **começa a encaminhar o quadro ANTES de receber todos os seus dados**.
+
 - Conforme o switch recebe os primeiros bytes do quadro, ele já inicia o encaminhamento para a porta de destino.
 - Para isso, ele precisa apenas ler o endereço MAC de destino (que está nos primeiros bytes do quadro).
   
 **Vantagem**:
+
 - Pode apresentar menor latência de encaminhamento.
 
 **Limitação**:
-- Pode encaminhar quadros com erros (corrompidos) ou ate mesmo inválidos (com problemas nos cabeçalhos).
 
+- Pode encaminhar quadros com erros (corrompidos) ou ate mesmo inválidos (com problemas nos cabeçalhos).
 
 ## 4. Exercícios de fixação e avaliação
 
 Procure resolver as questões sem consultar o material. Elas foram organizadas para avaliar tanto a memorização dos conceitos quanto a capacidade de aplicá-los em situações reais.
 
-1.  Quantos domínios de colisão existem em um hub convencional?
-2.  Quantos domínios de colisão existem em um switch com 8 portas Ethernet?
-3.  Qual a diferença entre um domínio de colisão e um domínio de broadcast?
-4.  Por que um roteador separa domínios de broadcast?
-5.  Qual é a relação entre VLANs e domínios de broadcast?
-6.  Como um switch aprende os endereços MAC dos dispositivos?
-7.  O que acontece quando um switch recebe um quadro destinado a um endereço MAC desconhecido?
-8.  Porque o flooding é necessário para o funcionamento correto de um switch?
-9.  Qual é a finalidade da tabela CAM?
+1. Quantos domínios de colisão existem em um hub convencional?
+2. Quantos domínios de colisão existem em um switch com 8 portas Ethernet?
+3. Qual a diferença entre um domínio de colisão e um domínio de broadcast?
+4. Por que um roteador separa domínios de broadcast?
+5. Qual é a relação entre VLANs e domínios de broadcast?
+6. Como um switch aprende os endereços MAC dos dispositivos?
+7. O que acontece quando um switch recebe um quadro destinado a um endereço MAC desconhecido?
+8. Porque o flooding é necessário para o funcionamento correto de um switch?
+9. Qual é a finalidade da tabela CAM?
 10. Explique a diferença entre Store-and-Forward e Cut-Through.
 
 ## 5. Situações-problema
@@ -372,9 +399,10 @@ As atividades seguintes foram elaboradas para que você desenvolva habilidades d
 ### Atividade 1 — Análise da tabela MAC
 
 Conecte **4 laptops** ao **1 switch-PT** no Packet Tracer, e configure endereços IP válidos para cada um deles:
-- `192.168.1.2`, 
-- `192.168.1.3`, 
-- `192.168.1.4`, 
+
+- `192.168.1.2`,
+- `192.168.1.3`,
+- `192.168.1.4`,
 - `192.168.1.5`
 
 1. **Antes de enviar quaisquer pacotes**, abra a tabela MAC do switch e observe as suas entradas.
@@ -382,12 +410,12 @@ Conecte **4 laptops** ao **1 switch-PT** no Packet Tracer, e configure endereço
 3. Observe a tabela MAC novamente e identifique se houve alguma mudança.
    1. Anote o endereço MAC do ``Laptop0`` e a porta associada.
    2. Verifique que a porta associada é definida quando você conectou o ``Laptop0`` ao switch (na ferramenta de conexão de cabo `Copper Straight Through`).
-   3. Se voce usar a ferramenta de conexão automática (que tem uma imagem de raio), o switch atribui automaticamente a porta de acordo com a ordem de conexão dos dispositivos 
-      1. o primeiro conectado recebe a porta 0, 
-      2. o segundo recebe a porta 1, 
+   3. Se voce usar a ferramenta de conexão automática (que tem uma imagem de raio), o switch atribui automaticamente a porta de acordo com a ordem de conexão dos dispositivos
+      1. o primeiro conectado recebe a porta 0,
+      2. o segundo recebe a porta 1,
       3. e assim por diante.
 4. Agora envie um pacote do ``Laptop2`` para o ``Laptop3``.
-   1. Verifique a tabela MAC novamente, 
+   1. Verifique a tabela MAC novamente,
    2. Observe se houve alguma mudança.
 5. Tente enviar um pacote de ``Laptop0`` para ``Laptop3``.
    1. O pacote foi enviado por broadcast ou unicast?
@@ -401,7 +429,7 @@ Conecte **4 laptops** ao **1 switch-PT** no Packet Tracer, e configure endereço
 
 ### Atividade 2 — Análise de domínios de broadcast
 
-![](./img/cisco_vlan.png)
+![VLANs exercicio](./img/cisco_vlan.png)
 
 Construa a rede acima contendo:
 

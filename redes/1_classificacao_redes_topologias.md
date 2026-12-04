@@ -2,6 +2,7 @@
 # 1. Classificação de Redes e Topologias
 
 **Sumário**:
+
 - [1. Classificação de Redes e Topologias](#1-classificação-de-redes-e-topologias)
   - [1. Conceitos fundamentais de redes de computadores](#1-conceitos-fundamentais-de-redes-de-computadores)
     - [1.1. O que é uma rede de computadores?](#11-o-que-é-uma-rede-de-computadores)
@@ -53,14 +54,15 @@ Esses dispositivos podem ser:
 - Dispositivos de automação residencial.
 - Equipamentos de automação industrial.
 
-Uma rede não precisa necessariamente ser formada apenas por computadores convencionais. 
+Uma rede não precisa necessariamente ser formada apenas por computadores convencionais.
 > Qualquer dispositivo capaz de participar de uma comunicação digital pode fazer parte de uma rede.
 
 ![exemplo de dispositivos](./img/devices_star_topology.jpg)
 
 Imagine uma escola com 30 computadores, duas impressoras de rede, um servidor de arquivos e um acesso compartilhado à Internet.
-- Sem uma rede, cada computador precisaria trabalhar de maneira independente. 
-  - Os arquivos teriam que ser transferidos por dispositivos externos, 
+
+- Sem uma rede, cada computador precisaria trabalhar de maneira independente.
+  - Os arquivos teriam que ser transferidos por dispositivos externos,
   - As impressoras precisariam estar conectadas individualmente aos computadores,
   - Cada equipamento poderia precisar de uma conexão própria com a Internet.
 
@@ -90,8 +92,9 @@ Quando um usuário envia um documento para impressão:
 
 Os demais computadores também podem utilizar a mesma impressora, sem que seja necessário conectar fisicamente cada um deles a ela.
 
-**Atenção**: compartilhar recursos não significa necessariamente que todos os máximo terão acesso irrestrito. 
-- É possível estabelecer permissões, autenticação e políticas de segurança 
+**Atenção**: compartilhar recursos não significa necessariamente que todos os máximo terão acesso irrestrito.
+
+- É possível estabelecer permissões, autenticação e políticas de segurança
   - *"quem acessa quais recursos"*
 
 ### 1.2. Elementos necessários para a comunicação em rede
@@ -118,17 +121,18 @@ Por exemplo, quando você acessa um site pelo notebook, vários desses elementos
 - Os protocolos TCP/IP estabelecem as regras de comunicação.
 - Os endereços IP identificam a origem e o destino dos pacotes.
 
-Uma rede depende da combinação desses elementos. 
+Uma rede depende da combinação desses elementos.
 
 ### 1.3. Protocolos de comunicação
 
 Um protocolo de rede é um conjunto de regras que determina como os dispositivos devem se comunicar.
 
 Podemos fazer uma analogia com uma conversa entre duas pessoas.
-- Para que uma conversa aconteça, os participantes precisam compartilhar um idioma ou algum mecanismo de interpretação. 
+
+- Para que uma conversa aconteça, os participantes precisam compartilhar um idioma ou algum mecanismo de interpretação.
   - **Ex**: Português, Inglês, Libras, etc
-- Também precisam compreender como 
-  - iniciar a conversa, 
+- Também precisam compreender como
+  - iniciar a conversa,
   - transmitir informações,
   - identificar quando ela terminou.
 
@@ -161,10 +165,11 @@ A combinação desses protocolos permite que aplicações complexas funcionem se
 
 ## 2. Classificação das redes de computadores
 
-As redes podem ser classificadas de diferentes maneiras. 
+As redes podem ser classificadas de diferentes maneiras.
+
 - Uma das classificações mais utilizadas considera a **abrangência geográfica** (a distância física aproximada entre os dispositivos conectados).
 
-### 2.1. PAN - Personal Area Network 
+### 2.1. PAN - Personal Area Network
 
 Uma PAN (rede de área pessoal) é uma rede de pequena abrangência , geralmente utilizada para **conectar dispositivos próximos a uma pessoa**.
 
@@ -178,6 +183,7 @@ Exemplos:
 ![rede PAN](./img/PAN.jpg)
 
 A tecnologia **Bluetooth** é bastante utilizada nesse tipo de rede, mas não é a única:
+
 - Temos **Zigbee**, **Infravermelho (IR)**, **NFC**, **Wi-Fi adhoc** e outras.
 
 **Características**:
@@ -199,6 +205,7 @@ Uma LAN (rede de área local) é uma rede que conecta dispositivos em uma área 
 ![exemplo de rede LAN](./img/LAN.jpg)
 
 Normalmente, uma LAN é administrada por uma única organização ou pessoa. Exemplos:
+
 - IFBA
 - UNEB
 - UFBA
@@ -233,6 +240,7 @@ Uma WLAN (rede local sem fio) é uma rede local que utiliza comunicação sem fi
 ![exemplo de rede WLAN](./img/WLAN.jpg)
 
 Em uma WLAN, os dispositivos se comunicam por meio de sinais de radio, normalmente utilizando um **access point (AP)**.
+
 - **AP**: é um dispositivo que atua como **ponto de acesso à rede sem fio**, permitindo que os dispositivos se conectem a ela.
 - Um AP **envia e recebe sinais de rádio**, convertendo-os em sinais digitais que podem ser processados pelos dispositivos conectados via cabo (metálico, fibra óptica, etc).
 
@@ -262,6 +270,7 @@ Uma MAN (rede metropolitana) interconecta redes em uma região metropolitana, po
 ![exemplo de rede MAN](./img/MAN.jpg)
 
 Imagine uma universidade que possui três campi (tres locais diferentes) em diferentes regiões de uma cidade.
+
 - Cada campus possui sua própria LAN, mas as três redes são interligadas por uma infraestrutura de comunicação de maior abrangência (uma rede MAN).
 
 **Características**:
@@ -278,6 +287,7 @@ Uma WAN (rede de longa distância) conecta **redes geograficamente distantes**, 
 ![exemplo de rede WAN](./img/WAN.jpg)
 
 Imagine uma empresa com filiais em Salvador, São Paulo, Lisboa e Nova York.
+
 - Cada filial possui sua própria LAN,
 - Mas todas precisam acessar sistemas corporativos centralizados.
 - Uma WAN permite interligar essas redes.
@@ -291,6 +301,7 @@ As tecnologias utilizadas podem incluir:
 - Infraestrutura pública da Internet.
 
 **A Internet é o exemplo mais conhecido de uma rede  de alcance mundial**, embora tecnicamente seja uma interconexão global de inúmeras redes independentes.
+
 - Isto é, a **Internet é um conjunto de redes WAN**, que conecta redes de diferentes organizações, governos e indivíduos em todo o mundo.
 
 ### 2.6. Comparação entre os tipos de redes
@@ -303,10 +314,11 @@ As tecnologias utilizadas podem incluir:
 | MAN  | Metropolitana      | < 100 km         | Redes de campi de uma universidade |
 | WAN  | Grandes distâncias | >= 100 km        | Rede entre filiais internacionais  |
 
-![](./img/comparison_LAN_MAN_WAN.jpg)
+![comparação entre LAN, MAN e WAN](./img/comparison_LAN_MAN_WAN.jpg)
 
-**Importante**: essas classificações são conceituais e **não possuem limites geográficos rígidos** (apesar das distâncias típicas acima). 
-- Uma rede não deixa de ser LAN simplesmente porque ocupa um edifício relativamente grande. 
+**Importante**: essas classificações são conceituais e **não possuem limites geográficos rígidos** (apesar das distâncias típicas acima).
+
+- Uma rede não deixa de ser LAN simplesmente porque ocupa um edifício relativamente grande.
 - **O critério principal é a abrangência e a arquitetura** da infraestrutura.
 
 ### 2.7. Redes cabeadas e redes sem fio
@@ -327,7 +339,7 @@ Os meios mais comuns são:
 
 **Vantagens**:
 
-- Maior previsibilidade da comunicação 
+- Maior previsibilidade da comunicação
   - Sinais enviados através de cabos sao mais estáveis (são menos suscetíveis a ruídos e interferências).
 - Geralmente oferecem baixa latência (atraso na transmissão de dados de um dispositivo a outro).
 - Menor suscetibilidade a interferências de radiofrequência.
@@ -362,7 +374,7 @@ As tecnologias mais conhecidas incluem:
 
 **Desvantagens**:
 
-- Suscetibilidade a interferências 
+- Suscetibilidade a interferências
   - As ondas eletromagnéticas podem ser afetadas por obstáculos (paredes, pessoas, dispositivos, árvores, etc) e variáveis ambientais (temperatura, umidade, etc).
 - Compartilhamento do meio de transmissão.
   - Como o meio é compartilhado, a comunicação pode ser afetada por congestionamento e colisões de sinais.
@@ -383,8 +395,9 @@ As tecnologias mais conhecidas incluem:
 | Instalação                       | Exige cabeamento                   | Exige cobertura wireless |
 | Latência (atraso na comunicação) | Geralmente menor e mais previsível | Pode variar mais         |
 
-**Importante**: redes cabeadas não são necessariamente mais rápidas que todas as redes sem fio. 
-- Por exemplo, uma rede Wi-Fi moderna pode apresentar taxas superiores às de uma conexão Ethernet antiga. 
+**Importante**: redes cabeadas não são necessariamente mais rápidas que todas as redes sem fio.
+
+- Por exemplo, uma rede Wi-Fi moderna pode apresentar taxas superiores às de uma conexão Ethernet antiga.
 - A comparação depende dos padrões, equipamentos, condições de operação e tecnologias empregados.
 
 ### 2.8. Redes ponto a ponto (P2P) e cliente-servidor
@@ -393,14 +406,15 @@ Além da abrangência geográfica e do meio de transmissão, as redes podem ser 
 
 Duas arquiteturas importantes são ponto a ponto (**peer-to-peer** ou **P2P**) e cliente-servidor.
 
-
 #### 2.8.1. Arquitetura cliente-servidor
 
 Na arquitetura cliente-servidor, determinados dispositivos disponibilizam serviços para outros dispositivos.
-- **Cliente**: computador que solicita um serviço. 
+
+- **Cliente**: computador que solicita um serviço.
 - **Servidor**: computador ou sistema que disponibiliza um serviço.
 
 **Exemplo**: o **servidor** do Google oferece o serviço Web de busca de informações (usando protocolo HTTP),
+
 - Todos que acessam o Google solicitam esse serviço (sao **clientes**).
 
 ![exemplo de rede cliente servidor](./img/client-server.jpg)
@@ -423,15 +437,15 @@ Nesse exemplo, os computadores dos funcionários atuam como **clientes** e o **s
 **Desvantagens**:
 
 - Custo de implantação e manutenção dos servidores (
-  - comprar hardware do servidor, 
-  - instalar e configurar software, 
+  - comprar hardware do servidor,
+  - instalar e configurar software,
   - fazer manutenção diária.
 - Dependência da disponibilidade dos serviços centralizados.
   - Se o servidor ficar indisponível, os clientes não conseguem acessar os serviços.
   - Isto é um servidor é um **ponto único de falha** (**single point of failure**).
 - Possibilidade de sobrecarga dos servidores.
   - Muitos clientes podem solicitar serviços simultaneamente, o que pode causar lentidão ou indisponibilidade.
-  - **Solução**: utilizar balanceamento de carga (distribuição de carga entre múltiplos servidores), 
+  - **Solução**: utilizar balanceamento de carga (distribuição de carga entre múltiplos servidores),
     - **Problema**: Mais servidores  = Maior custo de implementação e manutenção (mais maquinas para instalar, configurar e dar manutenção).
 
 #### 2.8.2. Arquitetura ponto a ponto (Peer-to-Peer — P2P)
@@ -439,6 +453,7 @@ Nesse exemplo, os computadores dos funcionários atuam como **clientes** e o **s
 Em uma rede ponto a ponto, vieram para sanar os problemas de sobrecarga dos servidores.
 
 Em redes P2P, **qualquer dispositivo pode compartilhar dados diretamente com outros dispositivos**, sem depender necessariamente de um servidor.
+
 - Isto é, cada computador pode **atuar simultaneamente como cliente e servidor**.
 
 ![exemplo de rede p2p](./img/p2p.jpg)
@@ -479,17 +494,20 @@ Os computadores podem acessar os recursos compartilhados pelos demais, desde que
 | Custo inicial     | Geralmente menor                                                                   | Geralmente maior                                                                |
 | Escalabilidade    | Maior (qualquer computador pode ser servidor, nao dependendo de um único servidor) | Menor (servidores podem ficar sobrecarregados se muitos clientes se conectarem) |
 
-**Atenção**: cliente-servidor não significa necessariamente que exista apenas um servidor. 
+**Atenção**: cliente-servidor não significa necessariamente que exista apenas um servidor.
+
 - Uma infraestrutura pode possuir vários servidores, cada um responsável por determinado serviço, como DNS, DHCP, arquivos, autenticação e aplicações.
 - Podemos também ter vários servidores redundantes, que atuam como backup de outros servidores (se um servidor falhar, outro pode assumir o papel de servidor).
 - Também podemos configurar servidores em **load balancing**, que distribuem a carga de trabalho (evitando sobrecarga em um único servidor atendendo diversos clientes).
 
 Também é possível que o mesmo computador atue como cliente em uma comunicação e servidor em outra.
+
 - **Exemplo**: um computador pode acessar um servidor de arquivos (atuando como cliente) e, ao mesmo tempo, compartilhar uma impressora (atuando como servidor).
 
 ## 3. Topologias de redes
 
 Topologia é a **maneira como os dispositivos e os enlaces de comunicação estão organizados** em uma rede.
+
 - Ela descreve como os equipamentos estão interconectados e como a comunicação pode ocorrer entre eles.
 
 Existem duas perspectivas importantes:
@@ -499,21 +517,23 @@ Existem duas perspectivas importantes:
 
 Essas duas perspectivas não são necessariamente iguais.
 
-Por exemplo, uma rede Ethernet pode possuir **topologia física em estrela**, com todos os computadores conectados a um hub, 
+Por exemplo, uma rede Ethernet pode possuir **topologia física em estrela**, com todos os computadores conectados a um hub,
+
 - Mas todos os dispositivos se comunicam uns com os outros (comunicação lógica do **tipo barramento**)
 - Isto é, todos os computadores estão, internamente, ligados ao mesmo cabo de metal (o barramento lógico), mesmo que pareçam ter cabos diferentes (topologia física em estrela).
 - Veja imagem de exemplo abaixo:
 
-![](./img/logical_physical_topology.png)
+![comparativo entre topologia física e lógica](./img/logical_physical_topology.png)
 
 ### 3.1. Topologia em barramento (Bus)
 
 Na topologia em barramento, todos os **dispositivos são conectados a um mesmo meio** físico compartilhado, por exemplo:
+
 - Mesmo cabo coaxial,
 - Mesmo cabo de par trançado (Ethernet),
 - Mesmo canal de rádio (ondas de radio de mesma frequência de comunicação, em redes sem fio).
- 
-![](./img/bar_topology.jpg)
+
+![topologia em barramento](./img/bar_topology.jpg)
 
 Quando um dispositivo transmite informações, o **sinal percorre o meio compartilhado e é recebido por TODOS** os dispositivos conectados.
 
@@ -531,7 +551,7 @@ Quando um dispositivo transmite informações, o **sinal percorre o meio compart
 
 - Uma falha no cabo principal pode comprometer toda a rede.
 - Dificuldade de identificar problemas
-  - quem esta tentando enviar? 
+  - quem esta tentando enviar?
   - quem tentou receber?
   - quem esta com defeito?
 - Meio de transmissão compartilhado gera congestionamentos (muitos dispositivos podem tentar enviar dados simultaneamente).
@@ -542,14 +562,15 @@ Atualmente, essa topologia é pouco utilizada, pois tem desempenho (velocidade, 
 
 Na topologia em estrela, todos os dispositivos são conectados a um equipamento central (**switch**).
 
-![](./img/star_topology.jpg)
+![topologia em estrela](./img/star_topology.jpg)
 
 Cada computador possui um enlace próprio (cabo, fibra óptica ou outro tipo de conexão) até o equipamento central.
 
 Quando um computador deseja transmitir informações para outro, os dados são enviados pelo switch, que realiza o encaminhamento para o dispositivo de destino correto.
+
 - Para isso, o switch descobre quem esta conectado a qual **porta**, para então enviar os dados por esta porta.
 - Isso é feito usando uma **tabela de endereços MAC**, que associa cada dispositivo a uma porta específica do switch.
-- **Analogia**: 
+- **Analogia**:
   - Endereço MAC = CPF do dispositivo (nao muda, definido quando ele é fabricado)
   - Porta do switch = endereço da casa do dispositivo
   - Switch = Carteiro que sabe qual endereço corresponde a qual pessoa (CPF), e entrega a correspondência (pacote de dados) no local correto.
@@ -612,6 +633,7 @@ Existem dois modelos principais:
 ![exemplo topologia mesh](./img/mesh_topology.jpg)
 
 Imagine quatro roteadores interconectados.
+
 - Se um dos enlaces apresentar falha, os dados podem ser encaminhados por outro caminho (desde que exista esse caminho alternativo).
 
 **Vantagens**:
@@ -631,7 +653,7 @@ Imagine quatro roteadores interconectados.
 Uma **malha completa** com $n$ dispositivos exige $E$ enlaces, onde $E$ é calculado pela fórmula:
 
 $$
-E(n) = \frac{n(n-1)}{2} 
+E(n) = \frac{n(n-1)}{2}
 $$
 
 Onde:
@@ -682,9 +704,9 @@ A topologia em árvore organiza os dispositivos de forma hierárquica (veja exem
 
 ![comparativo de topologies](./img/topologies_comparison.jpg)
 
-## 4. Exercícios de fixação 
+## 4. Exercícios de fixação
 
-Os exercícios a seguir foram elaborados para verificar se você compreendeu os conceitos apresentados. 
+Os exercícios a seguir foram elaborados para verificar se você compreendeu os conceitos apresentados.
 
 Procure responder sem consultar o texto e, posteriormente, retorne às seções em que encontrar dificuldades.
 
@@ -710,7 +732,7 @@ Procure responder sem consultar o texto e, posteriormente, retorne às seções 
 
 10\. Por que a topologia em estrela é amplamente utilizada nas redes Ethernet modernas?
 
-## 5. Atividades práticas 
+## 5. Atividades práticas
 
 As atividades a seguir foram elaboradas para que você possa aplicar os conceitos apresentados, no laboratório de informática durante as aulas.
 
@@ -725,11 +747,13 @@ Utilize o Cisco Packet Tracer para construir as redes abaixo:
 3. Uma rede em barramento (usando 1 hub-PT).
 
 Em cada uma, construa uma rede com pelo menos 9 computadores (PCs), usando a faixa de IPs abaixo:
+
 - 192.168.1.10
 - ate
 - 192.168.1.18
 
 Use um IP diferente por computador, e configure a máscara de sub-rede como
+
 - 255.255.255.0 (veremos depois o que isso significa).
 
 Para cada rede:
@@ -744,9 +768,8 @@ Para cada rede:
 - Qual a diferença de comportamento entre um hub e um switch quando um computador envia dados por eles?
 
 **DICA**: quando queremos conectar dispositivos iguais (dois switches, dois hubs, dois roteadores, etc), devemos utilizar cabos do tipo **crossover** (no simulador, aparece como *linha preta tracejada*).
+
 - Quando queremos conectar dispositivos diferentes (um switch e um computador, um roteador e um switch, etc), devemos utilizar cabos do tipo **straight-through** (*linha preta continua* no simulador).
 - Veja a diferença entre os dois tipos de cabos na imagem abaixo:
 
 ![tipos de cabos](./img/straight-through-x-crossover.jpg)
-
-

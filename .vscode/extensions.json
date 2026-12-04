@@ -1,6 +1,9 @@
 {
     "recommendations": [
         "yzhang.markdown-all-in-one",
+        "DavidAnson.vscode-markdownlint",
+        "bierner.markdown-mermaid",
+        "bierner.markdown-preview-github-styles",
         "ms-vscode.cpptools-extension-pack",
         "ms-python.python",
         "ms-python.vscode-pylance",

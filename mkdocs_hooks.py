@@ -19,43 +19,7 @@ def on_config(config):
     return config
 
 
-def fix_cuddled_lists(markdown):
-    lines = markdown.splitlines()
-    out = []
-    in_fence = False
-    fence_char = ""
-    fence_len = 0
-
-    for line in lines:
-        fence_match = FENCE_RE.match(line)
-        if fence_match:
-            marker = fence_match.group(1)
-            if not in_fence:
-                in_fence = True
-                fence_char = marker[0]
-                fence_len = len(marker)
-            elif marker[0] == fence_char and len(marker) >= fence_len:
-                in_fence = False
-            out.append(line)
-            continue
-
-        if not in_fence and LIST_ITEM_RE.match(line) and not HR_RE.match(line):
-            if out:
-                prev = out[-1]
-                if (
-                    prev.strip() != ""
-                    and not LIST_ITEM_RE.match(prev)
-                    and not prev.lstrip().startswith((">", "#", "|"))
-                ):
-                    out.append("")
-
-        out.append(line)
-
-    return "\n".join(out)
-
-
 def on_page_markdown(markdown, page, config, files):
-    markdown = fix_cuddled_lists(markdown)
     docs_dir = config["docs_dir"]
     page_dir = os.path.dirname(os.path.join(docs_dir, page.file.src_path))
 

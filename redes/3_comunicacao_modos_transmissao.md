@@ -2,6 +2,7 @@
 # 3. Formas de Comunicação, Modos de Transmissão e Métricas de Desempenho
 
 **Sumário**:
+
 - [3. Formas de Comunicação, Modos de Transmissão e Métricas de Desempenho](#3-formas-de-comunicação-modos-de-transmissão-e-métricas-de-desempenho)
   - [1. Formas de comunicação (Unicast, Broadcast e Multicast)](#1-formas-de-comunicação-unicast-broadcast-e-multicast)
     - [1.1. Unicast (comunicação 1-1)](#11-unicast-comunicação-1-1)
@@ -32,14 +33,16 @@
     - [Atividade 2 — Simulando Broadcast, Unicast e Colisões (Half-Duplex vs Full-Duplex)](#atividade-2--simulando-broadcast-unicast-e-colisões-half-duplex-vs-full-duplex)
       - [Passo 1: Montando e configurando a topologia](#passo-1-montando-e-configurando-a-topologia)
       - [Passo 2: Observando Broadcast e Unicast no Modo de Simulação](#passo-2-observando-broadcast-e-unicast-no-modo-de-simulação)
-      - [Passo 3: Analisando o resultado](#passo-3-analisando-o-resultado)
+      - [Passo 3: Observando Half-Duplex e Colisões no Hub](#passo-3-observando-half-duplex-e-colisões-no-hub)
+      - [Passo 4: Analisando o resultado](#passo-4-analisando-o-resultado)
 
 ## 1. Formas de comunicação (Unicast, Broadcast e Multicast)
 
 Os dispositivos de uma rede podem transmitir informações utilizando diferentes formas de endereçamento e distribuição.
 
 As três modalidades fundamentais são:
-- unicast, 
+
+- unicast,
 - broadcast,
 - multicast.
 
@@ -65,6 +68,7 @@ Unicast é a comunicação em que **um emissor transmite informações para um d
 ### 1.2. Broadcast (1-para-todos)
 
 Broadcast é a comunicação em que **um dispositivo transmite uma informação para TODOS** os dispositivos pertencentes a determinado **domínio de broadcast**.
+
 - **Domínio broadcast**: é o conjunto de dispositivos dentro de uma mesma rede.
 - Normalmente, um **domínio de broadcast é delimitado por roteadores**, que não encaminham broadcasts entre redes diferentes.
 - Isto é, cada rede tem seu próprio domínio de broadcast.
@@ -73,15 +77,18 @@ Broadcast é a comunicação em que **um dispositivo transmite uma informação 
 ![domínio broadcast](./img/broadcast_domain.png)
 
 O IP de broadcast da rede depende de:
-- endereço IP de rede 
+
+- endereço IP de rede
 - máscara de sub-rede
 
 **Exemplo**:
 
 Considere uma rede `192.168.10.0/24`.
+
 - Seu endereço de broadcast é `192.168.10.255` (que é o último endereço da rede).
 
 Quando um dispositivo transmite um pacote com este endereço de broadcast, acontece o seguinte:
+
 1. os switches recebem o quadro
 2. encaminham o quadro para as outras portas do switch (exceto pela porta de entrada)
 
@@ -89,7 +96,7 @@ Quando um dispositivo transmite um pacote com este endereço de broadcast, acont
 
 - Descoberta de dispositivos e serviços em redes locais.
   - **Exemplos**:
-    - Quem tem um endereço IP `192.168.10.1`? (protocolo ARP é quem responde isso).    
+    - Quem tem um endereço IP `192.168.10.1`? (protocolo ARP é quem responde isso).
 - Solicitações DHCP iniciais, em determinados cenários.
   - DHCP é um protocolo usado para configurar IPs automaticamente (veremos isso mais adiante)
   - Ele funciona através de broadcast, quando um dispositivo ainda não tem IP configurado.
@@ -112,7 +119,8 @@ Multicast é a comunicação em que **um emissor envia informações destinadas 
 Imagine uma instituição transmitindo uma aula ao vivo para um grupo de computadores.
 
 Se a aplicação utilizar multicast, o emissor poderá transmitir um único fluxo destinado ao grupo multicast, e a infraestrutura poderá replicar os dados conforme necessário para alcançar os participantes.
-- Isso é mais rápido do que enviar um pacote individual para cada destinatário (unicast) 
+
+- Isso é mais rápido do que enviar um pacote individual para cada destinatário (unicast)
 - Também costuma ser melhor do que enviar o mesmo pacote para todos os dispositivos do domínio (broadcast)
   - Podem existir dispositivos que não estão interessados na transmissão, e que não precisam receber os pacotes.
 
@@ -140,23 +148,26 @@ Se a aplicação utilizar multicast, o emissor poderá transmitir um único flux
 | Replicação     | Somente no caminho do destino | Distribuída por todo domínio broadcast | Conforme grupo multicast                            |
 | Uso típico     | Navegação Web                 | Descoberta de rede                     | Distribuição de conteúdo comum a um grupo de máximo |
 
-**Atenção**: broadcast e multicast não são a mesma coisa. 
-- No broadcast, **TODOS** os dispositivos do domínio recebem a transmissão. 
+**Atenção**: broadcast e multicast não são a mesma coisa.
+
+- No broadcast, **TODOS** os dispositivos do domínio recebem a transmissão.
 - No multicast, **somente os dispositivos interessados**, que pertencem ao grupo multicast recebem a transmissão.
 
 ## 2. Modos de transmissão (Simplex, Half-Duplex, Full-Duplex)
 
 Os modos de transmissão descrevem como os dispositivos podem transmitir e receber informações em relação à:
+
 - direção (enviar ou receber)
 - simultaneidade da comunicação (podem transmitir e receber ao mesmo tempo ou não)
 
 ### 2.1. Simplex (uma direção apenas)
 
 No modo simplex, a comunicação acontece em **apenas uma direção**.
+
 - Nao é possível enviar e receber ao mesmo tempo (não há comunicação bidirecional).
 - Um dispositivo **somente** transmite, e o outro **somente** recebe.
 
-![](./img/simplex.jpg)
+![simplex](./img/simplex.jpg)
 
 **Exemplos**:
 
@@ -166,21 +177,24 @@ No modo simplex, a comunicação acontece em **apenas uma direção**.
 ### 2.2. Half-Duplex (duas direções, alternadas)
 
 No modo half-duplex, os dispositivos podem transmitir e receber informações, mas não simultaneamente no mesmo canal.
+
 - Um dispositivo transmite enquanto o outro recebe, e vice-versa.
 
-![](./img/half-duplex.jpg)
+![half-duplex](./img/half-duplex.jpg)
 
 **Exemplo**: Walkie-talkie
+
 - Quando uma pessoa está falando, a outra precisa aguardar para falar.
 - Ambas podem transmitir e receber, mas não ao mesmo tempo.
 
 **Exemplo 2**: Ponto de acesso Wi-Fi
+
 - O ponto de acesso Wi-Fi pode transmitir dados para um dispositivo, mas enquanto isso, o dispositivo não consegue transmitir dados para o ponto de acesso.
 - Isso ocorre porque o ponto de acesso e o dispositivo compartilham o mesmo canal de comunicação (frequência de ondas de radio).
 - O ponto de acesso pode criar um outro canal (frequência de radio) para se comunicar com outro dispositivo, mas cada canal é half-duplex (ou transmite, ou recebe dados).
 - Veja exemplo abaixo:
 
-![](./img/wifi-half-duplex.jpg)
+![wifi-half-duplex](./img/wifi-half-duplex.jpg)
 
 **Características**:
 
@@ -189,11 +203,12 @@ No modo half-duplex, os dispositivos podem transmitir e receber informações, m
 - Não permite transmitir e receber simultaneamente pelo mesmo canal (mesmo frequência de onda).
 
 A razão de nao permitir o envio pela mesmo canal (frequência de onda) é que, se ambos os dispositivos transmitirem ao mesmo tempo, os sinais podem se sobrepor e gerar interferência.
+
 - Interferência faz com que os sinais se misturem, e o receptor nao consegue decodificar corretamente a informação (pacote se torna ilegível - vira ruido).
 - Mesma logica de uma sala cheia de pessoas conversando ao mesmo tempo, onde ninguém consegue entender o que o outro esta falando.
 - Veja exemplo abaixo:
 
-![](./img/wifi-collision.png)
+![wifi-collision](./img/wifi-collision.png)
 
 Além da colisão, ondas de radio podem interagir, se destruindo mutuamente, e tornando a comunicação impossível:
 ![Interferência destrutiva de ondas](./img/wave_destruction_interference.webp)
@@ -205,6 +220,7 @@ No modo full-duplex, os dispositivos conseguem **transmitir e receber dados simu
 ![full duplex](./img/full-duplex.jpg)
 
 **Exemplo**: Chamada Telefonica
+
 - uma pessoa pode falar enquanto escuta a outra (comunicação bidirecional).
 - Ambas as partes podem enviar e receber dados ao mesmo tempo.
 
@@ -229,24 +245,29 @@ A maioria das redes Ethernet modernas permitem conexões full-duplex.
 Considere uma conexão com capacidade de transmissão de $100\ Mbps$ em cada direção.
 
 Em uma conexão **full-duplex**, é possível simultaneamente:
-- transmitir 100 Mbps
-- receber 100 Mbps 
 
-Isso não significa que a conexão tenha uma capacidade de 200 Mbps. 
+- transmitir 100 Mbps
+- receber 100 Mbps
+
+Isso não significa que a conexão tenha uma capacidade de 200 Mbps.
+
 - A capacidade de transmissão é de 100 Mbps, e é considerada separadamente para cada sentido (100 Mbps para enviar, e 100 Mbps para receber).
 
 Em uma conexão **half-duplex**, a capacidade de transmissão é compartilhada entre os dois sentidos.
+
 - Se um dispositivo estiver transmitindo, o outro não consegue transmitir ao mesmo tempo.
 - Portanto, a capacidade de transmissão é de 100 Mbps, mas **não é possível utilizar os dois sentidos ao mesmo tempo**.
 
 O tempo para enviar um pacote de 1 MB (megabyte) em uma conexão de 100 Mbps será o mesmo, independente do modo de transmissão (half-duplex ou full-duplex).
+
 - Isto é, a capacidade de transmissão é a mesma (100 Mbps) para ambos os casos.
 
 ## 4. Métricas de desempenho de redes
 
 Uma rede pode estar funcionando corretamente e, ainda assim, apresentar desempenho ruim.
 
-Imagine que um computador consiga acessar um site, mas precise esperar vários minutos para receber uma resposta. 
+Imagine que um computador consiga acessar um site, mas precise esperar vários minutos para receber uma resposta.
+
 - Embora exista conectividade, a experiência do usuário não é satisfatória.
 
 Para avaliar a qualidade de uma rede, utilizamos diferentes métricas.
@@ -260,6 +281,7 @@ As principais são:
 5. Perda de pacotes (*Packet Loss*).
 
 Essas métricas são complementares:
+
 - Uma rede pode apresentar **alta largura de banda** e, ao mesmo tempo, possuir **latência elevada** ou **perda de pacotes**.
 
 ### 4.1. Largura de banda (Bandwidth)
@@ -295,12 +317,13 @@ Portanto, para calcular a taxa de transferência de arquivos, é necessário con
 Considerando uma conexão de $100\ Mbps$, isso corresponde (teoricamente) a:
 
 $$
-\frac{100 Mbps}{8\ \text{bits / byte}}=12,5\text{ MB/s} 
+\frac{100 Mbps}{8\ \text{bits / byte}}=12,5\text{ MB/s}
 $$
 
 Ou seja, 12,5 megabytes por segundo.
 
-**Atenção**: esse valor é teórico, pois **redes tem várias limitações e problemas que podem reduzir a taxa de transferência** de dados, tais como: 
+**Atenção**: esse valor é teórico, pois **redes tem várias limitações e problemas que podem reduzir a taxa de transferência** de dados, tais como:
+
 - Perdas de pacote,
 - Retransmissões (quando pacotes são perdidos e precisam ser reenviados),
 - E outros problemas e limitações das redes.
@@ -312,6 +335,7 @@ Essas limitações fazem com que o **throughput (vazão efetiva)** seja, normalm
 Throughput é a quantidade de dados efetivamente transmitida com sucesso por unidade de tempo.
 
 Enquanto a largura de banda representa a capacidade de transmissão, o throughput representa o desempenho efetivamente observado.
+
 - Isto é, o throughput é a taxa de transmissão de dados que o usuário realmente consegue alcançar, considerando as limitações e problemas da rede.
 
 **Exemplo**:
@@ -326,6 +350,7 @@ Nesse caso:
 - **Throughput observado**: 72 Mbps.
 
 Essa diferença pode ser explicada por:
+
 - Cabeçalhos dos protocolos.
 - Perdas de pacotes e Retransmissões.
 - Congestionamento.
@@ -335,11 +360,13 @@ Essa diferença pode ser explicada por:
 - Placas de rede, cabos, interferências, etc.
 
 Uma métrica relacionada é o **goodput**, que representa a taxa de entrega dos dados úteis à aplicação, **excluindo as informações de controle** e protocolo.
+
 - Isto é removendo os cabeçalhos dos protocolos, retransmissões e outros dados que não são úteis para a aplicação.
 
 Digamos que dos 72 Mbps de throughput, apenas 60 Mbps sejam dados úteis para a aplicação.
 
 Logo, temos:
+
 - **Bandwidth** (largura de banda): 100 Mbps.
 - **Throughput**: 72 Mbps.
 - **Goodput**: 60 Mbps.
@@ -358,7 +385,7 @@ $$
 \begin{align}
 T &= \frac{120\text{ MB} \times 8\ \text{bits a cada byte}}{20 \ \text{s}} \\
  &= \frac{960\text{ Mb}}{20\text{ s}} \\
- &= 48\text{ Mbps} 
+ &= 48\text{ Mbps}
 \end{align}
 $$
 
@@ -370,9 +397,10 @@ Latência é o **tempo necessário para que uma informação percorra um determi
 
 Normalmente, é expressa em milissegundos ($ms$).
 
-![](./img/latency.jpg)
+![latência](./img/latency.jpg)
 
 Considere o exemplo acima, no qual um laptop envia uma mensagem para um servidor e receba uma resposta após $30\ ms$.
+
 - Esse tempo corresponde ao **RTT (Round-Trip Time)**
 - **RTT**: tempo necessário para um pacote ir e voltar ao seu remetente (emissor).
 
@@ -385,9 +413,9 @@ Considere o exemplo acima, no qual um laptop envia uma mensagem para um servidor
 
 A latência pode ser influenciada por:
 
-- Distância geográfica 
+- Distância geográfica
   - se o cliente estiver muito longe do servidor, a latência será alta.
-- Velocidade de propagação do sinal 
+- Velocidade de propagação do sinal
   - quanto menos cabo for utilizado para conectar dispositivos, mais rápido o sinal se propagará entre eles.
 - Processamento nos equipamentos.
   - Cada equipamento (roteador, switch, firewall, etc) precisa processar os pacotes que passam por ele.
@@ -399,12 +427,14 @@ A latência pode ser influenciada por:
 - Tecnologia utilizada no meio de transmissão.
 
 **IMPORTANTE**: Latência não é velocidade de download.
+
 - Uma conexão pode apresentar:
   - Download de 500 Mbps.
   - Latência de 100 ms.
 
 Isso significa que ela possui grande capacidade de transmissão, mas pode apresentar demora significativa para iniciar ou concluir determinadas interações.
-- Conseguimos baixar arquivos rápido, mas nao conseguimos interagir com o servidor rapidamente 
+
+- Conseguimos baixar arquivos rápido, mas nao conseguimos interagir com o servidor rapidamente
 - A experiencia do usuário em jogos online, videoconferências, chamadas de audio, etc provavelmente sera ruim.
 
 ### 4.4. Jitter (variação da latência)
@@ -423,26 +453,30 @@ Imagine que um computador envie quatro pacotes para um servidor e obtenha os seg
 Observe que o terceiro pacote apresentou um atraso muito superior aos demais.
 
 Essa variação pode prejudicar aplicações que dependem da entrega regular dos dados.
+
 - Ex: Chamadas VoIP, videoconferências, streaming de áudio e vídeo, jogos online, etc.
 
 ![exemplo de jitter](./img/jitter.jpg)
 
 Para compensar variações no atraso, algumas aplicações utilizam buffers de reprodução (**jitter buffers**).
+
 - Esses buffers armazenam temporariamente os pacotes para tentar reproduzir áudio e vídeo de maneira mais regular.
 - Quando a conexão "fica mais lenta" (há jitter), o buffer consegue manter a reprodução do vídeo, audio, etc sem interrupções.
 - **Ex**: buffer do YouTube, buffer do Spotify
 
 ![exemplo de buffer de video](./img/video_buffer.png)
 
-**Importante**: jitter não significa simplesmente latência elevada. 
-- Uma conexão pode apresentar latência elevada, mas ser relativamente estável (jitter baixo). 
+**Importante**: jitter não significa simplesmente latência elevada.
+
+- Uma conexão pode apresentar latência elevada, mas ser relativamente estável (jitter baixo).
 - Do mesmo modo, uma conexão pode ter latência baixa, mas ser instável (jitter alto).
 
 ### 4.5. Perda de pacotes (Packet Loss)
 
 Perda de pacotes **ocorre quando pacotes transmitidos não chegam ao destino** esperado.
+
 - Pacotes podem ser perdidos por varias razoes:
-  - Corrupção de dados (colisão na rede ou Interferência), 
+  - Corrupção de dados (colisão na rede ou Interferência),
   - Foram descartados (devido a congestionamento, filas cheias, etc),
   - Um enlace de rede pode ter sido desconectado (ou rompido / cortado - **ex**: cabo de fibra óptica rompido),
   - Outras falhas de rede.
@@ -468,7 +502,7 @@ Logo a fórmula para calculo da perda de pacotes (em percentual) é:
 
 $$
 \begin{align}
-L &= \frac{\text{qtd de pacote perdidos}}{\text{total de pacotes enviados}}\times100       
+L &= \frac{\text{qtd de pacote perdidos}}{\text{total de pacotes enviados}}\times100
 \end{align}
 $$
 
@@ -482,10 +516,11 @@ As causas podem incluir:
 - Sobrecarga de equipamentos.
 
 Os efeitos que a perda de pacotes terão em uma aplicação dependem muito da sua sensibilidade a perdas, e do protocolo de transporte utilizado (TCP ou UDP).
+
 - **Em TCP**: perdas podem provocar retransmissões, aumentando o tempo de transferência e reduzindo o desempenho.
   - O protocolo TCP tenta enviar os pacotes perdidos de novo, ate que sejam recebidos com sucesso.
-- **Em UDP**: não existe retransmissão automática pelo próprio protocolo. 
-  - A aplicação pode simplesmente receber dados incompletos, a menos que implemente mecanismos próprios de recuperação 
+- **Em UDP**: não existe retransmissão automática pelo próprio protocolo.
+  - A aplicação pode simplesmente receber dados incompletos, a menos que implemente mecanismos próprios de recuperação
   - Isto é, **no UDP, a responsabilidade de detectar a perda, e pedir a retransmissão é do aplicativo**.
 
 ### 4.6. Comparação das métricas de desempenho
@@ -514,6 +549,7 @@ Depende da aplicação. Considere os três cenários abaixo:
 Por exemplo, um jogador pode preferir uma conexão de 100 Mbps com 15 ms de latência a outra de 500 Mbps com 120 ms de latência.
 
 Isso acontece porque, para jogos interativos, a capacidade de transmissão não é o único fator determinante.
+
 - Latência e jitter podem prejudicar muito a experiência do jogador, mesmo que a conexão possua grande capacidade de transmissão.
 
 ## 5. Exercícios de fixação
@@ -581,7 +617,8 @@ Investigue:
 - Existem saltos sem resposta?
 - Por que o caminho até o destino pode passar por vários roteadores?
 
-**Importante**: um salto sem resposta não significa necessariamente falha no roteamento. 
+**Importante**: um salto sem resposta não significa necessariamente falha no roteamento.
+
 - Alguns roteadores limitam ou bloqueiam respostas às mensagens utilizadas pelo ``traceroute``.
 
 Para fazer essa atividade, pesquise como usar o comando `ping` e `traceroute` no seu sistema operacional.
@@ -614,7 +651,7 @@ Faça o que se pede abaixo.
 
 1. No canto inferior direito da tela, mude do modo **Realtime** para o modo **Simulation**. Isso permitirá ver os pacotes (quadros) trafegando passo a passo.
 2. No painel de simulação:
-   1. Clique em *Show All/None* para limpar os filtros 
+   1. Clique em *Show All/None* para limpar os filtros
    2. Depois em *Edit Filters* e marque apenas **ICMP** (Ping) e **ARP** (assim veremos apenas os pacotes cujo protocolo é ICMP/ping ou arp).
 3. Selecione a ferramenta **Add Simple PDU** (ícone de uma carta fechada no menu superior).
 4. Clique no **PC1** (origem) e depois no **PC2** (destino).
@@ -624,26 +661,26 @@ Faça o que se pede abaixo.
    2. **O que acontece depois (Unicast):** Após descobrir o destinatário, o **PC1** enviará o pacote **ICMP** (Ping), que é a mensagem que pedimos para ser enviada usando a ferramenta de **Add Simple PDU** do Packet Tracer. O Switch encaminhará esse pacote **apenas** para o **PC2** (Unicast 1-1).
       1. Isto é, o switch ja aprendeu aonde está o destino (mapeamento MAC -> porta de saída), durante o processo de ARP, e agora consegue encaminhar o pacote ICMP diretamente para o **PC2**.
 
-**Passo 3: Observando Half-Duplex e Colisões no Hub**
+#### Passo 3: Observando Half-Duplex e Colisões no Hub
 
 1. Ainda no modo **Simulation**, delete os cenários anteriores clicando em *``Delete``* no painel de cenários (*``Scenarios``* - no canto inferior direito do simulador).
    1. Quando os cenários sao apagados, o Packet Tracer  remove os pacotes que estavam sendo transmitidos (e que estavam em espera).
 2. Vamos forçar uma comunicação simultânea no **Hub**:
-   1.  Pegue a ferramenta **Add Simple PDU** (carta fechada). Clique no **PC3** e depois no **PC4**.
-   2.  Imediatamente (antes de dar o ``Play``), pegue **outra** carta fechada. Clique no **PC4** e depois no **PC3**.
+   1. Pegue a ferramenta **Add Simple PDU** (carta fechada). Clique no **PC3** e depois no **PC4**.
+   2. Imediatamente (antes de dar o ``Play``), pegue **outra** carta fechada. Clique no **PC4** e depois no **PC3**.
 3. Clique em **Play** na aba de simulação (``Simulation Panel``) e observe atentamente:
    1. Os dois pacotes chegarão ao Hub ao mesmo tempo.
    2. O Hub opera em modo **Half-Duplex** e apenas repassa os sinais elétricos. Como os dois transmitem juntos, os sinais se misturam (há **colisão de pacotes**).
    3. O Packet Tracer exibirá uma animação de "fogo" (colisão). Os pacotes são destruídos e nenhum dos dois consegue se comunicar (Interferência/Broadcast Storm).
    4. **colisão/Interferência**: Seria o equivalente de duas pessoas falando ao mesmo tempo em uma sala, onde ninguém consegue entender o que o outro está dizendo.
 
-#### Passo 3: Analisando o resultado
+#### Passo 4: Analisando o resultado
 
 Responda ao que se pede abaixo, em um documento de texto (Word, LibreOffice, Google Docs, etc):
 
-1. Quando o PC1 enviou o primeiro pacote (ARP) através do Switch, a mensagem foi entregue a quantos dispositivos? 
+1. Quando o PC1 enviou o primeiro pacote (ARP) através do Switch, a mensagem foi entregue a quantos dispositivos?
    1. Qual forma de comunicação (Unicast, Broadcast ou Multicast) isso representa?
-2. Quando o PC1 enviou o pacote ICMP (Ping) logo em seguida, o pacote foi replicado para todas as portas do Switch? 
+2. Quando o PC1 enviou o pacote ICMP (Ping) logo em seguida, o pacote foi replicado para todas as portas do Switch?
    1. Que forma de comunicação é essa?
 3. O que aconteceu fisicamente no Packet Tracer quando o PC3 e o PC4 tentaram transmitir dados pelo Hub exatamente ao mesmo tempo?
    1. Porque isso aconteceu?
