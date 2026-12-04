@@ -148,6 +148,8 @@ Utiliza uma interface física para conectar o dispositivo a um cabo de rede.
 
 - Em computadores empresariais ou servidores, é possível encontrar placas de rede com velocidades superiores, como 10 Gbps até 40 Gbps.
 
+---
+
 #### 1.4.2. NIC Wireless
 
 ![nic wireless](./img/nic_wireless.jpg)
@@ -360,6 +362,8 @@ Características:
 - Baixo custo.
 - Facilidade de utilização.
 - Recursos administrativos limitados (nao possui interface de gerenciamento, VLANs, e recursos avançados).
+
+---
 
 #### 3.3.2. Switch gerenciável (Managed)
 
@@ -701,6 +705,8 @@ Já um roteador wireless residencial normalmente reúne:
 Isto é, ele é um dispositivo multifuncional que desempenha diversas funções de rede, **incluindo a função de access point**.
 
 ![roteador com access point](./img/router_residential.jpg)
+
+---
 
 #### 5.3.1. Comparação AP x Roteador Wireless
 

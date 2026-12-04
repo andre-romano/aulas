@@ -12,19 +12,19 @@
     - [2.3. Comparação hub x switch sem VLAN x switch com VLAN x roteador](#23-comparação-hub-x-switch-sem-vlan-x-switch-com-vlan-x-roteador)
   - [3. Funcionamento interno dos switches](#3-funcionamento-interno-dos-switches)
     - [3.1. Como um switch aprende os endereços MAC?](#31-como-um-switch-aprende-os-endereços-mac)
-      - [3.2. Exemplo passo a passo](#32-exemplo-passo-a-passo)
+    - [3.2. Exemplo passo a passo](#32-exemplo-passo-a-passo)
     - [3.3. E se o switch nao conhecer a porta do PC de destino?](#33-e-se-o-switch-nao-conhecer-a-porta-do-pc-de-destino)
     - [3.4. Tabela CAM de Switches](#34-tabela-cam-de-switches)
-      - [3.5. Envelhecimento de entradas MAC](#35-envelhecimento-de-entradas-mac)
+    - [3.5. Envelhecimento de entradas MAC](#35-envelhecimento-de-entradas-mac)
     - [3.6. O que acontece quando um computador muda de porta?](#36-o-que-acontece-quando-um-computador-muda-de-porta)
-    - [3.7. Modos de encaminhamento de quadros](#37-modos-de-encaminhamento-de-quadros)
-      - [3.7.1. Store-and-Forward (armazena-e-repassa)](#371-store-and-forward-armazena-e-repassa)
-      - [3.7.2. Cut-Through (encaminhamento imediato)](#372-cut-through-encaminhamento-imediato)
-  - [4. Exercícios de fixação e avaliação](#4-exercícios-de-fixação-e-avaliação)
-  - [5. Situações-problema](#5-situações-problema)
-    - [5.1. Problema de domínio de broadcast](#51-problema-de-domínio-de-broadcast)
-    - [5.2. Problema de encaminhamento em switch](#52-problema-de-encaminhamento-em-switch)
-  - [6. Atividades práticas complementares](#6-atividades-práticas-complementares)
+  - [4. Modos de encaminhamento de quadros](#4-modos-de-encaminhamento-de-quadros)
+    - [4.1. Store-and-Forward (armazena-e-repassa)](#41-store-and-forward-armazena-e-repassa)
+    - [4.2. Cut-Through (encaminhamento imediato)](#42-cut-through-encaminhamento-imediato)
+  - [5. Exercícios de fixação e avaliação](#5-exercícios-de-fixação-e-avaliação)
+  - [6. Situações-problema](#6-situações-problema)
+    - [6.1. Problema de domínio de broadcast](#61-problema-de-domínio-de-broadcast)
+    - [6.2. Problema de encaminhamento em switch](#62-problema-de-encaminhamento-em-switch)
+  - [7. Atividades práticas complementares](#7-atividades-práticas-complementares)
     - [Atividade 1 — Análise da tabela MAC](#atividade-1--análise-da-tabela-mac)
     - [Atividade 2 — Análise de domínios de broadcast](#atividade-2--análise-de-domínios-de-broadcast)
 
@@ -176,7 +176,7 @@ O aprendizado ocorre quando o switch recebe um quadro Ethernet.
 2. Analise o endereço MAC de origem,
 3. Associa esse endereço à porta pela qual o quadro foi recebido.
 
-#### 3.2. Exemplo passo a passo
+### 3.2. Exemplo passo a passo
 
 ![Aprendizado de Endereços MAC](./img/cisco_mac_learning.png)
 
@@ -293,7 +293,7 @@ Uma entrada típica contém:
 Veja exemplo no Packet Tracer abaixo:
 ![Tabela de Endereços MAC](./img/cisco_mac_table.png)
 
-#### 3.5. Envelhecimento de entradas MAC
+### 3.5. Envelhecimento de entradas MAC
 
 As associações aprendidas pelo switch não precisam permanecer indefinidamente.
 
@@ -318,11 +318,11 @@ Quando ele transmitir um novo quadro:
 
 Assim, a tabela MAC acompanha mudanças na topologia da rede.
 
-### 3.7. Modos de encaminhamento de quadros
+## 4. Modos de encaminhamento de quadros
 
 Os switches podem utilizar diferentes estratégias para encaminhar quadros.
 
-#### 3.7.1. Store-and-Forward (armazena-e-repassa)
+### 4.1. Store-and-Forward (armazena-e-repassa)
 
 **Como funciona**:
 
@@ -337,7 +337,7 @@ Os switches podem utilizar diferentes estratégias para encaminhar quadros.
 
 Atualmente, **store-and-forward** é a estratégia mais comumente usada em switches modernos.
 
-#### 3.7.2. Cut-Through (encaminhamento imediato)
+### 4.2. Cut-Through (encaminhamento imediato)
 
 O switch **começa a encaminhar o quadro ANTES de receber todos os seus dados**.
 
@@ -352,7 +352,7 @@ O switch **começa a encaminhar o quadro ANTES de receber todos os seus dados**.
 
 - Pode encaminhar quadros com erros (corrompidos) ou ate mesmo inválidos (com problemas nos cabeçalhos).
 
-## 4. Exercícios de fixação e avaliação
+## 5. Exercícios de fixação e avaliação
 
 Procure resolver as questões sem consultar o material. Elas foram organizadas para avaliar tanto a memorização dos conceitos quanto a capacidade de aplicá-los em situações reais.
 
@@ -367,11 +367,11 @@ Procure resolver as questões sem consultar o material. Elas foram organizadas p
 9. Qual é a finalidade da tabela CAM?
 10. Explique a diferença entre Store-and-Forward e Cut-Through.
 
-## 5. Situações-problema
+## 6. Situações-problema
 
 As situações abaixo simulam problemas que podem ocorrer durante a instalação e manutenção de redes.
 
-### 5.1. Problema de domínio de broadcast
+### 6.1. Problema de domínio de broadcast
 
 Uma empresa possui 100 computadores conectados a uma mesma VLAN.
 
@@ -381,7 +381,7 @@ Que alternativas de projeto poderiam ser utilizadas para reduzir a propagação 
 
 Quais seriam as consequências de cada alternativa?
 
-### 5.2. Problema de encaminhamento em switch
+### 6.2. Problema de encaminhamento em switch
 
 Um switch acabou de ser instalado para conectar 4 computadores. A sua tabela MAC está atualmente vazia.
 
@@ -392,7 +392,7 @@ O computador A envia um quadro para o computador D.
 3. Se A enviar outro quadro para D depois dessa troca, como o switch deverá encaminhá-lo?
 4. E se A tentar encaminhar um quadro para C, como o switch deverá encaminhá-lo?
 
-## 6. Atividades práticas complementares
+## 7. Atividades práticas complementares
 
 As atividades seguintes foram elaboradas para que você desenvolva habilidades de instalação, identificação, configuração e diagnóstico de equipamentos de rede.
 

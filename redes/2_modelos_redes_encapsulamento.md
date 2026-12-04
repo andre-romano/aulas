@@ -77,6 +77,8 @@ O modelo OSI possui sete camadas:
 
 Cada camada possui responsabilidades específicas e interage com as camadas adjacentes.
 
+---
+
 #### Camada 1 — Física (Physical)
 
 A camada física é responsável pela **transmissão dos bits através do meio** físico.
@@ -114,6 +116,8 @@ Muitos desses assuntos são abordados em disciplinas de física, eletrônica e t
 - Veja imagem ilustrativa abaixo.
 
 ![envio assíncrono](./img/asynchronous-transmission.webp)
+
+---
 
 #### Camada 2 — Enlace (Data Link)
 
@@ -155,6 +159,8 @@ O **switch** (ou **access point**) utiliza essas informações para decidir por 
 
 **Unidade de dados (PDU)**: quadro (frame).
 
+---
+
 #### Camada 3 — Rede (Network)
 
 A camada de rede é responsável pelo endereçamento lógico e pelo encaminhamento de pacotes entre redes diferentes.
@@ -177,6 +183,8 @@ O pacote IP contém o endereço IP de origem e o endereço IP de destino.
 Os roteadores utilizam informações de roteamento para encaminhar o pacote até a rede de destino.
 
 **Unidade de dados (PDU)**: pacote (packet).
+
+---
 
 #### Camada 4 — Transporte (Transport)
 
@@ -233,6 +241,8 @@ Já um sistema de transferência de arquivos pode utilizar TCP, garantindo que t
 
 **Unidade de dados (PDU)**: segmento (para o caso do TCP) ou datagrama (no UDP).
 
+---
+
 #### Camada 5 — Sessão (Session)
 
 A camada de sessão é responsável pelo estabelecimento, gerenciamento e encerramento de sessões de comunicação entre aplicações.
@@ -256,6 +266,8 @@ A camada de sessão fornece o modelo conceitual para organizar esse tipo de func
 - Isto porque a Internet usa um modelo OSI reduzido (**modelo IP**), com menos camadas (possui 5 camadas apenas).
 - **Nesse modelo IP, nao ha camada de sessão, nem camada de apresentação**. As funcionalidades dessas camadas sao implementadas por protocolos de outras camadas ou diretamente pelas aplicações.
 
+---
+
 #### Camada 6 — Apresentação (Presentation)
 
 A camada de apresentação está relacionada à representação e interpretação dos dados.
@@ -277,6 +289,8 @@ Outro exemplo é a utilização de mecanismos criptográficos para proteger os d
 Assim como ocorre com a camada de sessão, **essas funcionalidades podem ser implementadas em diferentes pontos da arquitetura** TCP/IP.
 
 - No **modelo IP nao há a camada de apresentação**, mas as funcionalidades podem ser implementadas em protocolos de outras camadas ou diretamente pelas aplicações.
+
+---
 
 #### Camada 7 — Aplicação (Application)
 
@@ -300,6 +314,8 @@ Quando um usuário digita o endereço de um site no navegador, a aplicação uti
 - O servidor então envia a pagina da Web usando o protocolo HTTP (Hypertext Transfer Protocol).
 
 **Unidade de dados**: carga útil (payload).
+
+---
 
 #### Resumo das 7 camadas do modelo OSI (e dos seus PDUs)
 
@@ -325,6 +341,8 @@ Diferentemente do modelo OSI, que possui 7 camadas, a representação tradiciona
 
 ![comparativo modelo ip x osi](./img/ip-vs-osi-model.png)
 
+---
+
 #### Camada 1 -- Acesso à rede (Network Access)
 
 É responsável pela:
@@ -341,6 +359,8 @@ Inclui funcionalidades relacionadas às camadas física e de enlace do modelo OS
 - Interfaces de rede (NICs).
 - Comunicação por fibra óptica.
 
+---
+
 #### Camada 2 -- Camada de Internet (Internet)
 
 É responsável pelo endereçamento lógico e pelo encaminhamento dos pacotes entre redes.
@@ -353,6 +373,8 @@ Seu principal protocolo é o IP.
 - IPv6 (IP versão 6 - endereços IP tem 128 bits).
 - ICMP (Internet Control Message Protocol - usado para diagnostico de redes, como no comando ``ping``).
 
+---
+
 #### Camada 3 -- Camada de transporte (Transport)
 
 Responsável pela comunicação entre aplicações, usando **portas TCP** ou **UDP**.
@@ -362,6 +384,8 @@ Responsável pela comunicação entre aplicações, usando **portas TCP** ou **U
 - TCP/80 (HTTP).
 - TCP/443 (HTTPS).
 - UDP/53 (DNS).
+
+---
 
 #### Camada 4 -- Camada de aplicação (Application)
 

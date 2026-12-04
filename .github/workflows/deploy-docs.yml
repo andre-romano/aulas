@@ -36,8 +36,7 @@ jobs:
       - name: Stage repository into MkDocs docs_dir
         run: |
           mkdir -p ${{ env.TMP_DIR }}/docs
-          cp mkdocs.yml mkdocs_hooks.py ${{ env.TMP_DIR }}/
-          cp -r .js ${{ env.TMP_DIR }}/docs/.js/
+          cp -r mkdocs.yml mkdocs_hooks.py _js _css ${{ env.TMP_DIR }}/
           rsync -a \
             --exclude='.git' \
             --exclude='.github' \

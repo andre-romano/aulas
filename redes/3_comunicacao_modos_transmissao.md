@@ -371,6 +371,8 @@ Logo, temos:
 - **Throughput**: 72 Mbps.
 - **Goodput**: 60 Mbps.
 
+---
+
 #### Exemplo de cálculo de Throughput
 
 Considere que um arquivo de 120 MB seja transferido em 20 segundos.

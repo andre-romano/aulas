@@ -5,6 +5,7 @@ site_dir: "site"
 # Exclude repository config/meta files from being published
 exclude_docs: |
   .git/
+  .gitattributes
   .markdownlint.json
   mkdocs.yml
   mkdocs_hooks.py
@@ -12,8 +13,11 @@ exclude_docs: |
 hooks:
   - mkdocs_hooks.py
 
+extra_css:
+  - _css/index.css
+
 extra_javascript:
-  - .js/mathjax.js
+  - _js/mathjax.js
   - https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js
 
 theme:

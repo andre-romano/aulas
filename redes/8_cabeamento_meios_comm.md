@@ -9,7 +9,7 @@
   - [2. Cabos de par trançado](#2-cabos-de-par-trançado)
     - [2.1. Por que os fios são trançados?](#21-por-que-os-fios-são-trançados)
     - [2.2. Tipos de cabos de par trançado (UTP e STP)](#22-tipos-de-cabos-de-par-trançado-utp-e-stp)
-  - [2.3. Categorias de cabos Ethernet](#23-categorias-de-cabos-ethernet)
+    - [2.3. Categorias de cabos Ethernet](#23-categorias-de-cabos-ethernet)
   - [3. Fibra óptica](#3-fibra-óptica)
     - [3.1. Como funciona a transmissão?](#31-como-funciona-a-transmissão)
   - [4. Comunicação sem fio](#4-comunicação-sem-fio)
@@ -25,7 +25,7 @@
     - [5.2. Padrões T568A e T568B](#52-padrões-t568a-e-t568b)
     - [5.3. Cabo direto (Straight-through)](#53-cabo-direto-straight-through)
     - [5.4. Cabo cruzado (Crossover)](#54-cabo-cruzado-crossover)
-      - [5.5. Qual cabo é usado em redes modernas?](#55-qual-cabo-é-usado-em-redes-modernas)
+    - [5.5. Qual cabo é usado em redes modernas?](#55-qual-cabo-é-usado-em-redes-modernas)
   - [6. Montagem e certificação de cabos](#6-montagem-e-certificação-de-cabos)
     - [6.1. Ferramentas necessárias](#61-ferramentas-necessárias)
     - [6.2. Processo de montagem](#62-processo-de-montagem)
@@ -192,7 +192,7 @@ Os cabos de par trançado podem possuir diferentes **estruturas de blindagem**:
 | Proteção contra EMI | Depende do trançamento e da construção (qualidade do cabo) | Maior, quando corretamente projetado e instalado |
 | Uso típico          | Escritórios, escolas e residências                         | Ambientes industriais e específicos              |
 
-## 2.3. Categorias de cabos Ethernet
+### 2.3. Categorias de cabos Ethernet
 
 Os cabos de par trançado são **classificados em categorias**, que definem características de desempenho elétrico e frequência de operação, tais como:
 
@@ -398,6 +398,8 @@ As redes Wi-Fi modernas podem **operar em diferentes faixas de frequência**:
 
 ![](./img/wifi-analyzer.jpg)
 
+---
+
 #### 4.2.1. Banda de 2,4 GHz
 
 É uma faixa bastante utilizada em equipamentos Wi-Fi e Bluetooth, que oferece:
@@ -426,6 +428,8 @@ Essa faixa de frequência é a usada por tecnologias mais antigas, como o **Wi-F
   - Mesmo se o pacote nao for corrompido ou perdido, cada dispositivo de rede precisa esperar sua vez de transmitir (a rede tem **alta contenção**)
   - **A contenção aumenta a latência e reduz a taxa de transmissão** efetiva.
 
+---
+
 #### 4.2.2. Banda de 5 GHz
 
 Surgiu para resolver alguns problemas da banda de 2,4 GHz:
@@ -438,6 +442,8 @@ Surgiu para resolver alguns problemas da banda de 2,4 GHz:
   - *"Se minha rede Wi-Fi 5 GHz nao atinge o vizinho (pois nao consegue atravessar os obstáculos, como paredes e móveis), ela nao interfere na rede do vizinho, e vice-versa (a rede dele nao me afeta)."*
   - Por outro lado, a cobertura da rede Wi-Fi 5 GHz é menor.
   - Logo, para cobrir uma casa grande, por exemplo, será preciso usar **vários pontos de acesso (APs)** para cobrir a mesma área que uma rede Wi-Fi 2,4 GHz consegue cobrir.
+
+---
 
 #### 4.2.3. Banda de 6 GHz
 
@@ -604,7 +610,7 @@ Historicamente, **era utilizado para conectar dispositivos de mesma categoria fu
 - **Switch e hub.**
 - Roteador a roteador.
 
-#### 5.5. Qual cabo é usado em redes modernas?
+### 5.5. Qual cabo é usado em redes modernas?
 
 Muitos equipamentos atuais possuem suporte a **Auto MDI-X**.
 
@@ -652,6 +658,8 @@ A montagem de um cabo Ethernet envolve algumas etapas.
 
 - Estilete e faca podem ferir/cortar os fios internos, ou expor fios de maneira irregular (podem causar curto-circuitos), prejudicando a crimpagem e o desempenho do cabo.
 
+---
+
 #### Etapa 2 — Organização dos pares
 
 Separe os 4 pares e organize os fios de acordo com o padrão escolhido: **T568A** ou **T568B**.
@@ -660,11 +668,15 @@ Separe os 4 pares e organize os fios de acordo com o padrão escolhido: **T568A*
 
 ![](./img/ethernet-connector.jpg)
 
+---
+
 #### Etapa 3 — Alinhamento
 
 Alinhe os 8 fios e corte suas extremidades para que tenham comprimentos semelhantes.
 
 ![](./img/ethernet-cable-trim.jpg)
+
+---
 
 #### Etapa 4 — Inserção no conector
 
@@ -678,6 +690,8 @@ Introduza os condutores no conector, verificando:
 ![](./img/ethernet-cable-crimp.jpg)
 
 ![](./img/ethernet-cable-crimp_2.jpg)
+
+---
 
 #### Etapa 5 — Crimpagem
 
@@ -693,6 +707,8 @@ Cabos telefônicos usam conector RJ11, também chamado de **6P6C** (6 Position 6
 
 - Um mesmo alicate de crimpagem tipicamente pode clipar conectores RJ11 e RJ45.
 - Se atente para o tamanho do conector, pois o **RJ11 é menor** que o RJ45.
+
+---
 
 #### Etapa 6 — Teste
 
