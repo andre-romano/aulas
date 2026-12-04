@@ -1,0 +1,38 @@
+site_name: Aulas das Disciplinas
+docs_dir: "."
+site_dir: "../_site"
+
+# Exclude repository config/meta files from being published
+exclude_docs: |
+  .github/
+  .vscode/
+  .gitignore
+  .gitattributes
+  LICENSE
+  mkdocs.yml
+
+theme:
+  name: material
+  features:
+    - navigation.instant # Loads pages in the right pane without full reloads
+    - navigation.tracking # Updates URL hash/path as you scroll
+    - navigation.path # Shows breadcrumb path above the rendered markdown
+    - search.suggest # Client-side full-text search across all .md files
+    - content.code.copy # Copy button on code blocks
+  palette:
+    - scheme: default
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+    - scheme: slate
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+
+markdown_extensions:
+  - tables
+  - fenced_code
+  - pymdownx.highlight
+  - pymdownx.superfences
+  - pymdownx.tasklist:
+      custom_checkbox: true
