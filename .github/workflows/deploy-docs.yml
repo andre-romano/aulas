@@ -15,6 +15,9 @@ concurrency:
   group: "pages"
   cancel-in-progress: false
 
+env:
+  TMP_DIR: "/tmp/mkdocs-build"
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -30,20 +33,22 @@ jobs:
       - name: Install MkDocs Material
         run: pip install mkdocs-material
 
-      - name: Ensure landing page exists
+      - name: Stage repository into MkDocs docs_dir
         run: |
-          # Uses README.md as the root index if index.md is not present
-          if [ ! -f index.md ] && [ -f README.md ]; then
-            cp README.md index.md
+          mkdir -p ${{ env.TMP_DIR }}/docs
+          cp mkdocs.yml ${{ env.TMP_DIR }}/mkdocs.yml
+          rsync -a --exclude='.git' ./ ${{ env.TMP_DIR }}/docs/
+          if [ ! -f ${{ env.TMP_DIR }}/docs/index.md ] && [ -f ${{ env.TMP_DIR }}/docs/README.md ]; then
+            cp ${{ env.TMP_DIR }}/docs/README.md ${{ env.TMP_DIR }}/docs/index.md
           fi
 
       - name: Build static site
-        run: mkdocs build --clean
+        run: mkdocs build --clean --config-file ${{ env.TMP_DIR }}/mkdocs.yml
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: "../_site"
+          path: ${{ env.TMP_DIR }}/site
 
   deploy:
     environment:
