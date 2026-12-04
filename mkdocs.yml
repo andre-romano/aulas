@@ -23,7 +23,6 @@ extra_javascript:
 theme:
   name: material
   features:
-    - navigation.instant # Loads pages in the right pane without full reloads
     - navigation.tracking # Updates URL hash/path as you scroll
     - navigation.path # Shows breadcrumb path above the rendered markdown
     - search.suggest # Client-side full-text search across all .md files
