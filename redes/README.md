@@ -3,6 +3,7 @@
 Esta página contém as aulas e demais o conteúdos auxiliares da disciplina.
 
 **Sumário**
+
 - [Redes de Computadores](#redes-de-computadores)
   - [Guias de Estudo](#guias-de-estudo)
   - [Exercícios](#exercícios)

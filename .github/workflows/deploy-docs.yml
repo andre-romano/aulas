@@ -36,10 +36,10 @@ jobs:
       - name: Stage repository into MkDocs docs_dir
         run: |
           mkdir -p ${{ env.TMP_DIR }}/docs
-          cp mkdocs.yml ${{ env.TMP_DIR }}/mkdocs.yml
+          cp mkdocs.yml mkdocs_hooks.py ${{ env.TMP_DIR }}/
           rsync -a --exclude='.git' ./ ${{ env.TMP_DIR }}/docs/
           if [ ! -f ${{ env.TMP_DIR }}/docs/index.md ] && [ -f ${{ env.TMP_DIR }}/docs/README.md ]; then
-            cp ${{ env.TMP_DIR }}/docs/README.md ${{ env.TMP_DIR }}/docs/index.md
+            mv ${{ env.TMP_DIR }}/docs/README.md ${{ env.TMP_DIR }}/docs/index.md
           fi
 
       - name: Build static site
