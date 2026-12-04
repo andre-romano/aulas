@@ -1,56 +1,56 @@
-# Cabeamento e Meios de Comunicação
+# 8. Cabeamento e Meios de Comunicação
 
 **Sumário**:
-- [Cabeamento e Meios de Comunicação](#cabeamento-e-meios-de-comunicação)
-- [1. Meios de transmissão](#1-meios-de-transmissão)
-  - [1.1. O que são meios de transmissão?](#11-o-que-são-meios-de-transmissão)
-  - [1.2. Como os dados são transmitidos?](#12-como-os-dados-são-transmitidos)
-- [2. Cabos de par trançado](#2-cabos-de-par-trançado)
-    - [2.1. Por que os fios são trançados?](#21-por-que-os-fios-são-trançados)
-  - [2.2. Tipos de cabos de par trançado (UTP e STP)](#22-tipos-de-cabos-de-par-trançado-utp-e-stp)
-- [2.3. Categorias de cabos Ethernet](#23-categorias-de-cabos-ethernet)
-- [3. Fibra óptica](#3-fibra-óptica)
-  - [3.1. Como funciona a transmissão?](#31-como-funciona-a-transmissão)
-- [4. Comunicação sem fio](#4-comunicação-sem-fio)
-  - [4.1. Frequência e comprimento de onda](#41-frequência-e-comprimento-de-onda)
-  - [4.2. Bandas de frequência e Canais](#42-bandas-de-frequência-e-canais)
-    - [4.2.1. Banda de 2,4 GHz](#421-banda-de-24-ghz)
-    - [4.2.2. Banda de 5 GHz](#422-banda-de-5-ghz)
-    - [4.2.3. Banda de 6 GHz](#423-banda-de-6-ghz)
-  - [4.3. Interferência em redes sem fio](#43-interferência-em-redes-sem-fio)
-  - [4.4. Segurança em redes sem fio](#44-segurança-em-redes-sem-fio)
-- [5. Conectores e padrões de cabeamento](#5-conectores-e-padrões-de-cabeamento)
-  - [5.1. Conector RJ-45](#51-conector-rj-45)
-  - [5.2. Padrões T568A e T568B](#52-padrões-t568a-e-t568b)
-  - [5.3. Cabo direto (Straight-through)](#53-cabo-direto-straight-through)
-  - [5.4. Cabo cruzado (Crossover)](#54-cabo-cruzado-crossover)
-    - [5.5. Qual cabo é usado em redes modernas?](#55-qual-cabo-é-usado-em-redes-modernas)
-- [6. Montagem e certificação de cabos](#6-montagem-e-certificação-de-cabos)
-  - [6.1. Ferramentas necessárias](#61-ferramentas-necessárias)
-  - [6.2. Processo de montagem](#62-processo-de-montagem)
-    - [Etapa 1 — Preparação](#etapa-1--preparação)
-    - [Etapa 2 — Organização dos pares](#etapa-2--organização-dos-pares)
-    - [Etapa 3 — Alinhamento](#etapa-3--alinhamento)
-    - [Etapa 4 — Inserção no conector](#etapa-4--inserção-no-conector)
-    - [Etapa 5 — Crimpagem](#etapa-5--crimpagem)
-    - [Etapa 6 — Teste](#etapa-6--teste)
-  - [6.3. Erros comuns na montagem](#63-erros-comuns-na-montagem)
-- [7. Exercícios de fixação e avaliação](#7-exercícios-de-fixação-e-avaliação)
-  - [Parte A — Meios de transmissão](#parte-a--meios-de-transmissão)
-  - [Parte B — Categorias de cabos](#parte-b--categorias-de-cabos)
-  - [Parte C — Fibra óptica e comunicação sem fio](#parte-c--fibra-óptica-e-comunicação-sem-fio)
-  - [Parte D — Conectores e montagem](#parte-d--conectores-e-montagem)
-- [8. Situações-problema](#8-situações-problema)
-  - [8.1. Falha de comunicação](#81-falha-de-comunicação)
-  - [8.2. Interferência eletromagnética](#82-interferência-eletromagnética)
-  - [8.3. Interligação entre edifícios](#83-interligação-entre-edifícios)
-- [9. Atividades práticas complementares](#9-atividades-práticas-complementares)
-  - [Atividade 1 — Simulação de hubs e switches no Packet Tracer](#atividade-1--simulação-de-hubs-e-switches-no-packet-tracer)
-  - [Atividade 2 — Análise de redes Wi-Fi usando aplicativos móveis](#atividade-2--análise-de-redes-wi-fi-usando-aplicativos-móveis)
+- [8. Cabeamento e Meios de Comunicação](#8-cabeamento-e-meios-de-comunicação)
+  - [1. Meios de transmissão](#1-meios-de-transmissão)
+    - [1.1. O que são meios de transmissão?](#11-o-que-são-meios-de-transmissão)
+    - [1.2. Como os dados são transmitidos?](#12-como-os-dados-são-transmitidos)
+  - [2. Cabos de par trançado](#2-cabos-de-par-trançado)
+      - [2.1. Por que os fios são trançados?](#21-por-que-os-fios-são-trançados)
+    - [2.2. Tipos de cabos de par trançado (UTP e STP)](#22-tipos-de-cabos-de-par-trançado-utp-e-stp)
+  - [2.3. Categorias de cabos Ethernet](#23-categorias-de-cabos-ethernet)
+  - [3. Fibra óptica](#3-fibra-óptica)
+    - [3.1. Como funciona a transmissão?](#31-como-funciona-a-transmissão)
+  - [4. Comunicação sem fio](#4-comunicação-sem-fio)
+    - [4.1. Frequência e comprimento de onda](#41-frequência-e-comprimento-de-onda)
+    - [4.2. Bandas de frequência e Canais](#42-bandas-de-frequência-e-canais)
+      - [4.2.1. Banda de 2,4 GHz](#421-banda-de-24-ghz)
+      - [4.2.2. Banda de 5 GHz](#422-banda-de-5-ghz)
+      - [4.2.3. Banda de 6 GHz](#423-banda-de-6-ghz)
+    - [4.3. Interferência em redes sem fio](#43-interferência-em-redes-sem-fio)
+    - [4.4. Segurança em redes sem fio](#44-segurança-em-redes-sem-fio)
+  - [5. Conectores e padrões de cabeamento](#5-conectores-e-padrões-de-cabeamento)
+    - [5.1. Conector RJ-45](#51-conector-rj-45)
+    - [5.2. Padrões T568A e T568B](#52-padrões-t568a-e-t568b)
+    - [5.3. Cabo direto (Straight-through)](#53-cabo-direto-straight-through)
+    - [5.4. Cabo cruzado (Crossover)](#54-cabo-cruzado-crossover)
+      - [5.5. Qual cabo é usado em redes modernas?](#55-qual-cabo-é-usado-em-redes-modernas)
+  - [6. Montagem e certificação de cabos](#6-montagem-e-certificação-de-cabos)
+    - [6.1. Ferramentas necessárias](#61-ferramentas-necessárias)
+    - [6.2. Processo de montagem](#62-processo-de-montagem)
+      - [Etapa 1 — Preparação](#etapa-1--preparação)
+      - [Etapa 2 — Organização dos pares](#etapa-2--organização-dos-pares)
+      - [Etapa 3 — Alinhamento](#etapa-3--alinhamento)
+      - [Etapa 4 — Inserção no conector](#etapa-4--inserção-no-conector)
+      - [Etapa 5 — Crimpagem](#etapa-5--crimpagem)
+      - [Etapa 6 — Teste](#etapa-6--teste)
+    - [6.3. Erros comuns na montagem](#63-erros-comuns-na-montagem)
+  - [7. Exercícios de fixação e avaliação](#7-exercícios-de-fixação-e-avaliação)
+    - [Parte A — Meios de transmissão](#parte-a--meios-de-transmissão)
+    - [Parte B — Categorias de cabos](#parte-b--categorias-de-cabos)
+    - [Parte C — Fibra óptica e comunicação sem fio](#parte-c--fibra-óptica-e-comunicação-sem-fio)
+    - [Parte D — Conectores e montagem](#parte-d--conectores-e-montagem)
+  - [8. Situações-problema](#8-situações-problema)
+    - [8.1. Falha de comunicação](#81-falha-de-comunicação)
+    - [8.2. Interferência eletromagnética](#82-interferência-eletromagnética)
+    - [8.3. Interligação entre edifícios](#83-interligação-entre-edifícios)
+  - [9. Atividades práticas complementares](#9-atividades-práticas-complementares)
+    - [Atividade 1 — Simulação de hubs e switches no Packet Tracer](#atividade-1--simulação-de-hubs-e-switches-no-packet-tracer)
+    - [Atividade 2 — Análise de redes Wi-Fi usando aplicativos móveis](#atividade-2--análise-de-redes-wi-fi-usando-aplicativos-móveis)
 
-# 1. Meios de transmissão
+## 1. Meios de transmissão
 
-## 1.1. O que são meios de transmissão?
+### 1.1. O que são meios de transmissão?
 
 Meios de transmissão são os **caminhos utilizados para transportar informações** entre dispositivos de uma rede.
 
@@ -90,7 +90,7 @@ Já em uma residência, o Wi-Fi pode ser mais conveniente para conectar smartpho
 - **Interferência**: é a influência de sinais indesejados que podem degradar a qualidade da comunicação.
   - Ex: micro-ondas, telefones sem fio, outros dispositivos eletrônicos, paredes e obstáculos físicos.
 
-## 1.2. Como os dados são transmitidos?
+### 1.2. Como os dados são transmitidos?
 
 Os computadores trabalham internamente com informações digitais, representadas por bits (0 e 1).
 - Entretanto, esses bits precisam ser **representados fisicamente** para que possam percorrer um meio de transmissão.
@@ -119,7 +119,7 @@ Dependendo da tecnologia utilizada, podem ser empregados:
 - **O meio transporta sinais** que representam os dados codificados pelos equipamentos de comunicação.
 - Esses sinais são interpretados pelos equipamentos (computadores, smartphones, etc) como imagens, vídeos, textos ou qualquer outro tipo de informação digital.
 
-# 2. Cabos de par trançado
+## 2. Cabos de par trançado
 
 Os cabos de par trançado são amplamente utilizados em redes locais Ethernet.
 - Eles são formados por **pares de fios de cobre entrelaçados** entre si.
@@ -128,7 +128,7 @@ Um cabo Ethernet convencional de quatro pares possui oito condutores, organizado
 
 ![](./img/ethernet-cable.jpg)
 
-### 2.1. Por que os fios são trançados?
+#### 2.1. Por que os fios são trançados?
 
 Quando dois fios são colocados próximos um do outro e transportam sinais elétricos, podem sofrer **interferências provenientes de campos eletromagnéticos** externos.
 
@@ -143,7 +143,7 @@ Assim, o **entrelaçamento dos fios tem finalidades** importantes:
 Por conta dessas questões, **é importante preservar o trançamento dos pares o máximo possível** durante a montagem dos conectores. 
 - Destrançar excessivamente os condutores pode prejudicar o desempenho elétrico do cabo.
 
-## 2.2. Tipos de cabos de par trançado (UTP e STP)
+### 2.2. Tipos de cabos de par trançado (UTP e STP)
 
 Os cabos de par trançado podem possuir diferentes **estruturas de blindagem**:
 - **UTP (Unshielded Twisted Pair)**: par trançado sem blindagem metálica.
@@ -175,7 +175,7 @@ Os cabos de par trançado podem possuir diferentes **estruturas de blindagem**:
 | Proteção contra EMI | Depende do trançamento e da construção (qualidade do cabo) | Maior, quando corretamente projetado e instalado |
 | Uso típico          | Escritórios, escolas e residências                         | Ambientes industriais e específicos              |
 
-# 2.3. Categorias de cabos Ethernet
+## 2.3. Categorias de cabos Ethernet
 
 Os cabos de par trançado são **classificados em categorias**, que definem características de desempenho elétrico e frequência de operação, tais como:
 - Largura de banda do canal.
@@ -212,7 +212,7 @@ Os cabos de par trançado são **classificados em categorias**, que definem cara
 - Exceder essa distância pode resultar em perda de pacotes, redução da taxa de transmissão e instabilidade da conexão.
 - Quando a **distância é maior, se utilizam equipamentos intermediários**, tais como switches, repetidores, ou até mesmo a **substituição do meio de transmissão** (ex: fibra óptica - que tem maior alcance do que o Ethernet).
 
-# 3. Fibra óptica
+## 3. Fibra óptica
 
 Fibra óptica é um **meio de transmissão que utiliza luz** para transportar informações.
 - Diferentemente dos cabos de cobre, que transmitem sinais elétricos, a fibra utiliza pulsos luminosos que percorrem filamentos de vidro ou plástico (que chamamos de **cabos de fibra óptica**).
@@ -245,7 +245,7 @@ Para interligar equipamentos, a fibra óptica utiliza **conectores e transceptor
 **Exemplo de ONU (Optical Network Unit)**:
 ![](./img/onu.jpg)
 
-## 3.1. Como funciona a transmissão?
+### 3.1. Como funciona a transmissão?
 
 Imagine que um computador precise transmitir dados por meio de uma fibra óptica.
 
@@ -272,7 +272,7 @@ O processo simplificado é:
 - Fragilidade relativa do filamento de vidro (pode quebrar facilmente, nao dobra tao bem quanto os fios de cobre - limite de angulo de flexão).
 - Dificuldade de diagnóstico sem instrumentos apropriados (multímetros, testadores de fibra, etc).
 
-# 4. Comunicação sem fio
+## 4. Comunicação sem fio
 
 As redes sem fio utilizam **ondas eletromagnéticas** para transportar informações.
 - Em vez de utilizar um cabo entre os dispositivos, a comunicação acontece através do espaço (ar, vácuo, etc).
@@ -295,7 +295,7 @@ Entre as tecnologias mais conhecidas estão:
 - NFC (pagamento por aproximação no celular/cartão).
 - RFID (identificação por radiofrequência, rastreamento de produtos, etc).
 
-## 4.1. Frequência e comprimento de onda
+### 4.1. Frequência e comprimento de onda
 
 As ondas eletromagnéticas podem ser caracterizadas pela **frequência** e pelo **comprimento de onda**.
 - **Frequência**: indica quantas **oscilações** ocorrem por segundo e é medida em **Hertz (Hz)**.
@@ -313,7 +313,7 @@ Onde:
 - $c$ é a velocidade de propagação da onda (em **m/s**).
 - $f$ é a frequência (em **Hz**).
 
-## 4.2. Bandas de frequência e Canais 
+### 4.2. Bandas de frequência e Canais 
 
 As redes Wi-Fi modernas podem **operar em diferentes faixas de frequência**:
 
@@ -362,7 +362,7 @@ As redes Wi-Fi modernas podem **operar em diferentes faixas de frequência**:
 
 ![](./img/wifi-analyzer.jpg)
 
-### 4.2.1. Banda de 2,4 GHz
+#### 4.2.1. Banda de 2,4 GHz
 
 É uma faixa bastante utilizada em equipamentos Wi-Fi e Bluetooth, que oferece:
 - Boa propagação em muitos ambientes.
@@ -388,7 +388,7 @@ Essa faixa de frequência é a usada por tecnologias mais antigas, como o **Wi-F
   - Mesmo se o pacote nao for corrompido ou perdido, cada dispositivo de rede precisa esperar sua vez de transmitir (a rede tem **alta contenção**)
   - **A contenção aumenta a latência e reduz a taxa de transmissão** efetiva.
 
-### 4.2.2. Banda de 5 GHz
+#### 4.2.2. Banda de 5 GHz
 
 Surgiu para resolver alguns problemas da banda de 2,4 GHz:
 - Melhor capacidade (maior taxa de transmissão)
@@ -400,7 +400,7 @@ Surgiu para resolver alguns problemas da banda de 2,4 GHz:
   - Por outro lado, a cobertura da rede Wi-Fi 5 GHz é menor. 
   - Logo, para cobrir uma casa grande, por exemplo, será preciso usar **vários pontos de acesso (APs)** para cobrir a mesma área que uma rede Wi-Fi 2,4 GHz consegue cobrir.
 
-### 4.2.3. Banda de 6 GHz
+#### 4.2.3. Banda de 6 GHz
 
 A banda de 6 GHz amplia o espectro disponível (*"a quantidade de frequências disponíveis"*) para Wi-Fi, sendo utilizada por tecnologias mais modernas como **Wi-Fi 6 (802.11ax)** e **Wi-Fi 7 (802.11be)**.
 
@@ -416,7 +416,7 @@ A banda de 6 GHz amplia o espectro disponível (*"a quantidade de frequências d
 - Pode apresentar limitações de alcance em determinadas condições.
 - A disponibilidade e os canais permitidos dependem da regulamentação de cada país.
 
-## 4.3. Interferência em redes sem fio
+### 4.3. Interferência em redes sem fio
 
 A **comunicação sem fio pode sofrer interferências** provenientes de diferentes fontes.
 
@@ -435,7 +435,7 @@ Esses fatores podem provocar:
 - Perda de pacotes.
 - Instabilidade da conexão.
 
-## 4.4. Segurança em redes sem fio
+### 4.4. Segurança em redes sem fio
 
 Como o sinal Wi-Fi se propaga pelo ambiente (ar, paredes, mobília, etc), **dispositivos próximos podem tentar se conectar à rede**. 
 - Isto inclui **pessoas não autorizadas** (vizinhos, pessoas na rua, empresas vizinhas, etc), que podem tentar acessar a rede para roubar informações, invadir dispositivos ou utilizar a conexão de internet sem permissão.
@@ -475,9 +475,9 @@ Em redes de empresas e instituições, se usa o modo **Enterprise**, que pode au
   - **VPN cria um "túnel" criptografado** entre o dispositivo e um servidor remoto, protegendo os dados transmitidos de interceptações.
   - **Analogia**: é como enviar uma carta dentro de um envelope lacrado, em vez de enviar a carta aberta.
 
-# 5. Conectores e padrões de cabeamento
+## 5. Conectores e padrões de cabeamento
 
-## 5.1. Conector RJ-45
+### 5.1. Conector RJ-45
 
 O conector popularmente chamado de **RJ-45** é amplamente **utilizado em cabos Ethernet** de par trançado.
 - Ele possui **oito contatos metálicos** que fazem contato com os oito fios do cabo Ethernet.
@@ -493,7 +493,7 @@ O conector popularmente chamado de **RJ-45** é amplamente **utilizado em cabos 
     - Em seguida, colocamos o conector no alicate de crimpagem e pressionamos a alavanca.
     - Os contatos metálicos perfuram ou comprimem o isolamento dos condutores, estabelecendo a conexão elétrica.
 
-## 5.2. Padrões T568A e T568B
+### 5.2. Padrões T568A e T568B
 
 Os padrões T568A e T568B definem a ordem dos condutores no conector Ethernet.
 - Podemos utilizar qualquer um dos dois padrões, desde que **seja o mesmo em ambas as extremidades do cabo** (para cabos diretos - também chamados de cabos **Straight-Through**) ou **um padrão em cada extremidade** (para cabos cruzados - chamados de cabos **Crossover**).
@@ -519,7 +519,7 @@ A ordem dos fios é:
 
 Uma inversão na orientação visual pode provocar erros na montagem (veremos mais adiante como testar o cabo).
 
-## 5.3. Cabo direto (Straight-through)
+### 5.3. Cabo direto (Straight-through)
 
 Um cabo direto **utiliza o mesmo padrão de pinagem nas duas extremidades**.
 
@@ -537,7 +537,7 @@ Historicamente, **cabos diretos eram utilizados para conectar dispositivos de ti
 
 **ATENÇÃO**: Switch e hub são dispositivos de mesma categoria funcional (*"fazem a mesma coisa"*), portanto, **não se conectam diretamente com cabos diretos**.
 
-## 5.4. Cabo cruzado (Crossover)
+### 5.4. Cabo cruzado (Crossover)
 
 Um **cabo cruzado utiliza padrões diferentes** nas extremidades:
 - **T568A** em uma ponta.
@@ -552,7 +552,7 @@ Historicamente, **era utilizado para conectar dispositivos de mesma categoria fu
 - **Switch e hub.**
 - Roteador a roteador.
 
-### 5.5. Qual cabo é usado em redes modernas?
+#### 5.5. Qual cabo é usado em redes modernas?
 
 Muitos equipamentos atuais possuem suporte a **Auto MDI-X**.
 - Essa funcionalidade permite **identificar automaticamente a configuração necessária para a comunicação**, 
@@ -561,9 +561,9 @@ Muitos equipamentos atuais possuem suporte a **Auto MDI-X**.
 
 **Atenção**: o **cabo cruzado não é uma categoria de cabo**. É uma configuração de pinagem (T568A em uma ponta, e T568B na outra ponta).
 
-# 6. Montagem e certificação de cabos
+## 6. Montagem e certificação de cabos
 
-## 6.1. Ferramentas necessárias
+### 6.1. Ferramentas necessárias
 
 Para montar cabos Ethernet de par trançado, são necessárias algumas ferramentas e materiais.
 
@@ -580,11 +580,11 @@ Principais materiais:
 
 Em lojas online, é possível encontrar kits com a maioria dessas ferramentas para a montagem de cabos Ethernet.
 
-## 6.2. Processo de montagem
+### 6.2. Processo de montagem
 
 A montagem de um cabo Ethernet envolve algumas etapas.
 
-### Etapa 1 — Preparação
+#### Etapa 1 — Preparação
 
 **Procedimento no decapador de fios**:
 1. Posicione o cabo no decapador, ajustando a profundidade de corte.
@@ -597,7 +597,7 @@ A montagem de um cabo Ethernet envolve algumas etapas.
 É possível fazer isso com um estilete ou faca, mas é **recomendável utilizar um decapador de cabos**, que permite remover a capa sem danificar os fios internos.
 - Estilete e faca podem ferir/cortar os fios internos, ou expor fios de maneira irregular (podem causar curto-circuitos), prejudicando a crimpagem e o desempenho do cabo.
 
-### Etapa 2 — Organização dos pares
+#### Etapa 2 — Organização dos pares
 
 Separe os 4 pares e organize os fios de acordo com o padrão escolhido: **T568A** ou **T568B**.
 
@@ -605,13 +605,13 @@ Separe os 4 pares e organize os fios de acordo com o padrão escolhido: **T568A*
 
 ![](./img/ethernet-connector.jpg)
 
-### Etapa 3 — Alinhamento
+#### Etapa 3 — Alinhamento
 
 Alinhe os 8 fios e corte suas extremidades para que tenham comprimentos semelhantes.
 
 ![](./img/ethernet-cable-trim.jpg)
 
-### Etapa 4 — Inserção no conector
+#### Etapa 4 — Inserção no conector
 
 Introduza os condutores no conector, verificando:
 - Ordem correta.
@@ -623,7 +623,7 @@ Introduza os condutores no conector, verificando:
 
 ![](./img/ethernet-cable-crimp_2.jpg)
 
-### Etapa 5 — Crimpagem
+#### Etapa 5 — Crimpagem
 
 Utilize o alicate de crimpagem para fixar os contatos metálicos nos condutores.
 
@@ -636,7 +636,7 @@ Cabos telefônicos usam conector RJ11, também chamado de **6P6C** (6 Position 6
 - Um mesmo alicate de crimpagem tipicamente pode clipar conectores RJ11 e RJ45.
 - Se atente para o tamanho do conector, pois o **RJ11 é menor** que o RJ45.
 
-### Etapa 6 — Teste
+#### Etapa 6 — Teste
 
 Utilize um testador para verificar a continuidade dos fios e se o padrão de crimpagem está correto (**Straight-Through** ou **Crossover**)
   - O testador deve indicar que todos os oito condutores estão conectados corretamente.
@@ -648,7 +648,7 @@ Utilize um testador para verificar a continuidade dos fios e se o padrão de cri
 
 ![](./img/ethernet-cable-tester.gif)
 
-## 6.3. Erros comuns na montagem
+### 6.3. Erros comuns na montagem
 
 Durante a montagem, existem alguns problemas recorrentes como:
 - Ordem incorreta dos fios.
@@ -662,11 +662,11 @@ Durante a montagem, existem alguns problemas recorrentes como:
 - Mistura inadequada de componentes blindados e não blindados (cabos blindados em equipamentos que nao tem suporte a eles).
 
 
-# 7. Exercícios de fixação e avaliação
+## 7. Exercícios de fixação e avaliação
 
 Procure resolver as questões sem consultar o material. Elas foram organizadas para avaliar tanto a memorização dos conceitos quanto a capacidade de aplicá-los em situações reais.
 
-## Parte A — Meios de transmissão
+### Parte A — Meios de transmissão
 
 1. O que são meios de transmissão? Diferencie meios guiados e não guiados.
 2. Quais são as principais diferenças entre transmissão por sinais elétricos, luminosos e ondas eletromagnéticas?
@@ -675,7 +675,7 @@ Procure resolver as questões sem consultar o material. Elas foram organizadas p
 5. Diferencie cabos UTP e STP. Em quais situações cada um pode ser utilizado?
 6. O que é interferência eletromagnética (EMI)? Como ela pode afetar uma rede Ethernet?
 
-## Parte B — Categorias de cabos
+### Parte B — Categorias de cabos
 
 7. O que representam as categorias Cat5e, Cat6 e Cat6A?
 8. Um cabo Cat6 suporta necessariamente 10 Gigabit Ethernet em 100 metros? Justifique.
@@ -683,7 +683,7 @@ Procure resolver as questões sem consultar o material. Elas foram organizadas p
 10. Uma instalação possui cabos Cat7, e todos os computadores e switches possuem interfaces Gigabit Ethernet. Qual será a velocidade máxima nominal possível nesse cenário?
 11. Qual é o comprimento máximo convencional de um canal Ethernet sobre par trançado em cabeamento estruturado? Como esse comprimento costuma ser dividido?
 
-## Parte C — Fibra óptica e comunicação sem fio
+### Parte C — Fibra óptica e comunicação sem fio
 
 12. Explique o funcionamento da transmissão de dados por fibra óptica.
 13. Quais são os principais componentes de uma fibra óptica?
@@ -695,24 +695,24 @@ Procure resolver as questões sem consultar o material. Elas foram organizadas p
 19. Quais sao as vantagens e desvantagens de utilizar a banda de 2,4 GHz em redes Wi-Fi?
 20. Quais sao as vantagens e desvantagens de utilizar a banda de 5 GHz em redes Wi-Fi?
 
-## Parte D — Conectores e montagem
+### Parte D — Conectores e montagem
 
 21. Explique as diferenças entre os padrões T568A e T568B.
 22. Qual é a diferença entre um cabo direto e um cabo cruzado? O cabo é diferente ou é o mesmo cabo? O que muda?
 23. Qual é a finalidade da funcionalidade **Auto MDI-X**?
 24. Explique as etapas e ferramentas necessárias para realizar a crimpagem de um cabo de rede.
 
-# 8. Situações-problema
+## 8. Situações-problema
 
 As situações abaixo simulam problemas que podem ocorrer durante a instalação e manutenção de redes.
 
-## 8.1. Falha de comunicação
+### 8.1. Falha de comunicação
 
 Um computador está conectado a um switch por meio de um cabo Cat6. Entretanto, a interface estabelece conexão apenas a 100 Mbps, embora tanto o computador quanto o switch suportem 1 Gbps.
 
 Apresente pelo menos 3 possíveis causas e explique como investigaria o problema.
 
-## 8.2. Interferência eletromagnética
+### 8.2. Interferência eletromagnética
 
 Uma empresa instalou cabos UTP próximos a equipamentos industriais que produzem fortes interferências eletromagnéticas.
 
@@ -720,17 +720,17 @@ Os máximo começaram a perceber instabilidade na rede.
 
 Que medidas poderiam ser adotadas para resolver o problema?
 
-## 8.3. Interligação entre edifícios
+### 8.3. Interligação entre edifícios
 
 Uma instituição precisa conectar 2 edifícios separados por 300 metros.
 
 Quais meios de transmissão poderiam ser utilizados? Qual deles seria mais indicado em uma infraestrutura corporativa convencional? Justifique.
 
-# 9. Atividades práticas complementares
+## 9. Atividades práticas complementares
 
 As atividades seguintes foram elaboradas para que você desenvolva habilidades de instalação, identificação, configuração e diagnóstico de equipamentos de rede.
 
-## Atividade 1 — Simulação de hubs e switches no Packet Tracer
+### Atividade 1 — Simulação de hubs e switches no Packet Tracer
 
 Utilize o Cisco Packet Tracer.
 
@@ -762,7 +762,7 @@ Realize os seguintes experimentos:
 3. A comunicação é bem-sucedida em todos os experimentos? Se não, explique o motivo.
 4. Corrija os problemas de comunicação, se houver, e explique como você fez isso.
 
-## Atividade 2 — Análise de redes Wi-Fi usando aplicativos móveis
+### Atividade 2 — Análise de redes Wi-Fi usando aplicativos móveis
 
 1. Baixe e instale um aplicativo de análise de redes Wi-Fi no seu celular (por exemplo, "WiFi Analyzer" ou outro similar).
 2. Abra o aplicativo e observe as redes Wi-Fi disponíveis.

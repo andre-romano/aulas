@@ -37,11 +37,9 @@ jobs:
         run: |
           mkdir -p ${{ env.TMP_DIR }}/docs
           cp mkdocs.yml mkdocs_hooks.py ${{ env.TMP_DIR }}/
-          cp -r .js ${{ env.TMP_DIR }}/
           rsync -a \
             --exclude='.git' \
             --exclude='.github' \
-            --exclude='.js' \
             --exclude='.vscode' \
             --exclude='.gitattributes' \
             --exclude='.gitignore' \

@@ -1,47 +1,47 @@
-# Domínios de Colisão e Broadcast, e Encaminhamento de Quadros
+# 6. Domínios de Colisão e Broadcast, e Encaminhamento de Quadros
 
 **Sumário**:
-- [Domínios de Colisão e Broadcast, e Encaminhamento de Quadros](#domínios-de-colisão-e-broadcast-e-encaminhamento-de-quadros)
-- [1. Domínio de colisão](#1-domínio-de-colisão)
-  - [1.1. Domínios de colisão em hubs](#11-domínios-de-colisão-em-hubs)
-  - [1.2. Domínios de colisão em switches](#12-domínios-de-colisão-em-switches)
-- [2. Domínio de broadcast](#2-domínio-de-broadcast)
-  - [2.1. Roteadores e domínios de broadcast](#21-roteadores-e-domínios-de-broadcast)
-  - [2.2. VLANs em Switches e domínios de broadcast](#22-vlans-em-switches-e-domínios-de-broadcast)
-  - [2.3. Comparação hub x switch sem VLAN x switch com VLAN x roteador](#23-comparação-hub-x-switch-sem-vlan-x-switch-com-vlan-x-roteador)
-- [3. Funcionamento interno dos switches](#3-funcionamento-interno-dos-switches)
-  - [3.1. Como um switch aprende os endereços MAC?](#31-como-um-switch-aprende-os-endereços-mac)
-    - [3.2. Exemplo passo a passo](#32-exemplo-passo-a-passo)
-  - [3.3. E se o switch nao conhecer a porta do PC de destino?](#33-e-se-o-switch-nao-conhecer-a-porta-do-pc-de-destino)
-  - [3.4. Tabela CAM de Switches](#34-tabela-cam-de-switches)
-    - [3.5. Envelhecimento de entradas MAC](#35-envelhecimento-de-entradas-mac)
-  - [3.6. O que acontece quando um computador muda de porta?](#36-o-que-acontece-quando-um-computador-muda-de-porta)
-  - [3.7. Modos de encaminhamento de quadros](#37-modos-de-encaminhamento-de-quadros)
-    - [3.7.1. Store-and-Forward (armazena-e-repassa)](#371-store-and-forward-armazena-e-repassa)
-    - [3.7.2. Cut-Through (encaminhamento imediato)](#372-cut-through-encaminhamento-imediato)
-- [4. Exercícios de fixação e avaliação](#4-exercícios-de-fixação-e-avaliação)
-- [5. Situações-problema](#5-situações-problema)
-  - [5.1. Problema de domínio de broadcast](#51-problema-de-domínio-de-broadcast)
-  - [5.2. Problema de encaminhamento em switch](#52-problema-de-encaminhamento-em-switch)
-- [6. Atividades práticas complementares](#6-atividades-práticas-complementares)
-  - [Atividade 1 — Análise da tabela MAC](#atividade-1--análise-da-tabela-mac)
-  - [Atividade 2 — Análise de domínios de broadcast](#atividade-2--análise-de-domínios-de-broadcast)
+- [6. Domínios de Colisão e Broadcast, e Encaminhamento de Quadros](#6-domínios-de-colisão-e-broadcast-e-encaminhamento-de-quadros)
+  - [1. Domínio de colisão](#1-domínio-de-colisão)
+    - [1.1. Domínios de colisão em hubs](#11-domínios-de-colisão-em-hubs)
+    - [1.2. Domínios de colisão em switches](#12-domínios-de-colisão-em-switches)
+  - [2. Domínio de broadcast](#2-domínio-de-broadcast)
+    - [2.1. Roteadores e domínios de broadcast](#21-roteadores-e-domínios-de-broadcast)
+    - [2.2. VLANs em Switches e domínios de broadcast](#22-vlans-em-switches-e-domínios-de-broadcast)
+    - [2.3. Comparação hub x switch sem VLAN x switch com VLAN x roteador](#23-comparação-hub-x-switch-sem-vlan-x-switch-com-vlan-x-roteador)
+  - [3. Funcionamento interno dos switches](#3-funcionamento-interno-dos-switches)
+    - [3.1. Como um switch aprende os endereços MAC?](#31-como-um-switch-aprende-os-endereços-mac)
+      - [3.2. Exemplo passo a passo](#32-exemplo-passo-a-passo)
+    - [3.3. E se o switch nao conhecer a porta do PC de destino?](#33-e-se-o-switch-nao-conhecer-a-porta-do-pc-de-destino)
+    - [3.4. Tabela CAM de Switches](#34-tabela-cam-de-switches)
+      - [3.5. Envelhecimento de entradas MAC](#35-envelhecimento-de-entradas-mac)
+    - [3.6. O que acontece quando um computador muda de porta?](#36-o-que-acontece-quando-um-computador-muda-de-porta)
+    - [3.7. Modos de encaminhamento de quadros](#37-modos-de-encaminhamento-de-quadros)
+      - [3.7.1. Store-and-Forward (armazena-e-repassa)](#371-store-and-forward-armazena-e-repassa)
+      - [3.7.2. Cut-Through (encaminhamento imediato)](#372-cut-through-encaminhamento-imediato)
+  - [4. Exercícios de fixação e avaliação](#4-exercícios-de-fixação-e-avaliação)
+  - [5. Situações-problema](#5-situações-problema)
+    - [5.1. Problema de domínio de broadcast](#51-problema-de-domínio-de-broadcast)
+    - [5.2. Problema de encaminhamento em switch](#52-problema-de-encaminhamento-em-switch)
+  - [6. Atividades práticas complementares](#6-atividades-práticas-complementares)
+    - [Atividade 1 — Análise da tabela MAC](#atividade-1--análise-da-tabela-mac)
+    - [Atividade 2 — Análise de domínios de broadcast](#atividade-2--análise-de-domínios-de-broadcast)
 
-# 1. Domínio de colisão
+## 1. Domínio de colisão
 
 Um **domínio de colisão é uma região da rede na qual transmissões simultâneas podem provocar colisões**, em tecnologias que utilizam um meio compartilhado com esse comportamento.
 - **Exemplo**: hubs, meios sem fio (wireless) disponibilizados por access points
 
 ![](./img/collision-domain-hub.jpg)
 
-## 1.1. Domínios de colisão em hubs
+### 1.1. Domínios de colisão em hubs
 
 Imagine 4 computadores conectados ao mesmo hub (figura acima).
 - Todos compartilham o mesmo meio físico.
 - Se dois computadores transmitirem simultaneamente, poderá ocorrer uma colisão.
 - Portanto, **todos pertencem ao mesmo domínio de colisão**.
 
-## 1.2. Domínios de colisão em switches
+### 1.2. Domínios de colisão em switches
 
 Um switch cria **domínios de colisão separados por porta**.
 
@@ -54,7 +54,7 @@ Imagine 4 computadores conectados a quatro portas de um switch.
 Isso permite que cada dispositivo utilize o enlace sem disputar o meio com os demais dispositivos conectados às outras portas.
 - O que é mais uma vantagem dos switches em relação aos hubs.
 
-# 2. Domínio de broadcast
+## 2. Domínio de broadcast
 
 Um domínio de broadcast é a **região da rede na qual um quadro Ethernet de broadcast pode ser distribuído**.
 - Em uma rede com switches convencionais, os dispositivos pertencentes ao mesmo domínio de broadcast (se eles se encontram na mesma VLAN - por enquanto considere que todos estão na mesma VLAN).
@@ -73,7 +73,7 @@ Observe também que:
 
 ![](./img/broadcast-domain-x-collision-domain.jpg)
 
-## 2.1. Roteadores e domínios de broadcast
+### 2.1. Roteadores e domínios de broadcast
 
 ![](./img/broadcast_domain.png)
 
@@ -91,7 +91,7 @@ Um broadcast enviado na LAN ``A`` não será automaticamente encaminhado para a 
 - Isso é importante para evitar congestionamento de rede (muitos pacotes transitando na rede) e melhorar a eficiência da comunicação.
 - Também serve como mecanismo de segurança, pois impede que broadcasts de uma rede alcancem outra rede sem autorização.
 
-## 2.2. VLANs em Switches e domínios de broadcast
+### 2.2. VLANs em Switches e domínios de broadcast
 
 As VLANs permitem **dividir um switch físico em diferentes redes lógicas** de camada 2.
 - Pense nisso como se cada VLAN fosse uma diferente, independente e isolada das demais.
@@ -139,7 +139,7 @@ Para configurar VLANs em um switch, faça o seguinte:
 
 ![](./img/cisco_vlan_3.png)
 
-## 2.3. Comparação hub x switch sem VLAN x switch com VLAN x roteador
+### 2.3. Comparação hub x switch sem VLAN x switch com VLAN x roteador
 
 | Equipamento         | Domínios de colisão                                    | Domínios de broadcast                                                      |
 | ------------------- | ------------------------------------------------------ | -------------------------------------------------------------------------- |
@@ -148,9 +148,9 @@ Para configurar VLANs em um switch, faça o seguinte:
 | Switch L2 com VLANs | 1 por porta física (N domínios em switch com N portas) | 1 por VLAN (se ha N VLANs, ha N domínios broadcast)                        |
 | Roteador            | Não encaminha broadcast                                | 1 domínio para cada interface de rede (N interfaces, N domínios broadcast) |
 
-# 3. Funcionamento interno dos switches
+## 3. Funcionamento interno dos switches
 
-## 3.1. Como um switch aprende os endereços MAC?
+### 3.1. Como um switch aprende os endereços MAC?
 
 Um switch Ethernet precisa **saber em qual porta está conectado cada dispositivo** para encaminhar os quadros corretamente.
 - Para isso, utiliza um mecanismo chamado **aprendizado de endereços MAC (*MAC Learning*)**.
@@ -162,7 +162,7 @@ O aprendizado ocorre quando o switch recebe um quadro Ethernet.
 2. Analise o endereço MAC de origem,
 3. Associa esse endereço à porta pela qual o quadro foi recebido.
 
-### 3.2. Exemplo passo a passo
+#### 3.2. Exemplo passo a passo
 
 ![](./img/cisco_mac_learning.png)
 
@@ -207,7 +207,7 @@ E assim por diante, à medida que os computadores vão transmitindo quadros.
 
 Agora o switch tem como encaminhar os quadros corretamente, para a porta certa.
 
-## 3.3. E se o switch nao conhecer a porta do PC de destino?
+### 3.3. E se o switch nao conhecer a porta do PC de destino?
 
 Imagine que ``PC0`` envie um quadro destinado ao MAC de um computador que ainda não aparece na tabela do switch (`PC3`, por exemplo).
 - Isto é, temos a tabela de endereços MAC incompleta, e o switch não sabe em qual porta o destinatário está conectado.
@@ -257,7 +257,7 @@ Nessa figura acima, o switch ja aprendeu os endereços MAC dos computadores cone
 - **Known unicast**: quadro cujo endereço MAC de destino está presente na tabela.
   - O switch encaminha o quadro **apenas** para a porta correta, sem enviar para todas as portas.
 
-## 3.4. Tabela CAM de Switches
+### 3.4. Tabela CAM de Switches
 
 **CAM (Content Addressable Memory)** é uma tecnologia de memória que permite pesquisar informações pelo conteúdo armazenado (MAC, por exemplo).
 - Nos switches, a expressão **tabela CAM** é frequentemente utilizada para designar a estrutura que armazena associações entre endereços MAC e portas (essa estrutura também pode ser chamada de **tabela de endereços MAC**).
@@ -270,7 +270,7 @@ Uma entrada típica contém:
 Veja exemplo no Packet Tracer abaixo:
 ![](./img/cisco_mac_table.png)
 
-### 3.5. Envelhecimento de entradas MAC
+#### 3.5. Envelhecimento de entradas MAC
 
 As associações aprendidas pelo switch não precisam permanecer indefinidamente.
 - **Se um dispositivo ficar muito tempo sem transmitir, sua entrada pode ser removida automaticamente**.
@@ -281,7 +281,7 @@ Quando o dispositivo voltar a transmitir, o switch poderá aprender novamente su
 
 Isso é importante porque computadores podem ser desconectados, mudar de porta ou ser substituídos.
 
-## 3.6. O que acontece quando um computador muda de porta?
+### 3.6. O que acontece quando um computador muda de porta?
 
 Imagine que um computador inicialmente conectado à **porta 1** seja transferido para a **porta 5**.
 
@@ -294,11 +294,11 @@ Quando ele transmitir um novo quadro:
 
 Assim, a tabela MAC acompanha mudanças na topologia da rede.
 
-## 3.7. Modos de encaminhamento de quadros
+### 3.7. Modos de encaminhamento de quadros
 
 Os switches podem utilizar diferentes estratégias para encaminhar quadros.
 
-### 3.7.1. Store-and-Forward (armazena-e-repassa)
+#### 3.7.1. Store-and-Forward (armazena-e-repassa)
 
 **Como funciona**:
 1. O switch recebe o **quadro completo**,
@@ -312,7 +312,7 @@ Os switches podem utilizar diferentes estratégias para encaminhar quadros.
 
 Atualmente, **store-and-forward** é a estratégia mais comumente usada em switches modernos.
 
-### 3.7.2. Cut-Through (encaminhamento imediato)
+#### 3.7.2. Cut-Through (encaminhamento imediato)
 
 O switch **começa a encaminhar o quadro ANTES de receber todos os seus dados**.
 - Conforme o switch recebe os primeiros bytes do quadro, ele já inicia o encaminhamento para a porta de destino.
@@ -325,7 +325,7 @@ O switch **começa a encaminhar o quadro ANTES de receber todos os seus dados**.
 - Pode encaminhar quadros com erros (corrompidos) ou ate mesmo inválidos (com problemas nos cabeçalhos).
 
 
-# 4. Exercícios de fixação e avaliação
+## 4. Exercícios de fixação e avaliação
 
 Procure resolver as questões sem consultar o material. Elas foram organizadas para avaliar tanto a memorização dos conceitos quanto a capacidade de aplicá-los em situações reais.
 
@@ -340,11 +340,11 @@ Procure resolver as questões sem consultar o material. Elas foram organizadas p
 9.  Qual é a finalidade da tabela CAM?
 10. Explique a diferença entre Store-and-Forward e Cut-Through.
 
-# 5. Situações-problema
+## 5. Situações-problema
 
 As situações abaixo simulam problemas que podem ocorrer durante a instalação e manutenção de redes.
 
-## 5.1. Problema de domínio de broadcast
+### 5.1. Problema de domínio de broadcast
 
 Uma empresa possui 100 computadores conectados a uma mesma VLAN.
 
@@ -354,7 +354,7 @@ Que alternativas de projeto poderiam ser utilizadas para reduzir a propagação 
 
 Quais seriam as consequências de cada alternativa?
 
-## 5.2. Problema de encaminhamento em switch
+### 5.2. Problema de encaminhamento em switch
 
 Um switch acabou de ser instalado para conectar 4 computadores. A sua tabela MAC está atualmente vazia.
 
@@ -365,11 +365,11 @@ O computador A envia um quadro para o computador D.
 3. Se A enviar outro quadro para D depois dessa troca, como o switch deverá encaminhá-lo?
 4. E se A tentar encaminhar um quadro para C, como o switch deverá encaminhá-lo?
 
-# 6. Atividades práticas complementares
+## 6. Atividades práticas complementares
 
 As atividades seguintes foram elaboradas para que você desenvolva habilidades de instalação, identificação, configuração e diagnóstico de equipamentos de rede.
 
-## Atividade 1 — Análise da tabela MAC
+### Atividade 1 — Análise da tabela MAC
 
 Conecte **4 laptops** ao **1 switch-PT** no Packet Tracer, e configure endereços IP válidos para cada um deles:
 - `192.168.1.2`, 
@@ -399,7 +399,7 @@ Conecte **4 laptops** ao **1 switch-PT** no Packet Tracer, e configure endereço
    2. Observe a tabela MAC do switch e verifique se houve alguma mudança.
    3. Explique o que aconteceu.
 
-## Atividade 2 — Análise de domínios de broadcast
+### Atividade 2 — Análise de domínios de broadcast
 
 ![](./img/cisco_vlan.png)
 

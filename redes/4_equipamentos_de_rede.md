@@ -1,7 +1,7 @@
-# Equipamentos de Rede 
+# 4. Equipamentos de Rede 
 
 **Sumário**:
-- [Equipamentos de Rede](#equipamentos-de-rede)
+- [4. Equipamentos de Rede](#4-equipamentos-de-rede)
 - [1. Placas de rede (NIC)](#1-placas-de-rede-nic)
   - [1.1. Principais funções de uma NIC](#11-principais-funções-de-uma-nic)
   - [1.2. Endereço MAC da NIC](#12-endereço-mac-da-nic)
@@ -450,8 +450,8 @@ O roteador não precisa conhecer o endereço MAC do servidor `10.0.0.3`, como ac
 
 ## 4.2. Gateway padrão
 
-O gateway padrão é o endereço IP do equipamento para o qual um dispositivo envia pacotes destinados a redes que não estão diretamente conectadas a ele.
-- Exemplo:
+O gateway padrão é o endereço IP do equipamento para o qual um dispositivo **envia pacotes destinados a redes que não estão diretamente conectadas a ele**.
+- **Exemplo**:
   - Roteador.
   - Outro dispositivo que possua endereço IP e desempenhe a função de encaminhamento de pacotes (como um firewall, ou ate mesmo um computador).
 
@@ -489,6 +489,14 @@ Note que cada porta do roteador possui um endereço IP diferente, correspondente
 - **Porta GigabitEthernet1 (gig1)**: `10.0.0.1` (conectada à rede B)
 - Além disso, precisamos também ligar a interface do roteador (ativar a porta).
 
+**IMPORTANTE**: Os IPs escolhidos para cada porta do roteador devem ser **endereços válidos dentro da rede à qual a porta está conectada**.
+- Podem ser **qualquer endereço IP dentro da faixa** de endereços IP utilizáveis da rede (entre o endereço de rede e o endereço de broadcast), desde que não seja o mesmo endereço de outro dispositivo na mesma rede.
+- Isto é, nao podem ser nem o endereço de rede (ex: `192.168.1.0` em uma rede `192.168.1.0/24`), nem o endereço de broadcast (ex: `192.168.1.255`, que é o último IP da rede `192.168.1.0/24`).
+- **Lembre-se**: 
+  - **endereço de rede marca o início** da faixa de endereços, 
+  - **endereço de broadcast marca o final** da faixa de endereços. 
+  - Ambos não podem ser atribuídos a hosts ou equipamentos de rede (computadores, roteadores, etc).
+
 Para configurar o roteador:
 1. Abra o roteador no Cisco Packet Tracer.
 2. Clique na aba **Config**
@@ -496,9 +504,19 @@ Para configurar o roteador:
 4. Ative a interface (clicando em `Port Status` -> `ON`).
 5. Configure o IP de gateway padrão da rede ligada a porta (ex: `192.168.1.1` para a porta `GigabitEthernet0`).
 6. Configure a **Mascara de Sub-rede** também (nesse caso, a rede A é definida por ``192.168.1.0/24``, logo a mascara é `255.255.255.0`).
-   1. Se estiver em dúvida como calcular a máscara de sub-rede, pesquise sobre conversão de CIDR para máscara de sub-rede.
+   1. Se estiver em dúvida como calcular a máscara de sub-rede, estude sobre conversão de CIDR para máscara de sub-rede ([Roteiro 5 - Endereçamento IPv4 | secao 3.5 - Como converter prefixo CIDR em máscara](./5_redes.md#35-como-converter-prefixo-cidr-em-máscara)).
 
 ![](./img/cisco_router_config_2.jpg)
+
+7. Repita o mesmo processo para a outra porta do roteador (nesse caso, `GigabitEthernet1`), configurando o IP de gateway padrão da rede B (ex: `10.0.0.1`).
+8. Configure o gateway padrão de cada computador (ou outro equipamento de rede) conectado às redes A e B, apontando para o IP da porta do roteador correspondente à rede.
+   - **Exemplo**:
+     - **Computador na rede A**: gateway padrão = `192.168.1.1`
+     - **Computador na rede B**: gateway padrão = `10.0.0.1`     
+   - Essa configuração pode ser feita na **configuracao de IPs estáticos** de cada computador (veja imagem de exemplo abaixo), ou utilizando um servidor DHCP (que veremos mais a frente).
+9. Se houver servidores (ex: servidor web, servidor de arquivos, etc), configure o gateway padrão deles também, apontando para o IP da porta do roteador correspondente à rede.
+
+![](./img/cisco_router_config_3.jpg)
 
 ## 4.4. Tabela de roteamento
 

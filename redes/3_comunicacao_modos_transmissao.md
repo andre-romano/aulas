@@ -1,40 +1,40 @@
 
-# Formas de Comunicação, Modos de Transmissão e Métricas de Desempenho
+# 3. Formas de Comunicação, Modos de Transmissão e Métricas de Desempenho
 
 **Sumário**:
-- [Formas de Comunicação, Modos de Transmissão e Métricas de Desempenho](#formas-de-comunicação-modos-de-transmissão-e-métricas-de-desempenho)
-- [1. Formas de comunicação (Unicast, Broadcast e Multicast)](#1-formas-de-comunicação-unicast-broadcast-e-multicast)
-  - [1.1. Unicast (comunicação 1-1)](#11-unicast-comunicação-1-1)
-  - [1.2. Broadcast (1-para-todos)](#12-broadcast-1-para-todos)
-  - [1.3. Multicast (1-para-grupo)](#13-multicast-1-para-grupo)
-  - [1.4. Comparação entre as modalidades](#14-comparação-entre-as-modalidades)
-- [2. Modos de transmissão (Simplex, Half-Duplex, Full-Duplex)](#2-modos-de-transmissão-simplex-half-duplex-full-duplex)
-  - [2.1. Simplex (uma direção apenas)](#21-simplex-uma-direção-apenas)
-  - [2.2. Half-Duplex (duas direções, alternadas)](#22-half-duplex-duas-direções-alternadas)
-  - [2.3. Full-Duplex (duas direções, simultâneas)](#23-full-duplex-duas-direções-simultâneas)
-  - [3.4. Comparação](#34-comparação)
-  - [3.5. Modo de transmissão x Desempenho das redes](#35-modo-de-transmissão-x-desempenho-das-redes)
-- [4. Métricas de desempenho de redes](#4-métricas-de-desempenho-de-redes)
-  - [4.1. Largura de banda (Bandwidth)](#41-largura-de-banda-bandwidth)
-  - [4.2. Throughput (vazão efetiva)](#42-throughput-vazão-efetiva)
-    - [Exemplo de cálculo de Throughput](#exemplo-de-cálculo-de-throughput)
-  - [4.3. Latência (Latency)](#43-latência-latency)
-  - [4.4. Jitter (variação da latência)](#44-jitter-variação-da-latência)
-  - [4.5. Perda de pacotes (Packet Loss)](#45-perda-de-pacotes-packet-loss)
-  - [4.6. Comparação das métricas de desempenho](#46-comparação-das-métricas-de-desempenho)
-  - [4.7. Qual métrica é mais importante?](#47-qual-métrica-é-mais-importante)
-- [5. Exercícios de fixação](#5-exercícios-de-fixação)
-  - [Parte A — Comunicação e modos de transmissão](#parte-a--comunicação-e-modos-de-transmissão)
-  - [Parte B — Métricas de desempenho](#parte-b--métricas-de-desempenho)
-  - [Parte C — Situações-problema](#parte-c--situações-problema)
-- [6. Atividades Praticas](#6-atividades-praticas)
-  - [Atividade 1 — Investigação do desempenho da rede](#atividade-1--investigação-do-desempenho-da-rede)
-  - [Atividade 2 — Simulando Broadcast, Unicast e Colisões (Half-Duplex vs Full-Duplex)](#atividade-2--simulando-broadcast-unicast-e-colisões-half-duplex-vs-full-duplex)
-    - [Passo 1: Montando e configurando a topologia](#passo-1-montando-e-configurando-a-topologia)
-    - [Passo 2: Observando Broadcast e Unicast no Modo de Simulação](#passo-2-observando-broadcast-e-unicast-no-modo-de-simulação)
-    - [Passo 3: Analisando o resultado](#passo-3-analisando-o-resultado)
+- [3. Formas de Comunicação, Modos de Transmissão e Métricas de Desempenho](#3-formas-de-comunicação-modos-de-transmissão-e-métricas-de-desempenho)
+  - [1. Formas de comunicação (Unicast, Broadcast e Multicast)](#1-formas-de-comunicação-unicast-broadcast-e-multicast)
+    - [1.1. Unicast (comunicação 1-1)](#11-unicast-comunicação-1-1)
+    - [1.2. Broadcast (1-para-todos)](#12-broadcast-1-para-todos)
+    - [1.3. Multicast (1-para-grupo)](#13-multicast-1-para-grupo)
+    - [1.4. Comparação entre as modalidades](#14-comparação-entre-as-modalidades)
+  - [2. Modos de transmissão (Simplex, Half-Duplex, Full-Duplex)](#2-modos-de-transmissão-simplex-half-duplex-full-duplex)
+    - [2.1. Simplex (uma direção apenas)](#21-simplex-uma-direção-apenas)
+    - [2.2. Half-Duplex (duas direções, alternadas)](#22-half-duplex-duas-direções-alternadas)
+    - [2.3. Full-Duplex (duas direções, simultâneas)](#23-full-duplex-duas-direções-simultâneas)
+    - [3.4. Comparação](#34-comparação)
+    - [3.5. Modo de transmissão x Desempenho das redes](#35-modo-de-transmissão-x-desempenho-das-redes)
+  - [4. Métricas de desempenho de redes](#4-métricas-de-desempenho-de-redes)
+    - [4.1. Largura de banda (Bandwidth)](#41-largura-de-banda-bandwidth)
+    - [4.2. Throughput (vazão efetiva)](#42-throughput-vazão-efetiva)
+      - [Exemplo de cálculo de Throughput](#exemplo-de-cálculo-de-throughput)
+    - [4.3. Latência (Latency)](#43-latência-latency)
+    - [4.4. Jitter (variação da latência)](#44-jitter-variação-da-latência)
+    - [4.5. Perda de pacotes (Packet Loss)](#45-perda-de-pacotes-packet-loss)
+    - [4.6. Comparação das métricas de desempenho](#46-comparação-das-métricas-de-desempenho)
+    - [4.7. Qual métrica é mais importante?](#47-qual-métrica-é-mais-importante)
+  - [5. Exercícios de fixação](#5-exercícios-de-fixação)
+    - [Parte A — Comunicação e modos de transmissão](#parte-a--comunicação-e-modos-de-transmissão)
+    - [Parte B — Métricas de desempenho](#parte-b--métricas-de-desempenho)
+    - [Parte C — Situações-problema](#parte-c--situações-problema)
+  - [6. Atividades Praticas](#6-atividades-praticas)
+    - [Atividade 1 — Investigação do desempenho da rede](#atividade-1--investigação-do-desempenho-da-rede)
+    - [Atividade 2 — Simulando Broadcast, Unicast e Colisões (Half-Duplex vs Full-Duplex)](#atividade-2--simulando-broadcast-unicast-e-colisões-half-duplex-vs-full-duplex)
+      - [Passo 1: Montando e configurando a topologia](#passo-1-montando-e-configurando-a-topologia)
+      - [Passo 2: Observando Broadcast e Unicast no Modo de Simulação](#passo-2-observando-broadcast-e-unicast-no-modo-de-simulação)
+      - [Passo 3: Analisando o resultado](#passo-3-analisando-o-resultado)
 
-# 1. Formas de comunicação (Unicast, Broadcast e Multicast)
+## 1. Formas de comunicação (Unicast, Broadcast e Multicast)
 
 Os dispositivos de uma rede podem transmitir informações utilizando diferentes formas de endereçamento e distribuição.
 
@@ -43,7 +43,7 @@ As três modalidades fundamentais são:
 - broadcast,
 - multicast.
 
-## 1.1. Unicast (comunicação 1-1)
+### 1.1. Unicast (comunicação 1-1)
 
 Unicast é a comunicação em que **um emissor transmite informações para um destinatário** específico.
 
@@ -62,7 +62,7 @@ Unicast é a comunicação em que **um emissor transmite informações para um d
 - Transferir um arquivo para um servidor.
 - Conectar-se por SSH a outro computador.
 
-## 1.2. Broadcast (1-para-todos)
+### 1.2. Broadcast (1-para-todos)
 
 Broadcast é a comunicação em que **um dispositivo transmite uma informação para TODOS** os dispositivos pertencentes a determinado **domínio de broadcast**.
 - **Domínio broadcast**: é o conjunto de dispositivos dentro de uma mesma rede.
@@ -103,7 +103,7 @@ Quando um dispositivo transmite um pacote com este endereço de broadcast, acont
   - Muitos dispositivos conversando entre si, enviando broadcasts, podem gerar um **tempestade de broadcast** (**broadcast storm**).
   - **Broadcast storm**: ninguém consegue se comunicar, porque todos os dispositivos estão ocupados processando broadcasts.
 
-## 1.3. Multicast (1-para-grupo)
+### 1.3. Multicast (1-para-grupo)
 
 Multicast é a comunicação em que **um emissor envia informações destinadas a um grupo específico** de destinatários.
 
@@ -132,7 +132,7 @@ Se a aplicação utilizar multicast, o emissor poderá transmitir um único flux
 - Alguns protocolos de descoberta e gerenciamento.
   - **Ex**: DHCP, IGMP, etc
 
-## 1.4. Comparação entre as modalidades
+### 1.4. Comparação entre as modalidades
 
 | Característica | Unicast                       | Broadcast                              | Multicast                                           |
 | -------------- | ----------------------------- | -------------------------------------- | --------------------------------------------------- |
@@ -144,13 +144,13 @@ Se a aplicação utilizar multicast, o emissor poderá transmitir um único flux
 - No broadcast, **TODOS** os dispositivos do domínio recebem a transmissão. 
 - No multicast, **somente os dispositivos interessados**, que pertencem ao grupo multicast recebem a transmissão.
 
-# 2. Modos de transmissão (Simplex, Half-Duplex, Full-Duplex)
+## 2. Modos de transmissão (Simplex, Half-Duplex, Full-Duplex)
 
 Os modos de transmissão descrevem como os dispositivos podem transmitir e receber informações em relação à:
 - direção (enviar ou receber)
 - simultaneidade da comunicação (podem transmitir e receber ao mesmo tempo ou não)
 
-## 2.1. Simplex (uma direção apenas)
+### 2.1. Simplex (uma direção apenas)
 
 No modo simplex, a comunicação acontece em **apenas uma direção**.
 - Nao é possível enviar e receber ao mesmo tempo (não há comunicação bidirecional).
@@ -163,7 +163,7 @@ No modo simplex, a comunicação acontece em **apenas uma direção**.
 - Transmissão de rádio.
 - Transmissão de televisão.
 
-## 2.2. Half-Duplex (duas direções, alternadas)
+### 2.2. Half-Duplex (duas direções, alternadas)
 
 No modo half-duplex, os dispositivos podem transmitir e receber informações, mas não simultaneamente no mesmo canal.
 - Um dispositivo transmite enquanto o outro recebe, e vice-versa.
@@ -198,7 +198,7 @@ A razão de nao permitir o envio pela mesmo canal (frequência de onda) é que, 
 Além da colisão, ondas de radio podem interagir, se destruindo mutuamente, e tornando a comunicação impossível:
 ![Interferência destrutiva de ondas](./img/wave_destruction_interference.webp)
 
-## 2.3. Full-Duplex (duas direções, simultâneas)
+### 2.3. Full-Duplex (duas direções, simultâneas)
 
 No modo full-duplex, os dispositivos conseguem **transmitir e receber dados simultaneamente**.
 
@@ -216,7 +216,7 @@ A maioria das redes Ethernet modernas permitem conexões full-duplex.
 - Transmissão simultânea.
 - Não existe disputa pelo meio entre os dois sentidos de comunicação da mesma forma que ocorre no half-duplex compartilhado.
 
-## 3.4. Comparação
+### 3.4. Comparação
 
 | Modo        | Simultaneidade           | Exemplo              |
 | ----------- | ------------------------ | -------------------- |
@@ -224,7 +224,7 @@ A maioria das redes Ethernet modernas permitem conexões full-duplex.
 | Half-duplex | 2 direções (alternadas)  | Walkie-talkie, Wi-Fi |
 | Full-duplex | 2 direções (simultâneas) | Ethernet moderna     |
 
-## 3.5. Modo de transmissão x Desempenho das redes
+### 3.5. Modo de transmissão x Desempenho das redes
 
 Considere uma conexão com capacidade de transmissão de $100\ Mbps$ em cada direção.
 
@@ -242,7 +242,7 @@ Em uma conexão **half-duplex**, a capacidade de transmissão é compartilhada e
 O tempo para enviar um pacote de 1 MB (megabyte) em uma conexão de 100 Mbps será o mesmo, independente do modo de transmissão (half-duplex ou full-duplex).
 - Isto é, a capacidade de transmissão é a mesma (100 Mbps) para ambos os casos.
 
-# 4. Métricas de desempenho de redes
+## 4. Métricas de desempenho de redes
 
 Uma rede pode estar funcionando corretamente e, ainda assim, apresentar desempenho ruim.
 
@@ -262,7 +262,7 @@ As principais são:
 Essas métricas são complementares:
 - Uma rede pode apresentar **alta largura de banda** e, ao mesmo tempo, possuir **latência elevada** ou **perda de pacotes**.
 
-## 4.1. Largura de banda (Bandwidth)
+### 4.1. Largura de banda (Bandwidth)
 
 Largura de banda é uma **medida da capacidade de transmissão de dados** de um enlace de comunicação.
 
@@ -307,7 +307,7 @@ Ou seja, 12,5 megabytes por segundo.
 
 Essas limitações fazem com que o **throughput (vazão efetiva)** seja, normalmente, menor do que a **largura de banda nominal (bandwidth)**.
 
-## 4.2. Throughput (vazão efetiva)
+### 4.2. Throughput (vazão efetiva)
 
 Throughput é a quantidade de dados efetivamente transmitida com sucesso por unidade de tempo.
 
@@ -344,7 +344,7 @@ Logo, temos:
 - **Throughput**: 72 Mbps.
 - **Goodput**: 60 Mbps.
 
-### Exemplo de cálculo de Throughput
+#### Exemplo de cálculo de Throughput
 
 Considere que um arquivo de 120 MB seja transferido em 20 segundos.
 
@@ -364,7 +364,7 @@ $$
 
 **Observe**: o arquivo foi medido em megabytes (MB), enquanto o throughput é expresso em megabits por segundo (Mbps).
 
-## 4.3. Latência (Latency)
+### 4.3. Latência (Latency)
 
 Latência é o **tempo necessário para que uma informação percorra um determinado caminho** entre dois pontos da rede.
 
@@ -407,7 +407,7 @@ Isso significa que ela possui grande capacidade de transmissão, mas pode aprese
 - Conseguimos baixar arquivos rápido, mas nao conseguimos interagir com o servidor rapidamente 
 - A experiencia do usuário em jogos online, videoconferências, chamadas de audio, etc provavelmente sera ruim.
 
-## 4.4. Jitter (variação da latência)
+### 4.4. Jitter (variação da latência)
 
 Jitter é a **variação do atraso observado** na entrega dos pacotes.
 
@@ -438,7 +438,7 @@ Para compensar variações no atraso, algumas aplicações utilizam buffers de r
 - Uma conexão pode apresentar latência elevada, mas ser relativamente estável (jitter baixo). 
 - Do mesmo modo, uma conexão pode ter latência baixa, mas ser instável (jitter alto).
 
-## 4.5. Perda de pacotes (Packet Loss)
+### 4.5. Perda de pacotes (Packet Loss)
 
 Perda de pacotes **ocorre quando pacotes transmitidos não chegam ao destino** esperado.
 - Pacotes podem ser perdidos por varias razoes:
@@ -488,7 +488,7 @@ Os efeitos que a perda de pacotes terão em uma aplicação dependem muito da su
   - A aplicação pode simplesmente receber dados incompletos, a menos que implemente mecanismos próprios de recuperação 
   - Isto é, **no UDP, a responsabilidade de detectar a perda, e pedir a retransmissão é do aplicativo**.
 
-## 4.6. Comparação das métricas de desempenho
+### 4.6. Comparação das métricas de desempenho
 
 | Métrica     | O que representa               | Unidade                |
 | ----------- | ------------------------------ | ---------------------- |
@@ -499,7 +499,7 @@ Os efeitos que a perda de pacotes terão em uma aplicação dependem muito da su
 | Jitter      | Variação do atraso             | ms                     |
 | Packet Loss | Percentual de pacotes perdidos | %                      |
 
-## 4.7. Qual métrica é mais importante?
+### 4.7. Qual métrica é mais importante?
 
 Depende da aplicação. Considere os três cenários abaixo:
 
@@ -516,16 +516,16 @@ Por exemplo, um jogador pode preferir uma conexão de 100 Mbps com 15 ms de lat�
 Isso acontece porque, para jogos interativos, a capacidade de transmissão não é o único fator determinante.
 - Latência e jitter podem prejudicar muito a experiência do jogador, mesmo que a conexão possua grande capacidade de transmissão.
 
-# 5. Exercícios de fixação
+## 5. Exercícios de fixação
 
-## Parte A — Comunicação e modos de transmissão
+### Parte A — Comunicação e modos de transmissão
 
 1. Diferencie unicast, broadcast e multicast. Apresente um exemplo de utilização para cada modalidade.
 2. Um computador transmite uma mensagem de broadcast IPv4. Todos os computadores conectados à Internet receberão essa mensagem? Explique.
 3. Explique as diferenças entre simplex, half-duplex e full-duplex.
 4. Uma conexão Ethernet full-duplex possui capacidade de 100 Mbps. Qual é a capacidade máxima de transmissão simultânea nos dois sentidos?
 
-## Parte B — Métricas de desempenho
+### Parte B — Métricas de desempenho
 
 5. Qual é a diferença entre largura de banda e throughput?
 6. Uma conexão possui capacidade de 200 Mbps, mas apresenta throughput de 120 Mbps. Cite três possíveis causas para essa diferença.
@@ -536,15 +536,15 @@ Isso acontece porque, para jogos interativos, a capacidade de transmissão não 
 11. Uma conexão A possui largura de banda de 200 Mbps, e latência de 200 ms. Outra conexão B possui largura de banda de 50 Mbps e latência de 50 ms. Qual conexão pode ser mais adequada para jogos online? Justifique.
 12. Um usuário enviou um arquivo de 100 MB em 5 segundos. Qual a vazão da conexão em Mbps?
 
-## Parte C — Situações-problema
+### Parte C — Situações-problema
 
 13. Durante uma videoconferência, os participantes percebem interrupções no áudio, mesmo possuindo uma conexão com largura de banda elevada. Quais métricas de desempenho devem ser investigadas?
 14. Em uma rede do Instituto Federal, um computador apresenta perda de pacotes de 5% ao acessar um servidor remoto. Quais podem ser as causas dessa perda? Cite pelo menos três.
 15. Um usuário relata que, ao acessar um site, a página demora para carregar, mesmo possuindo uma Latência de 20 ms. Quais métricas de desempenho devem ser analisadas para identificar o problema? Justifique.
 
-# 6. Atividades Praticas
+## 6. Atividades Praticas
   
-## Atividade 1 — Investigação do desempenho da rede
+### Atividade 1 — Investigação do desempenho da rede
 
 Utilize o terminal do Windows ou Linux.
 
@@ -586,13 +586,13 @@ Investigue:
 
 Para fazer essa atividade, pesquise como usar o comando `ping` e `traceroute` no seu sistema operacional.
 
-## Atividade 2 — Simulando Broadcast, Unicast e Colisões (Half-Duplex vs Full-Duplex)
+### Atividade 2 — Simulando Broadcast, Unicast e Colisões (Half-Duplex vs Full-Duplex)
 
 Nesta atividade, utilizaremos o **Cisco Packet Tracer** para visualizar na prática as formas de comunicação (Unicast e Broadcast) e os modos de transmissão (Half-Duplex e Full-Duplex).
 
 Faça o que se pede abaixo.
 
-### Passo 1: Montando e configurando a topologia
+#### Passo 1: Montando e configurando a topologia
 
 1. Abra o Cisco Packet Tracer.
 2. Na área de equipamentos (canto inferior esquerdo), adicione à área de trabalho:
@@ -610,7 +610,7 @@ Faça o que se pede abaixo.
       2. **PC2**: IP `192.168.1.4`
       3. E assim por diante.
 
-### Passo 2: Observando Broadcast e Unicast no Modo de Simulação
+#### Passo 2: Observando Broadcast e Unicast no Modo de Simulação
 
 1. No canto inferior direito da tela, mude do modo **Realtime** para o modo **Simulation**. Isso permitirá ver os pacotes (quadros) trafegando passo a passo.
 2. No painel de simulação:
@@ -637,7 +637,7 @@ Faça o que se pede abaixo.
    3. O Packet Tracer exibirá uma animação de "fogo" (colisão). Os pacotes são destruídos e nenhum dos dois consegue se comunicar (Interferência/Broadcast Storm).
    4. **colisão/Interferência**: Seria o equivalente de duas pessoas falando ao mesmo tempo em uma sala, onde ninguém consegue entender o que o outro está dizendo.
 
-### Passo 3: Analisando o resultado
+#### Passo 3: Analisando o resultado
 
 Responda ao que se pede abaixo, em um documento de texto (Word, LibreOffice, Google Docs, etc):
 

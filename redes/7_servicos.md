@@ -1,41 +1,41 @@
-# Serviços de rede e Protocolos Importantes
+# 7. Serviços de rede e Protocolos Importantes
 
 **Sumário**:
-- [Serviços de rede e Protocolos Importantes](#serviços-de-rede-e-protocolos-importantes)
-- [1. Serviços de rede](#1-serviços-de-rede)
-  - [1.1. Arquitetura cliente-servidor](#11-arquitetura-cliente-servidor)
-  - [1.2. Portas e serviços](#12-portas-e-serviços)
-  - [1.3. O que é um servidor?](#13-o-que-é-um-servidor)
-- [2. Protocolo DHCP (Dynamic Host Configuration Protocol)](#2-protocolo-dhcp-dynamic-host-configuration-protocol)
-  - [2.1. Como funciona o DHCP?](#21-como-funciona-o-dhcp)
-  - [2.2. Lease time (tempo de concessão do endereço)](#22-lease-time-tempo-de-concessão-do-endereço)
-  - [2.3. Escopo DHCP](#23-escopo-dhcp)
-  - [2.4. Configurando DHCP no Cisco Packet Tracer](#24-configurando-dhcp-no-cisco-packet-tracer)
-- [3. DNS (Domain Name System)](#3-dns-domain-name-system)
-  - [3.1. Testando a resolução DNS (no Windows)](#31-testando-a-resolução-dns-no-windows)
-  - [3.2. Verificando a configuração de DNS do sistema operacional (no Windows)](#32-verificando-a-configuração-de-dns-do-sistema-operacional-no-windows)
-  - [3.3. Como funciona a resolução DNS?](#33-como-funciona-a-resolução-dns)
-  - [3.4. Hierarquia do DNS](#34-hierarquia-do-dns)
-  - [3.5. DNS recursivo e DNS autoritativo](#35-dns-recursivo-e-dns-autoritativo)
-  - [3.6. Registros DNS](#36-registros-dns)
-  - [3.7. Configurando DNS no Cisco Packet Tracer](#37-configurando-dns-no-cisco-packet-tracer)
-- [4. HTTP (Hypertext Transfer Protocol) e HTTPS (Hypertext Transfer Protocol Secure)](#4-http-hypertext-transfer-protocol-e-https-hypertext-transfer-protocol-secure)
-  - [4.1. Como funciona o HTTP?](#41-como-funciona-o-http)
-  - [4.2. Métodos HTTP (mais utilizados)](#42-métodos-http-mais-utilizados)
-  - [4.3. Códigos de status HTTP](#43-códigos-de-status-http)
-  - [4.4. Configuração do serviço HTTP no Cisco Packet Tracer](#44-configuração-do-serviço-http-no-cisco-packet-tracer)
-- [5. Diagnóstico de problemas em serviços de rede](#5-diagnóstico-de-problemas-em-serviços-de-rede)
-  - [5.1. Etapa 1 — Verificar cabeamento e conectividade física](#51-etapa-1--verificar-cabeamento-e-conectividade-física)
-  - [5.2. Etapa 2 — Verificar a conectividade IP](#52-etapa-2--verificar-a-conectividade-ip)
-  - [5.3. Etapa 3 — Verificar a resolução DNS](#53-etapa-3--verificar-a-resolução-dns)
-- [6. Exercícios de fixação](#6-exercícios-de-fixação)
-  - [Parte A — Conceitos](#parte-a--conceitos)
-- [7. Atividades práticas](#7-atividades-práticas)
-  - [Atividade 1 — Configuração de DNS no Packet Tracer](#atividade-1--configuração-de-dns-no-packet-tracer)
-  - [Atividade 2 — Configuração de servidor HTTP, com DHCP + DNS no Packet Tracer](#atividade-2--configuração-de-servidor-http-com-dhcp--dns-no-packet-tracer)
-  - [Atividade 3 — Configuração de HTTP + DHCP + DNS com Roteadores no Packet Tracer](#atividade-3--configuração-de-http--dhcp--dns-com-roteadores-no-packet-tracer)
+- [7. Serviços de rede e Protocolos Importantes](#7-serviços-de-rede-e-protocolos-importantes)
+  - [1. Serviços de rede](#1-serviços-de-rede)
+    - [1.1. Arquitetura cliente-servidor](#11-arquitetura-cliente-servidor)
+    - [1.2. Portas e serviços](#12-portas-e-serviços)
+    - [1.3. O que é um servidor?](#13-o-que-é-um-servidor)
+  - [2. Protocolo DHCP (Dynamic Host Configuration Protocol)](#2-protocolo-dhcp-dynamic-host-configuration-protocol)
+    - [2.1. Como funciona o DHCP?](#21-como-funciona-o-dhcp)
+    - [2.2. Lease time (tempo de concessão do endereço)](#22-lease-time-tempo-de-concessão-do-endereço)
+    - [2.3. Escopo DHCP](#23-escopo-dhcp)
+    - [2.4. Configurando DHCP no Cisco Packet Tracer](#24-configurando-dhcp-no-cisco-packet-tracer)
+  - [3. DNS (Domain Name System)](#3-dns-domain-name-system)
+    - [3.1. Testando a resolução DNS (no Windows)](#31-testando-a-resolução-dns-no-windows)
+    - [3.2. Verificando a configuração de DNS do sistema operacional (no Windows)](#32-verificando-a-configuração-de-dns-do-sistema-operacional-no-windows)
+    - [3.3. Como funciona a resolução DNS?](#33-como-funciona-a-resolução-dns)
+    - [3.4. Hierarquia do DNS](#34-hierarquia-do-dns)
+    - [3.5. DNS recursivo e DNS autoritativo](#35-dns-recursivo-e-dns-autoritativo)
+    - [3.6. Registros DNS](#36-registros-dns)
+    - [3.7. Configurando DNS no Cisco Packet Tracer](#37-configurando-dns-no-cisco-packet-tracer)
+  - [4. HTTP (Hypertext Transfer Protocol) e HTTPS (Hypertext Transfer Protocol Secure)](#4-http-hypertext-transfer-protocol-e-https-hypertext-transfer-protocol-secure)
+    - [4.1. Como funciona o HTTP?](#41-como-funciona-o-http)
+    - [4.2. Métodos HTTP (mais utilizados)](#42-métodos-http-mais-utilizados)
+    - [4.3. Códigos de status HTTP](#43-códigos-de-status-http)
+    - [4.4. Configuração do serviço HTTP no Cisco Packet Tracer](#44-configuração-do-serviço-http-no-cisco-packet-tracer)
+  - [5. Diagnóstico de problemas em serviços de rede](#5-diagnóstico-de-problemas-em-serviços-de-rede)
+    - [5.1. Etapa 1 — Verificar cabeamento e conectividade física](#51-etapa-1--verificar-cabeamento-e-conectividade-física)
+    - [5.2. Etapa 2 — Verificar a conectividade IP](#52-etapa-2--verificar-a-conectividade-ip)
+    - [5.3. Etapa 3 — Verificar a resolução DNS](#53-etapa-3--verificar-a-resolução-dns)
+  - [6. Exercícios de fixação](#6-exercícios-de-fixação)
+    - [Parte A — Conceitos](#parte-a--conceitos)
+  - [7. Atividades práticas](#7-atividades-práticas)
+    - [Atividade 1 — Configuração de DNS no Packet Tracer](#atividade-1--configuração-de-dns-no-packet-tracer)
+    - [Atividade 2 — Configuração de servidor HTTP, com DHCP + DNS no Packet Tracer](#atividade-2--configuração-de-servidor-http-com-dhcp--dns-no-packet-tracer)
+    - [Atividade 3 — Configuração de HTTP + DHCP + DNS com Roteadores no Packet Tracer](#atividade-3--configuração-de-http--dhcp--dns-com-roteadores-no-packet-tracer)
 
-# 1. Serviços de rede
+## 1. Serviços de rede
 
 Serviços de rede são **funcionalidades disponibilizadas por computadores e servidores** para **atender às necessidades** de outros dispositivos conectados à rede.
 - **Ex**: Cada PC precisa de um IP pra se comunicar com outros dispositivos. 
@@ -64,7 +64,7 @@ O computador que **solicita** o serviço é chamado de **cliente**.
 
 O computador que **disponibiliza** o serviço é chamado de **servidor**.
 
-## 1.1. Arquitetura cliente-servidor
+### 1.1. Arquitetura cliente-servidor
 
 A maioria dos serviços de rede utiliza o **modelo cliente-servidor**.
 - Alguém solicita um serviço (cliente) e alguém fornece esse serviço (servidor).
@@ -103,7 +103,7 @@ Já o **cliente** normalmente **utiliza um endereço IP dinâmico**.
   - Isso seria inviável!
   - O serviço DHCP resolve esse problema, fornecendo endereços IP automaticamente para os clientes.
 
-## 1.2. Portas e serviços
+### 1.2. Portas e serviços
 
 Ja sabemos que para um pacote chegar em um programa, ele precisa:
 1. Ser encaminhado para o endereço MAC ou IP correto do computador de destino (isso quem faz é o  switch ou roteador)
@@ -158,7 +158,7 @@ De forma parecida com o endereço IP dinâmico, o cliente também utiliza uma **
 
 ![](./img/port-origin-destination.jpg)
 
-## 1.3. O que é um servidor?
+### 1.3. O que é um servidor?
 
 Um servidor é um computador, com  um sistema operacional instalado, que executa programas.
 - Cada programa fornece serviços para outros computadores (clientes) em uma rede.
@@ -182,7 +182,7 @@ Logo um servidor Web na mais é do que um computador, com um sistema operacional
   - Por exemplo, ter mais CPU e RAM disponível significa que o servidor pode lidar com mais tarefas simultaneamente.
     - **Ex**: um servidor web se torna capaz de processar mais requisições HTTP simultaneamente.
 
-# 2. Protocolo DHCP (Dynamic Host Configuration Protocol)
+## 2. Protocolo DHCP (Dynamic Host Configuration Protocol)
 
 DHCP é o protocolo **utilizado para configurar automaticamente parâmetros de rede** dos dispositivos.
 - Isto é, para cada computador que se conecta na rede, ele configura:
@@ -198,7 +198,7 @@ Sem DHCP, seria necessário configurar manualmente em cada computador!
   - O risco de realizar configurações incorretas seria muito grande, e o tempo gasto para realizar essa tarefa seria enorme.
 - O DHCP automatiza essa configuração.
 
-## 2.1. Como funciona o DHCP?
+### 2.1. Como funciona o DHCP?
 
 O processo tradicional de obtenção de um endereço IPv4 é conhecido como DORA:
 
@@ -220,7 +220,7 @@ Para manter o controle dos endereços IP, o servidor DHCP mantém uma **tabela d
 | AA:BB:CC:DD:EE:FF | 192.168.10.101 | 24 horas           |
 | 11:22:33:44:55:66 | 192.168.10.102 | 24 horas           |
 
-## 2.2. Lease time (tempo de concessão do endereço)
+### 2.2. Lease time (tempo de concessão do endereço)
 
 O **endereço IP fornecido pelo DHCP** normalmente é **concedido por um período de tempo** bem definido, chamado de **tempo de concessão (lease time)**.
 - O **tempo de concessão** é definido pelo administrador do servidor DHCP, e pode variar de alguns minutos a vários dias.
@@ -246,7 +246,7 @@ Uma vez configurada a reserva, o servidor DHCP sempre irá conceder o mesmo ende
 - **Ex**: `00:11:22:33:44:55` sempre receberá o endereço `192.168.10.100`, mesmo que o tempo de concessão expire, ou que o cliente solicite uma renovação do endereço IP, ou haja uma solicitação por parte do cliente por um novo endereço IP.
 - Nesse caso, o IP do cliente estará garantido, e estará vinculado ao seu endereço MAC.
 
-## 2.3. Escopo DHCP
+### 2.3. Escopo DHCP
 
 Um escopo define o **conjunto de endereços que o servidor pode disponibilizar** aos clientes.
 - Geralmente o escopo é definido pelo **IP de rede** e **máscara de sub-rede**.
@@ -277,7 +277,7 @@ Nesse caso, o DHCP irá oferecer a faixa de IPs:
 - Nao, pois dispositivos que realmente precisam de IPs fixos (como servidores, impressoras, cameras IP, etc) podem ter seus IPs previamente configurados na **tabela de reservas DHCP**.
 - Assim, essa restrição de faixa de endereços no DHCP é redundante e opcional, na maioria dos casos.
 
-## 2.4. Configurando DHCP no Cisco Packet Tracer
+### 2.4. Configurando DHCP no Cisco Packet Tracer
 
 ![](./img/cisco_dhcp_config.jpg)
 
@@ -316,6 +316,17 @@ Agora, configure os PCs para obterem o endereço IP automaticamente (usando DHCP
 
 ![](./img/cisco_dhcp_config_3.jpg)
 
+**IMPORTANTE**: Servidores (web, DHCP, DNS, etc) normalmente possuem **endereços IP fixos**, para que os clientes possam encontrá-los na rede.
+- Isto é, **NAO** devem estar configurados para obterem o endereço IP automaticamente (usando DHCP).
+- **TODOS os servidores** devem estar configurados com **IPs fixos (estáticos)**. 
+  - Isto inclui tambem o **servidor DHCP, que deve ter um IP fixo**, para que os clientes possam encontrá-lo na rede.
+- O **gateway padrão deve ser configurado para cada servidor**, apontando para o IP da porta do roteador correspondente à rede.
+- Veja exemplo abaixo (no exemplo mostro a configuracao de IP estatico em um ``PC0``, mas o mesmo vale para os servidores).
+  
+![](./img/cisco_router_config_4.jpg)
+
+![](./img/cisco_router_config_5.jpg)
+
 Formas de verificar se o endereço IP foi atribuído corretamente:
 1. **Forma 1 - Verificação pela aba de Config**:
    1. Clique em cada PC, vá até a aba `Config` -> `FastEthernet0` (ou qualquer que seja o nome da interface de rede do PC aqui)
@@ -342,7 +353,7 @@ Formas de verificar se o endereço IP foi atribuído corretamente:
 
 ![](./img/cisco_dhcp_config_7.jpg)
 
-# 3. DNS (Domain Name System)
+## 3. DNS (Domain Name System)
 
 Endereços IP sao difíceis de memorizar, e podem mudar com frequência (quando o computador se conecta a diferentes redes, por exemplo).
 - Pessoas preferem utilizar **nomes de domínio**, que são mais fáceis de memorizar e identificar.
@@ -356,7 +367,7 @@ Sem DNS, seria necessário memorizar os endereços IP dos servidores.
 Para isso, um serviço DNS utiliza principalmente a porta **UDP/53**.
 - Mas ele pode usar também a porta **TCP/53**, a depender da situação.
 
-## 3.1. Testando a resolução DNS (no Windows)
+### 3.1. Testando a resolução DNS (no Windows)
 
 No Windows, abra um `Terminal` e digite:
 
@@ -432,7 +443,7 @@ Mostra os IPs associados ao nome de domínio `www.google.com`, tanto IPv4 quanto
   - Cada octeto pode ter valores de 0 a 255, pois 2^8 = 256 (0 a 255).
   - Cada octeto é separado por um ponto.
 
-## 3.2. Verificando a configuração de DNS do sistema operacional (no Windows)
+### 3.2. Verificando a configuração de DNS do sistema operacional (no Windows)
 
 No Windows, abra um `Terminal` e digite:
 
@@ -495,7 +506,7 @@ Muitas dessas configurações foram obtidas automaticamente do servidor DHCP da 
   - Logo, uma falha no DNS pode impedir que o usuário acesse a internet, mesmo que a conexão esteja funcionando corretamente.
   - Faremos testes sobre essas falhas no Packet Tracer, mais adiante.  
 
-## 3.3. Como funciona a resolução DNS?
+### 3.3. Como funciona a resolução DNS?
 
 Quando um usuário digita o seguinte endereço no navegador:
 
@@ -531,7 +542,7 @@ Para isso funcionar, é necessário que o cliente saiba **qual servidor DNS cons
 - Normalmente, o cliente obtém essa informação automaticamente do **servidor DHCP** da rede, que fornece o endereço IP do servidor DNS junto com outras configurações de rede.
 - **IMPORTANTE**: Se o **cliente não tiver um servidor DNS configurado**, ele não conseguirá resolver nomes de domínio em endereços IP, e portanto **não conseguirá acessar servidores usando nomes** de domínio.
 
-## 3.4. Hierarquia do DNS
+### 3.4. Hierarquia do DNS
 
 A **hierarquia do DNS** é uma **estrutura organizada de servidores DNS que trabalham juntos** para resolver nomes de domínio em endereços IP.
 - Ela é composta por diferentes **níveis de servidores DNS**, cada um responsável por uma parte específica do espaço de nomes do DNS.
@@ -569,7 +580,7 @@ Pense nos níveis como sendo uma árvore, onde cada nível é um ramo que leva a
 - Finalmente, você liga para o serviço de informações da rua (servidores autoritativos do domínio) e pergunta qual é o número da casa da pessoa (endereço IP), e recebe a resposta.
   - No nosso exemplo, o número da casa é o endereço IP de `www.google.com`.
 
-## 3.5. DNS recursivo e DNS autoritativo
+### 3.5. DNS recursivo e DNS autoritativo
 
 É importante distinguir esses papéis:
 - **DNS recursivo**: **Recebe solicitações** dos clientes e **procura uma resposta** (endereço IP correto para o nome de domínio solicitado).
@@ -589,7 +600,7 @@ Pense nos níveis como sendo uma árvore, onde cada nível é um ramo que leva a
 - **Ex**: Um servidor DNS pode ser recursivo para os clientes da rede interna, mas também ser autoritativo para o domínio `empresa.com.br`, que ele gerencia.
 - Isso inclusive é muito comum em grandes instituições e empresas, como os Institutos Federais e Universidades.
 
-## 3.6. Registros DNS
+### 3.6. Registros DNS
 
 Os registros DNS são informações que definem como um nome de domínio deve ser resolvido.
 - Cada registro DNS tem um **tipo** que indica a função do registro, e um **valor** que fornece a informação associada ao nome de domínio.
@@ -616,7 +627,7 @@ Os registros DNS são informações que definem como um nome de domínio deve se
   - **Ex**: `empresa.com -> ns1.empresa.com`
   - Isto é, o servidor DNS `ns1.empresa.com` é o responsável por responder pelas consultas de nomes do domínio `empresa.com`.
 
-## 3.7. Configurando DNS no Cisco Packet Tracer
+### 3.7. Configurando DNS no Cisco Packet Tracer
 
 ![](./img/cisco_dns_config.jpg)
 
@@ -676,7 +687,7 @@ Agora, para testar se a configuração do DNS está funcionando:
 Agora refaça o teste, mas usando o nome do apelido (alias) que configuramos no DNS (`portal.servidor.local`)
 - Deve aparecer a mesma página web, pois o registro CNAME faz o redirecionamento do *alias* para o nome do servidor Web (`www.servidor.local`).
 
-# 4. HTTP (Hypertext Transfer Protocol) e HTTPS (Hypertext Transfer Protocol Secure)
+## 4. HTTP (Hypertext Transfer Protocol) e HTTPS (Hypertext Transfer Protocol Secure)
 
 HTTP é o protocolo utilizado para comunicação entre clientes Web (navegadores) e servidores web (servidores de conteúdo).
 - Quando um usuário acessa um site, o navegador envia uma solicitação HTTP ao servidor.
@@ -717,7 +728,7 @@ Os protocolos HTTP e HTTPS são **protocolos de aplicação** (assim como o **DH
 - Isto é, uma pessoa pode, teoricamente, interceptar um pacote HTTP e ler os dados que estão sendo enviados (e depender da situação, ate consegue alterar o conteúdo que esta sendo enviado, antes de chegar ao cliente que solicitou a pagina Web), 
 - Ja **na comunicação HTTPS, mesmo que alguém intercepte os dados, não conseguirá ler** o conteúdo, nem poderá alterar as informações do pacote, pois os dados estão protegidos (**criptografados** usando uma formula matemática complexa).
 
-## 4.1. Como funciona o HTTP?
+### 4.1. Como funciona o HTTP?
 
 O HTTP é baseado em um modelo de **requisição-resposta**.
 - O cliente envia uma **requisição** HTTP ao servidor (um pedido de acesso a um recurso).
@@ -772,7 +783,7 @@ O HTTP é baseado em um modelo de **requisição-resposta**.
 - Porem **todos esses comandos e linguagens** sao enviados como **texto** no **corpo** da resposta HTTP, 
 - É o **navegador que precisa interpretar esse texto** para exibir a página corretamente.
 
-## 4.2. Métodos HTTP (mais utilizados)
+### 4.2. Métodos HTTP (mais utilizados)
 
 | Operação CRUD | Método HTTP | Função                   |
 | ------------- | ----------- | ------------------------ |
@@ -783,7 +794,7 @@ O HTTP é baseado em um modelo de **requisição-resposta**.
 
 O código 200 indica sucesso.
 
-## 4.3. Códigos de status HTTP
+### 4.3. Códigos de status HTTP
 
 ![](./img/http_get_res.webp)
 
@@ -806,7 +817,7 @@ Note que em uma resposta HTTP (veja figura acima), o servidor retorna um **códi
 | 4xx    | Erro do cliente (pagina nao existe, ou o cliente nao tem permissão para acessar a pagina, ou outra coisa)                                                |
 | 5xx    | Erro do servidor (o servidor nao conseguiu processar a requisição do cliente, por algum motivo interno - pode ser uma falha no servidor, ou outra coisa) |
 
-## 4.4. Configuração do serviço HTTP no Cisco Packet Tracer
+### 4.4. Configuração do serviço HTTP no Cisco Packet Tracer
 
 ![](./img/cisco_dns_config.jpg)
 
@@ -839,7 +850,7 @@ No Packet Tracer, você também pode alterar a pagina Web que o servidor HTTP ir
 
 ![](./img/cisco_http_config_3.jpg)
 
-# 5. Diagnóstico de problemas em serviços de rede
+## 5. Diagnóstico de problemas em serviços de rede
 
 Administrar serviços de rede exige saber identificar em qual etapa está ocorrendo a falha.
 
@@ -847,7 +858,7 @@ Um serviço pode estar instalado, mas não estar funcionando corretamente.
 
 O diagnóstico deve considerar diferentes camadas (Física, Enlace, Rede, Transporte, e Aplicação).
 
-## 5.1. Etapa 1 — Verificar cabeamento e conectividade física
+### 5.1. Etapa 1 — Verificar cabeamento e conectividade física
 
 Há algum problema físico na rede? Verifique:
 - Cabos conectados corretamente?
@@ -861,7 +872,7 @@ Há algum problema físico na rede? Verifique:
   - **Ex**: VLAN errada, porta do switch em VLAN errada, etc.
   - Teste comunicação entre dispositivos de um mesmo switch (`ping <IP_do_outro_dispositivo>`), de uma mesma VLAN, para verificar se a configuração da VLAN está correta.
 
-## 5.2. Etapa 2 — Verificar a conectividade IP
+### 5.2. Etapa 2 — Verificar a conectividade IP
 
 Dentro de `Desktop` -> `Command Prompt` em um PC ou outra máquina da rede, utilize:
 
@@ -878,7 +889,7 @@ ping <IP_de_uma_outra_maquina_na_rede>
 - O DNS e DHCP estão configurados?
 - Existe conectividade com o cliente (o `ping` consegue retornar respostas)?
 
-## 5.3. Etapa 3 — Verificar a resolução DNS
+### 5.3. Etapa 3 — Verificar a resolução DNS
 
 Em `Desktop` -> `Command Prompt`, utilize:
 
@@ -893,9 +904,9 @@ nslookup <nome_do_servidor_que_deseja_testar>
 - O servidor DNS está respondendo?
 - O nome resolve para o endereço esperado?
 
-# 6. Exercícios de fixação
+## 6. Exercícios de fixação
 
-## Parte A — Conceitos
+### Parte A — Conceitos
 
 1. O que é um serviço de rede?
 2. Qual é a diferença entre cliente e servidor?
@@ -913,9 +924,9 @@ nslookup <nome_do_servidor_que_deseja_testar>
 14. Um servidor web possui o nome `web.servidor.com` configurado usando um registro to tipo A no DNS. Os clientes desejam alcançar esse mesmo servidor pelo nome ``pagina.servidor.com`. Como isso pode ser feito?
 15. Um servidor web está configurado para responder na porta 80 (HTTP). Um cliente deseja acessar o mesmo servidor usando HTTPS. O que deve ser feito para que isso funcione?
 
-# 7. Atividades práticas
+## 7. Atividades práticas
 
-## Atividade 1 — Configuração de DNS no Packet Tracer
+### Atividade 1 — Configuração de DNS no Packet Tracer
 
 Construa a topologia da figura abaixo, e configure os IPs dos PCs e do servidor, conforme a topologia.
 
@@ -930,7 +941,7 @@ Configure o DNS conforma as instruções da seção [3.7. Configurando DNS no Ci
 4. Qual é o endereço IP do servidor web que responde pelo nome de domínio `www.servidor.local`?
    1. E se eu tentar o acesso usando IP do servidor Web, funciona?
 
-## Atividade 2 — Configuração de servidor HTTP, com DHCP + DNS no Packet Tracer
+### Atividade 2 — Configuração de servidor HTTP, com DHCP + DNS no Packet Tracer
 
 Usando a mesma topologia da atividade anterior (atividade 1), configure o servidor DNS para também fornecer **endereços IP dinamicamente** (serviço DHCP) para os PCs da rede.
 - Para isso sigas as instruções de configuração do serviço DHCP da seção [2.4. Configurando DHCP no Cisco Packet Tracer](#24-configurando-dhcp-no-cisco-packet-tracer).
@@ -943,7 +954,7 @@ Responda:
    1. Conseguem obter um IP dinâmico via DHCP, quando se conectam na rede,
    2. Conseguem acessar o servidor web usando o nome do domínio configurado no DNS.
 
-## Atividade 3 — Configuração de HTTP + DHCP + DNS com Roteadores no Packet Tracer
+### Atividade 3 — Configuração de HTTP + DHCP + DNS com Roteadores no Packet Tracer
 
 ![](./img/cisco_dns_dhcp__http_router_exercise.jpg)
 

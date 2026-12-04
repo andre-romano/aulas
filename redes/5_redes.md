@@ -1,32 +1,32 @@
-# Endereçamento IPv4 e Sub-redes (subnetting)
+# 5. Endereçamento IPv4 e Sub-redes (subnetting)
 
 **Sumário**:
-- [Endereçamento IPv4 e Sub-redes (subnetting)](#endereçamento-ipv4-e-sub-redes-subnetting)
-- [1. O que é um endereço IP?](#1-o-que-é-um-endereço-ip)
-- [2. Estrutura de um endereço IPv4](#2-estrutura-de-um-endereço-ipv4)
-  - [2.1. Conversão de binário para decimal](#21-conversão-de-binário-para-decimal)
-  - [2.2. Conversão de decimal para binário](#22-conversão-de-decimal-para-binário)
-- [3. Máscara de sub-rede](#3-máscara-de-sub-rede)
-  - [3.1. CIDR (Classless Inter-Domain Routing)](#31-cidr-classless-inter-domain-routing)
-  - [3.2. Quantidade de bits de host](#32-quantidade-de-bits-de-host)
-  - [3.3. Quantidade de endereços IP disponíveis](#33-quantidade-de-endereços-ip-disponíveis)
-  - [3.4. Quantidade de redes disponíveis](#34-quantidade-de-redes-disponíveis)
-  - [3.5. Como converter prefixo CIDR em máscara?](#35-como-converter-prefixo-cidr-em-máscara)
-- [4. Como calcular o endereço de rede e o broadcast](#4-como-calcular-o-endereço-de-rede-e-o-broadcast)
-- [5. Classes de endereços IPv4](#5-classes-de-endereços-ipv4)
-- [6. Subnetting: divisão de uma rede em sub-redes](#6-subnetting-divisão-de-uma-rede-em-sub-redes)
-  - [6.1. Como calcular a quantidade de sub-redes?](#61-como-calcular-a-quantidade-de-sub-redes)
-  - [6.2. Distribuição das sub-redes](#62-distribuição-das-sub-redes)
-  - [6.3. Exemplo de divisão de uma rede /24](#63-exemplo-de-divisão-de-uma-rede-24)
-- [6.4. Como escolher a máscara adequada?](#64-como-escolher-a-máscara-adequada)
-- [7. Endereços IPv4 públicos e privados](#7-endereços-ipv4-públicos-e-privados)
-  - [7.1. IPs públicos](#71-ips-públicos)
-  - [7.2. Endereços privados](#72-endereços-privados)
-  - [7.3. NAT: tradução de endereços](#73-nat-tradução-de-endereços)
-- [8. Exercícios de fixação](#8-exercícios-de-fixação)
-- [9. Atividades práticas](#9-atividades-práticas)
-  - [9.1. Atividade prática 1 - Conectando e Configurando Sub-redes no Packet Tracer](#91-atividade-prática-1---conectando-e-configurando-sub-redes-no-packet-tracer)
-  - [9.2. Atividade prática 2 - Sub-redes](#92-atividade-prática-2---sub-redes)
+- [5. Endereçamento IPv4 e Sub-redes (subnetting)](#5-endereçamento-ipv4-e-sub-redes-subnetting)
+  - [1. O que é um endereço IP?](#1-o-que-é-um-endereço-ip)
+  - [2. Estrutura de um endereço IPv4](#2-estrutura-de-um-endereço-ipv4)
+    - [2.1. Conversão de binário para decimal](#21-conversão-de-binário-para-decimal)
+    - [2.2. Conversão de decimal para binário](#22-conversão-de-decimal-para-binário)
+  - [3. Máscara de sub-rede](#3-máscara-de-sub-rede)
+    - [3.1. CIDR (Classless Inter-Domain Routing)](#31-cidr-classless-inter-domain-routing)
+    - [3.2. Quantidade de bits de host](#32-quantidade-de-bits-de-host)
+    - [3.3. Quantidade de endereços IP disponíveis](#33-quantidade-de-endereços-ip-disponíveis)
+    - [3.4. Quantidade de redes disponíveis](#34-quantidade-de-redes-disponíveis)
+    - [3.5. Como converter prefixo CIDR em máscara?](#35-como-converter-prefixo-cidr-em-máscara)
+  - [4. Como calcular o endereço de rede e o broadcast](#4-como-calcular-o-endereço-de-rede-e-o-broadcast)
+  - [5. Classes de endereços IPv4](#5-classes-de-endereços-ipv4)
+  - [6. Subnetting: divisão de uma rede em sub-redes](#6-subnetting-divisão-de-uma-rede-em-sub-redes)
+    - [6.1. Como calcular a quantidade de sub-redes?](#61-como-calcular-a-quantidade-de-sub-redes)
+    - [6.2. Distribuição das sub-redes](#62-distribuição-das-sub-redes)
+    - [6.3. Exemplo de divisão de uma rede /24](#63-exemplo-de-divisão-de-uma-rede-24)
+  - [6.4. Como escolher a máscara adequada?](#64-como-escolher-a-máscara-adequada)
+  - [7. Endereços IPv4 públicos e privados](#7-endereços-ipv4-públicos-e-privados)
+    - [7.1. IPs públicos](#71-ips-públicos)
+    - [7.2. Endereços privados](#72-endereços-privados)
+    - [7.3. NAT: tradução de endereços](#73-nat-tradução-de-endereços)
+  - [8. Exercícios de fixação](#8-exercícios-de-fixação)
+  - [9. Atividades práticas](#9-atividades-práticas)
+    - [9.1. Atividade prática 1 - Conectando e Configurando Sub-redes no Packet Tracer](#91-atividade-prática-1---conectando-e-configurando-sub-redes-no-packet-tracer)
+    - [9.2. Atividade prática 2 - Sub-redes](#92-atividade-prática-2---sub-redes)
 
 O endereçamento IP é um dos fundamentos das redes de computadores. Enquanto os equipamentos de camada 2, como switches, permitem a comunicação entre dispositivos de uma mesma rede local, o protocolo IP possibilita a comunicação entre redes diferentes.
 - **Lembrete**: 
@@ -45,7 +45,7 @@ Para compreender o funcionamento de uma rede, **não basta** saber que um comput
 - Como planejar a distribuição de endereços IP em uma organização;
 - Como configurar endereços IP e testar a comunicação;
 
-# 1. O que é um endereço IP?
+## 1. O que é um endereço IP?
 
 Um endereço IP (Internet Protocol Address) é um **identificador lógico (endereço)** atribuído a uma **interface de rede (porta de rede)** para permitir sua identificação e comunicação em uma rede que utiliza o protocolo IP.
 
@@ -99,7 +99,7 @@ Um computador pode **manter o mesmo endereço MAC** (que é definido pelo fabric
 
 **Importante**: um equipamento pode ter mais de uma interface de rede e, consequentemente, mais de um endereço IP. 
 
-# 2. Estrutura de um endereço IPv4
+## 2. Estrutura de um endereço IPv4
 
 O **IPv4** utiliza endereços de **32 bits**.
 - Isso significa que **cada endereço é composto por 32 dígitos binários**, sendo cada dígito um bit, que pode assumir os valores 0 ou 1.
@@ -145,7 +145,7 @@ Se considerarmos que existem pelo menos 8 bilhões de pessoas no mundo, e que ca
 Contudo, a mesma teoria que aprenderemos sobre endereçamento IPv4 também se aplica ao IPv6, com algumas poucas diferenças.
 - Por isso, é importante aprender o IPv4 primeiro, antes de estudar o IPv6.
 
-## 2.1. Conversão de binário para decimal
+### 2.1. Conversão de binário para decimal
 
 Para trabalharmos com IPs, precisaremos entender como converter números binários em decimais e vice-versa.
 
@@ -209,7 +209,7 @@ Como $b_i$ pode ser 0 ou 1 (no caso de números binários), apenas os bits que p
 - Isto é, somamos os pesos das posições que possuem bit 1, e ignoramos as posições que possuem bit 0.
 - Considere como peso de cada posição o valor de $2^i$, em que $i$ é o índice da posição do bit, contando da direita para a esquerda, começando do 0.
 
-## 2.2. Conversão de decimal para binário
+### 2.2. Conversão de decimal para binário
 
 Para converter um número decimal em binário, **dividimos o número decimal sucessivamente o número por 2** até alcançar um quociente que nao possa ser mais dividido (quando o quociente for 0 ou 1).
 - Quando alcançamos o quociente 0 ou 1, **fazemos a leitura da direita para a esquerda**, pegando o último quociente (0 ou 1) e todos os restos 0 ou 1.
@@ -255,7 +255,7 @@ $$
 
 **LEMBRE-SE**: Preenchemos com zeros à esquerda para que o número binário possua 8 bits, pois estamos trabalhando com octetos.
 
-# 3. Máscara de sub-rede
+## 3. Máscara de sub-rede
 
 Vimos a representação binária na seção anterior, porque números binários são fundamentais para o cálculo de sub-redes!
 
@@ -302,7 +302,7 @@ Isto é, cada dispositivo que pertence a rede deve ter um IP diferente dos demai
   - $\cdots$
   - `192.168.1.255`
 
-## 3.1. CIDR (Classless Inter-Domain Routing)
+### 3.1. CIDR (Classless Inter-Domain Routing)
 
 Escrever uma máscara de sub-rede em decimal é útil, mas não é a forma mais prática de representar uma rede.
 - Uma mascara na forma binária é mais fácil de interpretar (conseguimos ver que parte do IP é de rede e qual parte é de host), mas não é prática para escrever (tem muitos números binários pra escrever).
@@ -364,7 +364,7 @@ Os **últimos 8 bits da máscara sao bits 0**.
   - $\cdots$
   - `192.168.1.255`
 
-## 3.2. Quantidade de bits de host
+### 3.2. Quantidade de bits de host
 
 Para calcular quantos IPs temos disponíveis para cada host (PC, notebook, tablet, etc), precisamos saber **quantos bits da máscara são 0**.
 - Calcular isso é simples, pois **todo IPv4 tem 32 bits**.
@@ -396,7 +396,7 @@ $$
 
 Quanto maior o prefixo CIDR, menor a quantidade de bits disponíveis para hosts.
 
-## 3.3. Quantidade de endereços IP disponíveis
+### 3.3. Quantidade de endereços IP disponíveis
 
 Agora que sabemos calcular a quantidade de bits de host, podemos calcular quantos endereços IP diferentes podemos ter em uma rede.
 - Isto é, quantos dispositivos diferentes (PCs, laptops, smartphones, etc) podemos conectar em uma rede.
@@ -480,7 +480,7 @@ $$
 
 Nesse caso do prefixo `/32`, nao seria nem possível construir a rede, pois temos um valor negativo de endereços IP disponíveis para hosts.
 
-## 3.4. Quantidade de redes disponíveis
+### 3.4. Quantidade de redes disponíveis
 
 De forma parecida, podemos calcular a quantidade de redes que podemos construir, usando a **quantidade de bits de rede** (CIDR).
 
@@ -510,7 +510,7 @@ H &= 2^8 - 2 \\
 \end{align}
 $$
 
-## 3.5. Como converter prefixo CIDR em máscara?
+### 3.5. Como converter prefixo CIDR em máscara?
 
 Para converter o prefixo CIDR em máscara, devemos:
 1. colocar a quantidade de bits 1 equivalente ao CIDR no início da máscara,
@@ -595,7 +595,7 @@ Logo a máscara de rede é:
 **IMPORTANTE**: O Packet Tracer (assim como todo software de rede) é, normalmente, configurado usando a máscara de sub-rede em decimal, e não o CIDR.
 - Por isso que precisamos saber como converter entre CIDR e máscara de sub-rede, e vice-versa.
 
-# 4. Como calcular o endereço de rede e o broadcast
+## 4. Como calcular o endereço de rede e o broadcast
 
 Esta é uma das partes mais importantes do subnetting.
 - **Endereço de rede**: identifica a sub-rede à qual pertence um endereço IP (e é o primeiro IP da sub-rede).
@@ -603,7 +603,7 @@ Esta é uma das partes mais importantes do subnetting.
 
 TODO: mostrar calculo aqui
 
-# 5. Classes de endereços IPv4
+## 5. Classes de endereços IPv4
 
 Historicamente, os endereços IPv4 nao possuíam CIDR.
 - Eles eram distribuídos por um sistema chamado **endereçamento baseado em classes (classful)**.
@@ -637,7 +637,7 @@ Mesmo assim, conhecer as classes históricas ajuda a compreender a evolução do
 - Isto é, temos poucos endereços IPv4.
 - O CIDR permite controlar quantos IPs usamos para cada rede (IPs disponíveis para hosts, para cada rede), e quantas redes podemos criar.
 
-# 6. Subnetting: divisão de uma rede em sub-redes
+## 6. Subnetting: divisão de uma rede em sub-redes
 
 Subnetting é o processo de **dividir uma rede IP em redes menores**.
 - Isso é feito aumentando o prefixo CIDR de rede (utilizando parte dos bits que anteriormente eram destinados aos hosts).
@@ -664,7 +664,7 @@ Entretanto, a empresa deseja separar seus dispositivos em 4 redes:
 
 Em vez de manter todos os dispositivos na mesma rede, podemos dividi-la em quatro sub-redes.
 
-## 6.1. Como calcular a quantidade de sub-redes?
+### 6.1. Como calcular a quantidade de sub-redes?
 
 A quantidade de sub-redes criadas depende do número de bits emprestados ($n$) da parte de host.
 
@@ -711,7 +711,7 @@ $$
 
 Cada sub-rede poderá possuir 62 hosts utilizáveis.
 
-## 6.2. Distribuição das sub-redes
+### 6.2. Distribuição das sub-redes
 
 Continuando o exemplo anterior, vamos dividir a rede ``192.168.1.0/24`` em 4 redes com CIDR `/26`.
 
@@ -747,7 +747,7 @@ Cada sub-rede contém **64 endereços**, dos quais **62 são utilizáveis** para
   - Contudo, o primeiro endereço da sub-rede (``.0``) é reservado para o **endereço de rede**, e o último endereço da sub-rede (``.63``) é reservado para o **endereço de broadcast**.
   - Logo a faixa de endereços utilizáveis para hosts vai de ``.1`` a ``.62``, totalizando **62 endereços utilizáveis**.
 
-## 6.3. Exemplo de divisão de uma rede /24
+### 6.3. Exemplo de divisão de uma rede /24
 
 Considerando uma rede `/24`, podemos criar as seguintes sub-redes:
 
@@ -764,7 +764,7 @@ Considerando uma rede `/24`, podemos criar as seguintes sub-redes:
 - Quanto mais sub-redes criamos, menos hosts cabem em cada uma.
 - Quanto menos sub-redes criamos, mais hosts cabem em cada uma.
 
-# 6.4. Como escolher a máscara adequada?
+## 6.4. Como escolher a máscara adequada?
 
 Em um planejamento de rede, normalmente **conhecemos a quantidade de dispositivos que cada sub-rede deverá suportar**.
 
@@ -805,14 +805,14 @@ Em que $N$ é a quantidade de endereços necessários para dispositivos.
 - Roteadores precisam de IPs, por exemplo, e switches gerenciáveis também.
 - Servidores, assim como PCs, também precisam de IPs.
 
-# 7. Endereços IPv4 públicos e privados
+## 7. Endereços IPv4 públicos e privados
 
 Devido a quantidade de endereços IPv4 limitada, foi necessário criar uma forma de **reutilizar endereços IP**.
 - Para isso, foram divididos os endereços em duas categorias: 
   - IPs públicos,
   - IPs privados.
 
-## 7.1. IPs públicos
+### 7.1. IPs públicos
 
 São endereços únicos na Internet, que permitem que qualquer host possa se comunicar entre si através da Internet, em qualquer lugar do planeta.
 
@@ -826,7 +826,7 @@ Normalmente, são utilizados em interfaces de roteadores conectadas à Internet 
 Quando acessamos um site, estamos acessando um IP público, que é o endereço do servidor que hospeda o site.
 - Quando a solicitação chega ao servidor, ele responde usando o protocolo de aplicação Web HTTP ou HTTPS.
 
-## 7.2. Endereços privados
+### 7.2. Endereços privados
 
 Os endereços privados são destinados à **utilização em redes internas**, como residências, empresas, escolas e laboratórios.
 - Eles não são alcançáveis diretamente pela Internet pública.
@@ -856,7 +856,7 @@ Exemplos de endereços privados:
 Um computador doméstico pode possuir o endereço privado `192.168.1.100`, enquanto o roteador possui um endereço público na interface conectada à Internet.
 - Se houver necessidade do computador doméstico se comunicar com a Internet, o roteador fará a tradução do endereço privado para o endereço público, usando um recurso chamado de **NAT (Network Address Translation)**.
 
-## 7.3. NAT: tradução de endereços
+### 7.3. NAT: tradução de endereços
 
 Para permitir que dispositivos com endereços privados acessem a Internet, normalmente utiliza-se **NAT (Network Address Translation)**.
 - O NAT permite que um roteador **traduza endereços privados em um endereço público**.
@@ -872,7 +872,7 @@ Para permitir que dispositivos com endereços privados acessem a Internet, norma
 - Muitos dispositivos e redes ainda utilizam IPv4, e a implementação do IPv6 exige atualizações de hardware e software.
 - Portanto, o NAT continua sendo utilizado, e continuar sendo necessário até que a transição para o IPv6 seja finalizada.
 
-# 8. Exercícios de fixação
+## 8. Exercícios de fixação
 
 1. Qual a estrutura de um endereço IPv4? 
    1. O que seria um octeto?
@@ -891,9 +891,9 @@ Para permitir que dispositivos com endereços privados acessem a Internet, norma
 6.  O que é NAT e qual a sua função?
 7.  Porque o NAT ainda é utilizado?
 
-# 9. Atividades práticas
+## 9. Atividades práticas
 
-## 9.1. Atividade prática 1 - Conectando e Configurando Sub-redes no Packet Tracer
+### 9.1. Atividade prática 1 - Conectando e Configurando Sub-redes no Packet Tracer
 
 ![](./img/cisco_router_exercise.jpg)
 
@@ -936,7 +936,7 @@ Monte e configure a topologia acima, com 2 sub-redes interligadas por um roteado
    4. E se você tentar configurar o IP `192.168.1.128` em um dos PCs da rede `B`? O que acontece? Explique.
       1. Agora tente com o IP `192.168.1.255`. O que acontece? Explique.
 
-## 9.2. Atividade prática 2 - Sub-redes
+### 9.2. Atividade prática 2 - Sub-redes
 
 Monte a topologia em árvore abaixo, com:
 - 1 roteador,
