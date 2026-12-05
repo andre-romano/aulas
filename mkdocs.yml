@@ -40,12 +40,12 @@ theme:
         name: Modo claro
 
 markdown_extensions:
-  - admonition # Enables callout boxes (!!! note, !!! warning, !!! tip)
-  - pymdownx.details # Makes callouts collapsible (??? note "Ver resposta")
   - toc # Table of contents
   - tables # Enables GitHub-style tables
   - sane_lists # Enables GitHub-style lists
+  - admonition # Enables callout boxes (!!! note, !!! warning, !!! tip)
   - fenced_code # Enables GitHub-style fenced code blocks
+  - pymdownx.details # Makes callouts collapsible (??? note "Ver resposta")
   - pymdownx.highlight # Enables GitHub-style syntax highlighting
   - pymdownx.arithmatex: # Enables LaTeX math rendering via MathJax
       generic: true
@@ -58,3 +58,17 @@ markdown_extensions:
           format: !!python/name:pymdownx.superfences.fence_code_format
   - pymdownx.tasklist: # Enables GitHub-style task lists (e.g., - [ ] Task 1)
       custom_checkbox: true
+
+plugins:
+  - search
+  - typeset
+  - glightbox:
+      touchNavigation: true # Enables touch navigation for mobile devices
+      loop: false # Enables looping through images in the lightbox
+      effect: zoom # Enables zoom effect when clicking on an image
+      slide_effect: slide # Enables slide effect when navigating between images
+      width: auto
+      height: auto
+      zoomable: true # Enables zooming in/out of images
+      draggable: true # Enables dragging images around in the lightbox
+      shadow: true # Enables shadow effect around images in the lightbox

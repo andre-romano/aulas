@@ -31,7 +31,7 @@ jobs:
           python-version: "3.12"
 
       - name: Install MkDocs Material
-        run: pip install mkdocs-material
+        run: pip install mkdocs-material mkdocs-glightbox
 
       - name: Stage repository into MkDocs docs_dir
         run: |
