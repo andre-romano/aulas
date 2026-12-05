@@ -26,30 +26,35 @@ theme:
   features:
     - navigation.tracking # Updates URL hash/path as you scroll
     - navigation.path # Shows breadcrumb path above the rendered markdown
+    - search.highlight # Highlights matching search terms on the opened page
     - search.suggest # Client-side full-text search across all .md files
     - content.code.copy # Copy button on code blocks
   palette:
     - scheme: default
       toggle:
         icon: material/brightness-7
-        name: Switch to dark mode
+        name: Modo escuro
     - scheme: slate
       toggle:
         icon: material/brightness-4
-        name: Switch to light mode
+        name: Modo claro
 
 markdown_extensions:
-  - toc
-  - tables
-  - sane_lists
-  - fenced_code
-  - pymdownx.highlight
-  - pymdownx.arithmatex:
+  - admonition # Enables callout boxes (!!! note, !!! warning, !!! tip)
+  - pymdownx.details # Makes callouts collapsible (??? note "Ver resposta")
+  - toc # Table of contents
+  - tables # Enables GitHub-style tables
+  - sane_lists # Enables GitHub-style lists
+  - fenced_code # Enables GitHub-style fenced code blocks
+  - pymdownx.highlight # Enables GitHub-style syntax highlighting
+  - pymdownx.arithmatex: # Enables LaTeX math rendering via MathJax
       generic: true
-  - pymdownx.superfences:
+  - pymdownx.tabbed: # Enables tabbed content blocks (e.g., Python vs. C++ or SQL)
+      alternate_style: true
+  - pymdownx.superfences: # Enables custom fenced code blocks (e.g., mermaid diagrams)
       custom_fences:
         - name: mermaid
           class: mermaid
           format: !!python/name:pymdownx.superfences.fence_code_format
-  - pymdownx.tasklist:
+  - pymdownx.tasklist: # Enables GitHub-style task lists (e.g., - [ ] Task 1)
       custom_checkbox: true
