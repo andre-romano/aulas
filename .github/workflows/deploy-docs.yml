@@ -16,6 +16,8 @@ concurrency:
   cancel-in-progress: false
 
 env:
+  MKDOCS_DOCS_DIR: "docs"
+  MKDOCS_SITE_DIR: "site"
   TMP_DIR: "/tmp/mkdocs-build"
 
 jobs:
@@ -33,15 +35,10 @@ jobs:
       - name: Install MkDocs Material
         run: pip install mkdocs-material mkdocs-glightbox
 
-      - name: Stage repository into MkDocs docs_dir
+      - name: Rename README.md to index.md if index.md does not exist
         run: |
-          mkdir -p ${{ env.TMP_DIR }}/docs
-          cp -r mkdocs.yml mkdocs_hooks.py _js _css ${{ env.TMP_DIR }}/
-          rsync -a \
-            --exclude='.git' \
-            ./ ${{ env.TMP_DIR }}/docs/
-          if [ ! -f ${{ env.TMP_DIR }}/docs/index.md ] && [ -f ${{ env.TMP_DIR }}/docs/README.md ]; then
-            mv ${{ env.TMP_DIR }}/docs/README.md ${{ env.TMP_DIR }}/docs/index.md
+          if [ ! -f ${{ env.TMP_DIR }}/${{ env.MKDOCS_DOCS_DIR }}/index.md ] && [ -f ${{ env.TMP_DIR }}/${{ env.MKDOCS_DOCS_DIR }}/README.md ]; then
+            mv ${{ env.TMP_DIR }}/${{ env.MKDOCS_DOCS_DIR }}/README.md ${{ env.TMP_DIR }}/${{ env.MKDOCS_DOCS_DIR }}/index.md
           fi
 
       - name: Build static site
@@ -50,7 +47,7 @@ jobs:
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: ${{ env.TMP_DIR }}/site
+          path: ${{ env.TMP_DIR }}/${{ env.MKDOCS_SITE_DIR }}
 
   deploy:
     environment:

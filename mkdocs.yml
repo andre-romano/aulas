@@ -1,14 +1,10 @@
 site_name: Aulas das Disciplinas
-docs_dir: "docs"
-site_dir: "site"
+docs_dir: !ENV [MKDOCS_DOCS_DIR, docs]
+site_dir: !ENV [MKDOCS_SITE_DIR, site]
 
 # Exclude repository config/meta files from being published
 exclude_docs: |
   .git/
-  .gitattributes
-  .markdownlint.json
-  mkdocs.yml
-  mkdocs_hooks.py
 
 hooks:
   - mkdocs_hooks.py

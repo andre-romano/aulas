@@ -1,0 +1,30 @@
+{
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "title": "MkDocs configuration with ENV fallbacks",
+    "type": "object",
+    "properties": {
+        "docs_dir": {
+            "oneOf": [
+                { "type": "string" },
+                {
+                    "type": "array",
+                    "items": { "type": "string" },
+                    "minItems": 2,
+                    "maxItems": 2
+                }
+            ]
+        },
+        "site_dir": {
+            "oneOf": [
+                { "type": "string" },
+                {
+                    "type": "array",
+                    "items": { "type": "string" },
+                    "minItems": 2,
+                    "maxItems": 2
+                }
+            ]
+        }
+    },
+    "additionalProperties": true
+}

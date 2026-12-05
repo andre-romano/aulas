@@ -90,6 +90,9 @@
     "git.autofetch": true,
     "diffEditor.ignoreTrimWhitespace": true,
     "markdown.validate.enabled": true,
+    "yaml.schemas": {
+        "./.vscode/mkdocs.schema.json": "mkdocs.yml"
+    },
     "yaml.customTags": [
         "!ENV scalar",
         "!ENV sequence",
