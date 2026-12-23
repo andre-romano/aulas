@@ -18,7 +18,6 @@ concurrency:
 env:
   MKDOCS_DOCS_DIR: "docs"
   MKDOCS_SITE_DIR: "site"
-  TMP_DIR: "/tmp/mkdocs-build"
 
 jobs:
   build:
@@ -35,19 +34,13 @@ jobs:
       - name: Install MkDocs Material
         run: pip install mkdocs-material mkdocs-glightbox
 
-      - name: Rename README.md to index.md if index.md does not exist
-        run: |
-          if [ ! -f ${{ env.TMP_DIR }}/${{ env.MKDOCS_DOCS_DIR }}/index.md ] && [ -f ${{ env.TMP_DIR }}/${{ env.MKDOCS_DOCS_DIR }}/README.md ]; then
-            mv ${{ env.TMP_DIR }}/${{ env.MKDOCS_DOCS_DIR }}/README.md ${{ env.TMP_DIR }}/${{ env.MKDOCS_DOCS_DIR }}/index.md
-          fi
-
       - name: Build static site
-        run: mkdocs build --clean --config-file ${{ env.TMP_DIR }}/mkdocs.yml
+        run: mkdocs build --clean
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: ${{ env.TMP_DIR }}/${{ env.MKDOCS_SITE_DIR }}
+          path: ${{ env.MKDOCS_SITE_DIR }}
 
   deploy:
     environment:
