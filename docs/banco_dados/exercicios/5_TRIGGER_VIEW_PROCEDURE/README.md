@@ -1,6 +1,6 @@
 # Exercício - TRIGGER, VIEW e PROCEDURE
 
-1) Estude o arquivo SQL do banco  [./BANCO_DE_DADOS.sql](./BANCO_DE_DADOS.sql) 
+1) Estude o arquivo SQL do banco  [./BANCO_DE_DADOS.sql](./BANCO_DE_DADOS.sql)
 2) Corrija os prolemas desse arquivo para que o mesmo possa ser importado no MySQL
 3) Crie comandos ``INSERT INTO`` para testar o seu banco.
 
